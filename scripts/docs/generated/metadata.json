@@ -520,7 +520,11 @@
       "tags": [
         "selling"
       ],
-      "parameters": [],
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/IdempotencyKey"
+        }
+      ],
       "requestBody": {
         "required": true,
         "content": {
@@ -544,6 +548,9 @@
         },
         "400": {
           "$ref": "#/components/responses/BadRequest"
+        },
+        "409": {
+          "description": "The operation id was already used for a different request, or the replacement conflicts with the book."
         },
         "429": {
           "$ref": "#/components/responses/RateLimited"
@@ -599,6 +606,9 @@
       "parameters": [
         {
           "$ref": "#/components/parameters/OrderId"
+        },
+        {
+          "$ref": "#/components/parameters/IdempotencyKey"
         }
       ],
       "requestBody": {
@@ -627,6 +637,9 @@
         },
         "404": {
           "$ref": "#/components/responses/NotFound"
+        },
+        "409": {
+          "description": "The operation id was already used for a different request, or the replacement conflicts with the book."
         },
         "429": {
           "$ref": "#/components/responses/RateLimited"
@@ -809,6 +822,9 @@
         "429": {
           "$ref": "#/components/responses/RateLimited"
         },
+        "503": {
+          "$ref": "#/components/responses/PurchaseUnavailable"
+        },
         "default": {
           "$ref": "#/components/responses/Error"
         }
@@ -858,6 +874,9 @@
         "429": {
           "$ref": "#/components/responses/RateLimited"
         },
+        "503": {
+          "$ref": "#/components/responses/PurchaseUnavailable"
+        },
         "default": {
           "$ref": "#/components/responses/Error"
         }
@@ -875,6 +894,9 @@
       "parameters": [
         {
           "$ref": "#/components/parameters/OrderId"
+        },
+        {
+          "$ref": "#/components/parameters/IdempotencyKey"
         }
       ],
       "requestBody": {
@@ -903,6 +925,9 @@
         },
         "404": {
           "$ref": "#/components/responses/NotFound"
+        },
+        "409": {
+          "description": "The operation id was already used for a different request, or the replacement conflicts with the book."
         },
         "429": {
           "$ref": "#/components/responses/RateLimited"
@@ -959,6 +984,16 @@
         "429": {
           "$ref": "#/components/responses/RateLimited"
         },
+        "503": {
+          "description": "Retryable. The envelope carries a stable code from PurchaseUnavailableCode: ORDER_CHECKING while the listing is in its catch-up hold at a new block (spec/lifecycle.md), INPUT_INVENTORY_UNAVAILABLE when a buyer output could not be checked for assets, and the chain and gateway availability codes. Nothing was composed or recorded.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BatchPurchaseUnavailable"
+              }
+            }
+          }
+        },
         "default": {
           "$ref": "#/components/responses/Error"
         }
@@ -1003,6 +1038,9 @@
         },
         "429": {
           "$ref": "#/components/responses/RateLimited"
+        },
+        "503": {
+          "$ref": "#/components/responses/PurchaseUnavailable"
         },
         "default": {
           "$ref": "#/components/responses/Error"
@@ -1180,7 +1218,16 @@
           "$ref": "#/components/parameters/OfferId"
         }
       ],
-      "requestBody": null,
+      "requestBody": {
+        "required": false,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/OfferRevalidateRequest"
+            }
+          }
+        }
+      },
       "responses": {
         "201": {
           "description": "The rechecked offer.",
@@ -1211,7 +1258,7 @@
       "path": "/api/ordex/offers/{id}/withdraw",
       "operationId": "withdrawOffer",
       "summary": "Remove an offer from discovery, proved by the recovery key",
-      "description": "Discovery, not cancellation: the funded output stays spendable by the acceptance path until it is spent, and by the recovery path after expiry. A BIP 322 signature by the recovery key proves who may stop publishing the offer.",
+      "description": "Discovery, not cancellation: the funded output stays spendable by the acceptance path until it is spent, and by the recovery path after expiry. A BIP-340 signature by the recovery key over the offer withdrawal message proves who may stop publishing the offer.",
       "tags": [
         "offers"
       ],
@@ -1225,7 +1272,7 @@
         "content": {
           "application/json": {
             "schema": {
-              "$ref": "#/components/schemas/OwnershipProof"
+              "$ref": "#/components/schemas/OfferWithdrawalProof"
             }
           }
         }
@@ -1260,7 +1307,7 @@
       "path": "/api/ordex/offers/{id}/acceptance-plan",
       "operationId": "planOfferAcceptance",
       "summary": "State the exact acceptance arrangement for one live offer",
-      "description": "Given the seller outpoint, reads every value from the node and the ord index, lays out padding, buyer asset, every preserve in sat order, the seller payment at the seller input index, and change, and refuses when the Feline is elsewhere, the root no longer holds, or expiry has passed.",
+      "description": "Given the seller outpoint, reads every value from the node and the ord index and lays out the seller inputs, the funded output last, the asset outputs that absorb exactly the seller sats (the inscription to the buyer, every other seller asset preserved in sat order), the seller payment, and buyer change. Refuses when the inscription is elsewhere, the root or trait set does not prove it, or expiry has been reached. No buyer input is ever planned.",
       "tags": [
         "offers"
       ],
@@ -1309,7 +1356,7 @@
       "path": "/api/ordex/offers/{id}/preflight",
       "operationId": "preflightOfferAcceptance",
       "summary": "Verify a built acceptance and ask the node",
-      "description": "Parses the complete acceptance, checks every rule in spec/offers.md including both policy signatures against the committed terms tree, then asks the node whether it would accept the bytes. The answer carries the exact bytes checked.",
+      "description": "Parses the complete acceptance, checks every rule in spec/offers.md including both policy signatures under the exact acceptance leaf and control block and a closing seller signature on every seller input, then asks the node whether it would accept the bytes. The answer carries the exact bytes checked.",
       "tags": [
         "offers"
       ],
@@ -1363,7 +1410,16 @@
         "safeops"
       ],
       "parameters": [],
-      "requestBody": null,
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SafeOpsPlanRequest"
+            }
+          }
+        }
+      },
       "responses": {
         "201": {
           "content": {
@@ -1414,6 +1470,9 @@
           },
           "description": "The result."
         },
+        "404": {
+          "$ref": "#/components/responses/NotFound"
+        },
         "default": {
           "$ref": "#/components/responses/Error"
         }
@@ -1441,7 +1500,16 @@
           "description": "The plan identifier."
         }
       ],
-      "requestBody": null,
+      "requestBody": {
+        "required": false,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ShieldRequest"
+            }
+          }
+        }
+      },
       "responses": {
         "201": {
           "content": {
@@ -1452,6 +1520,9 @@
             }
           },
           "description": "The result."
+        },
+        "404": {
+          "$ref": "#/components/responses/NotFound"
         },
         "default": {
           "$ref": "#/components/responses/Error"
@@ -1468,7 +1539,16 @@
         "safeops"
       ],
       "parameters": [],
-      "requestBody": null,
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/BroadcastRequest"
+            }
+          }
+        }
+      },
       "responses": {
         "201": {
           "content": {
@@ -1519,6 +1599,9 @@
           },
           "description": "The result."
         },
+        "404": {
+          "$ref": "#/components/responses/NotFound"
+        },
         "default": {
           "$ref": "#/components/responses/Error"
         }
@@ -1534,7 +1617,16 @@
         "safeops"
       ],
       "parameters": [],
-      "requestBody": null,
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SafeOpsRbfRequest"
+            }
+          }
+        }
+      },
       "responses": {
         "201": {
           "content": {
@@ -1561,7 +1653,16 @@
         "safeops"
       ],
       "parameters": [],
-      "requestBody": null,
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SafeOpsCpfpRequest"
+            }
+          }
+        }
+      },
       "responses": {
         "201": {
           "content": {
@@ -1588,7 +1689,16 @@
         "swaps"
       ],
       "parameters": [],
-      "requestBody": null,
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SwapIntentPublishRequest"
+            }
+          }
+        }
+      },
       "responses": {
         "201": {
           "content": {
@@ -1614,7 +1724,26 @@
       "tags": [
         "swaps"
       ],
-      "parameters": [],
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/NetworkFilter"
+        },
+        {
+          "$ref": "#/components/parameters/PageCursor"
+        },
+        {
+          "$ref": "#/components/parameters/PageLimit"
+        },
+        {
+          "name": "assetType",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          },
+          "description": "Only intents that give or require this asset type."
+        }
+      ],
       "requestBody": null,
       "responses": {
         "200": {
@@ -1666,6 +1795,9 @@
           },
           "description": "The result."
         },
+        "404": {
+          "$ref": "#/components/responses/NotFound"
+        },
         "default": {
           "$ref": "#/components/responses/Error"
         }
@@ -1693,7 +1825,16 @@
           "description": "The intent identifier."
         }
       ],
-      "requestBody": null,
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SwapIntentWithdrawRequest"
+            }
+          }
+        }
+      },
       "responses": {
         "201": {
           "content": {
@@ -1704,6 +1845,9 @@
             }
           },
           "description": "The result."
+        },
+        "404": {
+          "$ref": "#/components/responses/NotFound"
         },
         "default": {
           "$ref": "#/components/responses/Error"
@@ -1732,7 +1876,16 @@
           "description": "The intent identifier."
         }
       ],
-      "requestBody": null,
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SwapAcceptancePlanRequest"
+            }
+          }
+        }
+      },
       "responses": {
         "201": {
           "content": {
@@ -1743,6 +1896,9 @@
             }
           },
           "description": "The result."
+        },
+        "404": {
+          "$ref": "#/components/responses/NotFound"
         },
         "default": {
           "$ref": "#/components/responses/Error"
@@ -1769,6 +1925,9 @@
             "maxLength": 200
           },
           "description": "The session identifier."
+        },
+        {
+          "$ref": "#/components/parameters/SwapCapability"
         }
       ],
       "requestBody": null,
@@ -1782,6 +1941,9 @@
             }
           },
           "description": "The result."
+        },
+        "404": {
+          "$ref": "#/components/responses/NotFound"
         },
         "default": {
           "$ref": "#/components/responses/Error"
@@ -1808,9 +1970,21 @@
             "maxLength": 200
           },
           "description": "The session identifier."
+        },
+        {
+          "$ref": "#/components/parameters/SwapCapability"
         }
       ],
-      "requestBody": null,
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SwapSignatureSubmission"
+            }
+          }
+        }
+      },
       "responses": {
         "201": {
           "content": {
@@ -1821,6 +1995,9 @@
             }
           },
           "description": "The result."
+        },
+        "404": {
+          "$ref": "#/components/responses/NotFound"
         },
         "default": {
           "$ref": "#/components/responses/Error"
@@ -1847,6 +2024,9 @@
             "maxLength": 200
           },
           "description": "The session identifier."
+        },
+        {
+          "$ref": "#/components/parameters/SwapCapability"
         }
       ],
       "requestBody": null,
@@ -1855,11 +2035,14 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/VerificationView"
+                "$ref": "#/components/schemas/SwapPreflightResult"
               }
             }
           },
           "description": "The result."
+        },
+        "404": {
+          "$ref": "#/components/responses/NotFound"
         },
         "default": {
           "$ref": "#/components/responses/Error"
@@ -1886,6 +2069,9 @@
             "maxLength": 200
           },
           "description": "The session identifier."
+        },
+        {
+          "$ref": "#/components/parameters/SwapCapability"
         }
       ],
       "requestBody": null,
@@ -1899,6 +2085,9 @@
             }
           },
           "description": "The result."
+        },
+        "404": {
+          "$ref": "#/components/responses/NotFound"
         },
         "default": {
           "$ref": "#/components/responses/Error"
@@ -1915,13 +2104,22 @@
         "swaps"
       ],
       "parameters": [],
-      "requestBody": null,
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/PrivateSwapStoreRequest"
+            }
+          }
+        }
+      },
       "responses": {
         "201": {
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/PrivateSwapEnvelope"
+                "$ref": "#/components/schemas/PrivateSwapStored"
               }
             }
           },
@@ -1937,7 +2135,7 @@
       "path": "/api/ordex/swaps/private",
       "operationId": "listPrivateSwaps",
       "summary": "List the caller stored private swap envelopes",
-      "description": "Returns ciphertext envelopes only. Decryption happens client side with the key from the URL fragment.",
+      "description": "Private swap envelopes are not enumerable: the gateway currently answers 404 PRIVATE_SWAP_LIST_UNAVAILABLE. A 200 would carry this shape. Read one envelope by its id.",
       "tags": [
         "swaps"
       ],
@@ -1948,10 +2146,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "type": "array",
-                "items": {
-                  "$ref": "#/components/schemas/PrivateSwapEnvelope"
-                }
+                "$ref": "#/components/schemas/PrivateSwapList"
               }
             }
           },
@@ -1996,6 +2191,9 @@
           },
           "description": "The result."
         },
+        "404": {
+          "$ref": "#/components/responses/NotFound"
+        },
         "default": {
           "$ref": "#/components/responses/Error"
         }
@@ -2023,7 +2221,16 @@
           "description": "The private envelope identifier."
         }
       ],
-      "requestBody": null,
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/PrivateSwapDestroyRequest"
+            }
+          }
+        }
+      },
       "responses": {
         "200": {
           "content": {
@@ -2043,6 +2250,9 @@
           },
           "description": "The result."
         },
+        "404": {
+          "$ref": "#/components/responses/NotFound"
+        },
         "default": {
           "$ref": "#/components/responses/Error"
         }
@@ -2057,7 +2267,62 @@
       "tags": [
         "events"
       ],
-      "parameters": [],
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/NetworkFilter"
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          },
+          "description": "Only this event type."
+        },
+        {
+          "name": "aggregateType",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          },
+          "description": "Only events of this aggregate type."
+        },
+        {
+          "name": "aggregateId",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          },
+          "description": "Only events of this aggregate."
+        },
+        {
+          "name": "protocol",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          },
+          "description": "Only events of this protocol."
+        },
+        {
+          "name": "collectionId",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          },
+          "description": "Only events of this collection."
+        },
+        {
+          "$ref": "#/components/parameters/PageLimit"
+        },
+        {
+          "$ref": "#/components/parameters/PageCursor"
+        }
+      ],
       "requestBody": null,
       "responses": {
         "200": {
@@ -2084,7 +2349,62 @@
       "tags": [
         "events"
       ],
-      "parameters": [],
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/NetworkFilter"
+        },
+        {
+          "name": "type",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          },
+          "description": "Only this event type."
+        },
+        {
+          "name": "aggregateType",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          },
+          "description": "Only events of this aggregate type."
+        },
+        {
+          "name": "aggregateId",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          },
+          "description": "Only events of this aggregate."
+        },
+        {
+          "name": "protocol",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          },
+          "description": "Only events of this protocol."
+        },
+        {
+          "name": "collectionId",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          },
+          "description": "Only events of this collection."
+        },
+        {
+          "$ref": "#/components/parameters/PageCursor"
+        },
+        {
+          "$ref": "#/components/parameters/LastEventId"
+        }
+      ],
       "requestBody": null,
       "responses": {
         "200": {
@@ -2111,7 +2431,11 @@
       "tags": [
         "events"
       ],
-      "parameters": [],
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/NetworkFilter"
+        }
+      ],
       "requestBody": null,
       "responses": {
         "200": {
@@ -2139,7 +2463,16 @@
         "webhooks"
       ],
       "parameters": [],
-      "requestBody": null,
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/WebhookSubscriptionCreateRequest"
+            }
+          }
+        }
+      },
       "responses": {
         "201": {
           "description": "The subscription with its one time secret.",
@@ -2187,10 +2520,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "type": "array",
-                "items": {
-                  "$ref": "#/components/schemas/WebhookSubscription"
-                }
+                "$ref": "#/components/schemas/WebhookSubscriptionList"
               }
             }
           },
@@ -2235,6 +2565,9 @@
           },
           "description": "The result."
         },
+        "404": {
+          "$ref": "#/components/responses/NotFound"
+        },
         "default": {
           "$ref": "#/components/responses/Error"
         }
@@ -2262,7 +2595,16 @@
           "description": "The subscription identifier."
         }
       ],
-      "requestBody": null,
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/WebhookSubscriptionUpdateRequest"
+            }
+          }
+        }
+      },
       "responses": {
         "200": {
           "content": {
@@ -2273,6 +2615,9 @@
             }
           },
           "description": "The result."
+        },
+        "404": {
+          "$ref": "#/components/responses/NotFound"
         },
         "default": {
           "$ref": "#/components/responses/Error"
@@ -2321,6 +2666,9 @@
           },
           "description": "The result."
         },
+        "404": {
+          "$ref": "#/components/responses/NotFound"
+        },
         "default": {
           "$ref": "#/components/responses/Error"
         }
@@ -2331,7 +2679,7 @@
       "path": "/api/ordex/webhooks/subscriptions/{subscriptionId}/rotate-secret",
       "operationId": "rotateWebhookSecret",
       "summary": "Rotate the signing secret",
-      "description": "The old secret keeps verifying during a bounded overlap window so rotation never drops a delivery.",
+      "description": "Returns the next signing secret exactly once. The previous secret keeps verifying during a bounded overlap: each delivery carries one v1 per unexpired secret, so rotation never drops a delivery.",
       "tags": [
         "webhooks"
       ],
@@ -2360,6 +2708,9 @@
           },
           "description": "The result."
         },
+        "404": {
+          "$ref": "#/components/responses/NotFound"
+        },
         "default": {
           "$ref": "#/components/responses/Error"
         }
@@ -2387,7 +2738,16 @@
           "description": "The subscription identifier."
         }
       ],
-      "requestBody": null,
+      "requestBody": {
+        "required": false,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/WebhookVerifyRequest"
+            }
+          }
+        }
+      },
       "responses": {
         "201": {
           "content": {
@@ -2398,6 +2758,9 @@
             }
           },
           "description": "The result."
+        },
+        "404": {
+          "$ref": "#/components/responses/NotFound"
         },
         "default": {
           "$ref": "#/components/responses/Error"
@@ -2438,6 +2801,9 @@
           },
           "description": "The result."
         },
+        "404": {
+          "$ref": "#/components/responses/NotFound"
+        },
         "default": {
           "$ref": "#/components/responses/Error"
         }
@@ -2452,7 +2818,32 @@
       "tags": [
         "webhooks"
       ],
-      "parameters": [],
+      "parameters": [
+        {
+          "name": "subscriptionId",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          },
+          "description": "Only deliveries of this subscription."
+        },
+        {
+          "name": "state",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          },
+          "description": "Only deliveries in this state."
+        },
+        {
+          "$ref": "#/components/parameters/PageLimit"
+        },
+        {
+          "$ref": "#/components/parameters/PageCursor"
+        }
+      ],
       "requestBody": null,
       "responses": {
         "200": {
@@ -2504,6 +2895,9 @@
           },
           "description": "The result."
         },
+        "404": {
+          "$ref": "#/components/responses/NotFound"
+        },
         "default": {
           "$ref": "#/components/responses/Error"
         }
@@ -2519,7 +2913,16 @@
         "provenance"
       ],
       "parameters": [],
-      "requestBody": null,
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/CollectionManifestDocument"
+            }
+          }
+        }
+      },
       "responses": {
         "201": {
           "content": {
@@ -2545,7 +2948,41 @@
       "tags": [
         "provenance"
       ],
-      "parameters": [],
+      "parameters": [
+        {
+          "name": "collectionId",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "description": "Only manifests of this collection."
+        },
+        {
+          "$ref": "#/components/parameters/NetworkFilter"
+        },
+        {
+          "name": "status",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "CREATOR_SIGNED",
+              "SUPERSEDED",
+              "REVOKED"
+            ]
+          },
+          "description": "Only manifests in this status."
+        },
+        {
+          "$ref": "#/components/parameters/PageCursor"
+        },
+        {
+          "$ref": "#/components/parameters/PageLimit"
+        }
+      ],
       "requestBody": null,
       "responses": {
         "200": {
@@ -2597,6 +3034,9 @@
           },
           "description": "The result."
         },
+        "404": {
+          "$ref": "#/components/responses/NotFound"
+        },
         "default": {
           "$ref": "#/components/responses/Error"
         }
@@ -2647,6 +3087,9 @@
           },
           "description": "The result."
         },
+        "404": {
+          "$ref": "#/components/responses/NotFound"
+        },
         "default": {
           "$ref": "#/components/responses/Error"
         }
@@ -2674,7 +3117,16 @@
           "description": "The manifest the revision applies to."
         }
       ],
-      "requestBody": null,
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/CollectionRevisionRequest"
+            }
+          }
+        }
+      },
       "responses": {
         "201": {
           "content": {
@@ -2682,8 +3134,7 @@
               "schema": {
                 "type": "object",
                 "required": [
-                  "manifest",
-                  "revocation"
+                  "manifest"
                 ],
                 "properties": {
                   "manifest": {
@@ -2691,13 +3142,17 @@
                   },
                   "revocation": {
                     "type": "object",
-                    "additionalProperties": true
+                    "additionalProperties": true,
+                    "description": "The signed revocation; REVOKE revisions only."
                   }
                 }
               }
             }
           },
           "description": "The result."
+        },
+        "404": {
+          "$ref": "#/components/responses/NotFound"
         },
         "default": {
           "$ref": "#/components/responses/Error"
@@ -2724,6 +3179,9 @@
             "maxLength": 200
           },
           "description": "The stable collection identifier."
+        },
+        {
+          "$ref": "#/components/parameters/NetworkFilter"
         }
       ],
       "requestBody": null,
@@ -2737,6 +3195,9 @@
             }
           },
           "description": "The result."
+        },
+        "404": {
+          "$ref": "#/components/responses/NotFound"
         },
         "default": {
           "$ref": "#/components/responses/Error"
@@ -2790,6 +3251,9 @@
             "maxLength": 200
           },
           "description": "The numeric Counterparty asset id or its exact long name."
+        },
+        {
+          "$ref": "#/components/parameters/PageCursor"
         }
       ],
       "requestBody": null,
@@ -2803,6 +3267,9 @@
             }
           },
           "description": "The result."
+        },
+        "404": {
+          "$ref": "#/components/responses/NotFound"
         },
         "default": {
           "$ref": "#/components/responses/Error"
@@ -2829,6 +3296,9 @@
             "maxLength": 200
           },
           "description": "The numeric Counterparty asset id or its exact long name."
+        },
+        {
+          "$ref": "#/components/parameters/PageCursor"
         }
       ],
       "requestBody": null,
@@ -2837,14 +3307,14 @@
           "content": {
             "application/json": {
               "schema": {
-                "type": "array",
-                "items": {
-                  "$ref": "#/components/schemas/HeritageAttachmentRecord"
-                }
+                "$ref": "#/components/schemas/HeritageAssetUtxoPage"
               }
             }
           },
           "description": "The result."
+        },
+        "404": {
+          "$ref": "#/components/responses/NotFound"
         },
         "default": {
           "$ref": "#/components/responses/Error"
@@ -2879,15 +3349,14 @@
           "content": {
             "application/json": {
               "schema": {
-                "type": "array",
-                "items": {
-                  "type": "object",
-                  "additionalProperties": true
-                }
+                "$ref": "#/components/schemas/HeritageAddressAssets"
               }
             }
           },
           "description": "The result."
+        },
+        "404": {
+          "$ref": "#/components/responses/NotFound"
         },
         "default": {
           "$ref": "#/components/responses/Error"
@@ -2904,7 +3373,16 @@
         "heritage"
       ],
       "parameters": [],
-      "requestBody": null,
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/HeritageComposeRequest"
+            }
+          }
+        }
+      },
       "responses": {
         "201": {
           "content": {
@@ -2931,7 +3409,16 @@
         "heritage"
       ],
       "parameters": [],
-      "requestBody": null,
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/HeritageDetachRequest"
+            }
+          }
+        }
+      },
       "responses": {
         "201": {
           "content": {
@@ -2958,7 +3445,16 @@
         "signing"
       ],
       "parameters": [],
-      "requestBody": null,
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SigningSessionOpenRequest"
+            }
+          }
+        }
+      },
       "responses": {
         "201": {
           "content": {
@@ -2984,17 +3480,36 @@
       "tags": [
         "signing"
       ],
-      "parameters": [],
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/NetworkFilter"
+        },
+        {
+          "name": "state",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string"
+          },
+          "description": "Only sessions in this state."
+        },
+        {
+          "$ref": "#/components/parameters/PageCursor"
+        },
+        {
+          "$ref": "#/components/parameters/PageLimit"
+        },
+        {
+          "$ref": "#/components/parameters/SigningCapability"
+        }
+      ],
       "requestBody": null,
       "responses": {
         "200": {
           "content": {
             "application/json": {
               "schema": {
-                "type": "array",
-                "items": {
-                  "$ref": "#/components/schemas/SigningSession"
-                }
+                "$ref": "#/components/schemas/SigningSessionPage"
               }
             }
           },
@@ -3025,6 +3540,9 @@
             "maxLength": 200
           },
           "description": "The session identifier."
+        },
+        {
+          "$ref": "#/components/parameters/SigningCapability"
         }
       ],
       "requestBody": null,
@@ -3038,6 +3556,9 @@
             }
           },
           "description": "The result."
+        },
+        "404": {
+          "$ref": "#/components/responses/NotFound"
         },
         "default": {
           "$ref": "#/components/responses/Error"
@@ -3064,9 +3585,21 @@
             "maxLength": 200
           },
           "description": "The session identifier."
+        },
+        {
+          "$ref": "#/components/parameters/SigningCapability"
         }
       ],
-      "requestBody": null,
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SigningSignedResultRequest"
+            }
+          }
+        }
+      },
       "responses": {
         "201": {
           "content": {
@@ -3077,6 +3610,9 @@
             }
           },
           "description": "The result."
+        },
+        "404": {
+          "$ref": "#/components/responses/NotFound"
         },
         "default": {
           "$ref": "#/components/responses/Error"
@@ -3093,7 +3629,16 @@
         "signing"
       ],
       "parameters": [],
-      "requestBody": null,
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SigningVerifyRequest"
+            }
+          }
+        }
+      },
       "responses": {
         "201": {
           "content": {
@@ -3109,13 +3654,296 @@
           "$ref": "#/components/responses/Error"
         }
       }
+    },
+    {
+      "method": "GET",
+      "path": "/api/ordex/operations/{operationId}",
+      "operationId": "getOperation",
+      "summary": "The receipt a mutation committed under an idempotency key",
+      "description": "Lets a caller that lost a reply learn what the gateway committed under the operation id it sent, instead of repeating the mutation. Unknown ids answer 404 so a lost request is distinguishable from a lost reply.",
+      "tags": [
+        "status"
+      ],
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/OperationId"
+        }
+      ],
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "The committed or rejected receipt.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OperationReceipt"
+              }
+            }
+          }
+        },
+        "404": {
+          "$ref": "#/components/responses/NotFound"
+        },
+        "429": {
+          "$ref": "#/components/responses/RateLimited"
+        },
+        "default": {
+          "$ref": "#/components/responses/Error"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/ordex/heritage/operations/{operationId}/relay",
+      "operationId": "relayHeritageOperation",
+      "summary": "Relay the signed transaction of a composed attach or detach",
+      "description": "Checks, in order: the heritage authority is ready; the signed bytes are the stored manifest with every input signed and the asset landing where the manifest says; every input is unspent with the balances it carried when composed; the node decodes the composed message; testmempoolaccept allows it; then sendrawtransaction. The operation becomes RELAYED. An operation no longer COMPOSED answers its stored state and sends nothing, which is why this route answers 200.",
+      "tags": [
+        "heritage"
+      ],
+      "parameters": [
+        {
+          "name": "operationId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "description": "The heritage operation id, hop_<uuid>."
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/HeritageRelayRequest"
+            }
+          }
+        }
+      },
+      "responses": {
+        "200": {
+          "description": "The operation after relay, or its stored state.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HeritageOperation"
+              }
+            }
+          }
+        },
+        "404": {
+          "$ref": "#/components/responses/NotFound"
+        },
+        "default": {
+          "$ref": "#/components/responses/Error"
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/ordex/heritage/operations/{operationId}",
+      "operationId": "getHeritageOperation",
+      "summary": "One heritage operation and its ledger settlement",
+      "description": "An unknown id answers 404 HERITAGE_OPERATION_NOT_FOUND.",
+      "tags": [
+        "heritage"
+      ],
+      "parameters": [
+        {
+          "name": "operationId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "description": "The heritage operation id, hop_<uuid>."
+        }
+      ],
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "The operation.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HeritageOperation"
+              }
+            }
+          }
+        },
+        "404": {
+          "$ref": "#/components/responses/NotFound"
+        },
+        "default": {
+          "$ref": "#/components/responses/Error"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/ordex/heritage/asks",
+      "operationId": "draftHeritageAsk",
+      "summary": "Draft an unsigned ask over one carrying UTXO",
+      "description": "",
+      "tags": [
+        "heritage"
+      ],
+      "parameters": [],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/HeritageAskDraftRequest"
+            }
+          }
+        }
+      },
+      "responses": {
+        "201": {
+          "description": "The unsigned intent and what to sign.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HeritageIntentDraft"
+              }
+            }
+          }
+        },
+        "default": {
+          "$ref": "#/components/responses/Error"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/ordex/heritage/swaps",
+      "operationId": "draftHeritageSwap",
+      "summary": "Draft an unsigned swap over one carrying UTXO",
+      "description": "",
+      "tags": [
+        "heritage"
+      ],
+      "parameters": [],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/HeritageSwapDraftRequest"
+            }
+          }
+        }
+      },
+      "responses": {
+        "201": {
+          "description": "The unsigned intent and what to sign.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HeritageIntentDraft"
+              }
+            }
+          }
+        },
+        "default": {
+          "$ref": "#/components/responses/Error"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/ordex/heritage/intents",
+      "operationId": "publishHeritageIntent",
+      "summary": "Publish a maker-signed heritage ask or swap",
+      "description": "A PRIVATE intent travels as an encrypted envelope and is accepted through the private acceptance route instead.",
+      "tags": [
+        "heritage"
+      ],
+      "parameters": [],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/HeritageIntentPublishRequest"
+            }
+          }
+        }
+      },
+      "responses": {
+        "201": {
+          "description": "The published intent.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SwapIntentView"
+              }
+            }
+          }
+        },
+        "default": {
+          "$ref": "#/components/responses/Error"
+        }
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/ordex/heritage/intents/{intentId}/accept",
+      "operationId": "acceptHeritageIntent",
+      "summary": "Accept a published heritage ask or swap",
+      "description": "Proves the gives whole again, builds the plan through the swaps desk and adds the UTXO_MOVE ledger events the settlement must produce. Signing, preflight and broadcast use the swap session routes.",
+      "tags": [
+        "heritage"
+      ],
+      "parameters": [
+        {
+          "name": "intentId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "description": "The published intent id."
+        }
+      ],
+      "requestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/SwapAcceptancePlanRequest"
+            }
+          }
+        }
+      },
+      "responses": {
+        "201": {
+          "description": "The acceptance plan with its expected ledger events.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HeritageAcceptanceResult"
+              }
+            }
+          }
+        },
+        "404": {
+          "$ref": "#/components/responses/NotFound"
+        },
+        "default": {
+          "$ref": "#/components/responses/Error"
+        }
+      }
     }
   ],
   "asyncapiChannels": [
     {
       "name": "eventsStream",
       "address": "/events/stream",
-      "description": "Server sent events. The SSE id field carries the event id; sending Last-Event-ID resumes exactly after it. Filters: network, type, aggregateType, aggregateId, protocol, collectionId.",
+      "description": "Server sent events. Each event is sent as `event: ordex-event` with `id: <sequence>:<eventId>`: the envelope sequence and id, so the id both names the event and is its exact resume position without any lookup. Sending that id back as Last-Event-ID (or as the cursor query parameter) resumes exactly after the event. A cursor older than the retained window answers 410 CURSOR_EXPIRED before any event, and the client resyncs instead of skipping events. Sequences are counted per network. On a stream filtered to one network the resume is exact. On a stream with no network filter, a <sequence>:<eventId> position is exact for that event's network, and the other networks restart from their oldest retained event: the consumer receives duplicates, which it drops by event id, and never a gap. A consumer that needs an exact resume across networks opens one stream per network. Filters: network, type, aggregateType, aggregateId, protocol, collectionId.",
       "messages": {
         "ordexEvent": {
           "$ref": "#/components/messages/ordexEvent"
@@ -3132,33 +3960,28 @@
     {
       "name": "eventsSocket",
       "address": "/events/ws",
-      "description": "WebSocket for high volume consumers. One connection, many subscriptions, cursor resumption, bounded buffers, slow consumer disconnect with a resumable cursor.",
+      "description": "WebSocket for high volume consumers. One connection carries up to 16 subscriptions, each named by a client chosen id. Every server frame is JSON with an op field; events arrive wrapped as {op: event, id, cursor, event} so each subscription resumes from its own cursor. Buffers are bounded; a slow consumer gets a disconnect frame carrying every subscription's cursor, then the socket closes with code 4008.",
       "messages": {
         "subscribe": {
-          "payload": {
-            "type": "object",
-            "required": [
-              "op"
-            ],
-            "properties": {
-              "op": {
-                "type": "string",
-                "const": "subscribe"
-              },
-              "filters": {
-                "type": "object",
-                "additionalProperties": true
-              },
-              "cursor": {
-                "type": "string",
-                "description": "Resume from this event sequence and id."
-              }
-            }
-          },
-          "description": "Multiplex many filters over one connection."
+          "$ref": "#/components/messages/wsSubscribe"
+        },
+        "unsubscribe": {
+          "$ref": "#/components/messages/wsUnsubscribe"
+        },
+        "subscribed": {
+          "$ref": "#/components/messages/wsSubscribed"
+        },
+        "unsubscribed": {
+          "$ref": "#/components/messages/wsUnsubscribed"
         },
         "ordexEvent": {
-          "$ref": "#/components/messages/ordexEvent"
+          "$ref": "#/components/messages/wsEvent"
+        },
+        "error": {
+          "$ref": "#/components/messages/wsError"
+        },
+        "disconnect": {
+          "$ref": "#/components/messages/wsDisconnect"
         }
       }
     },
@@ -3176,7 +3999,7 @@
   "vectorFamilies": {
     "collection-manifest": {
       "file": "collection-manifest-vectors.json",
-      "count": 14,
+      "count": 19,
       "description": "Collection manifest, revocation, and membership proof vectors.",
       "version": 1,
       "vectors": [
@@ -3247,7 +4070,8 @@
           "id": "a revocation signed by the creator is accepted",
           "title": "a revocation signed by the creator is accepted",
           "expected": {
-            "ok": true
+            "ok": true,
+            "scope": "TARGET_BOUND"
           }
         },
         {
@@ -3264,6 +4088,46 @@
           "expected": {
             "ok": false,
             "code": "SIGNER_IDENTITY_MISMATCH"
+          }
+        },
+        {
+          "id": "a revocation naming another network is refused",
+          "title": "a revocation naming another network is refused",
+          "expected": {
+            "ok": false,
+            "code": "REVOCATION_CONTEXT_MISMATCH"
+          }
+        },
+        {
+          "id": "a revocation naming another collection is refused",
+          "title": "a revocation naming another collection is refused",
+          "expected": {
+            "ok": false,
+            "code": "REVOCATION_CONTEXT_MISMATCH"
+          }
+        },
+        {
+          "id": "a revocation checked without its manifest is structure only",
+          "title": "a revocation checked without its manifest is structure only",
+          "expected": {
+            "ok": true,
+            "scope": "STRUCTURE_ONLY"
+          }
+        },
+        {
+          "id": "a revocation without signature material is refused",
+          "title": "a revocation without signature material is refused",
+          "expected": {
+            "ok": false,
+            "code": "CREATOR_SIGNATURE_INVALID"
+          }
+        },
+        {
+          "id": "a revocation signature that is not base64 is refused",
+          "title": "a revocation signature that is not base64 is refused",
+          "expected": {
+            "ok": false,
+            "code": "CREATOR_SIGNATURE_INVALID"
           }
         },
         {
@@ -3293,7 +4157,7 @@
     },
     "counterparty-asset": {
       "file": "counterparty-asset-vectors.json",
-      "count": 12,
+      "count": 29,
       "description": "Counterparty UTXO attachment record and attachment-follows vectors.",
       "version": 1,
       "vectors": [
@@ -3345,11 +4209,147 @@
           }
         },
         {
-          "id": "a spend that carries the attachment to the planned output is accepted",
-          "title": "a spend that carries the attachment to the planned output is accepted",
+          "id": "P-R18: the attachment moves to the first non-OP_RETURN output, not along its sat range",
+          "title": "P-R18: the attachment moves to the first non-OP_RETURN output, not along its sat range",
+          "expected": {
+            "ok": true,
+            "carriedToIndex": 0
+          }
+        },
+        {
+          "id": "P-R18: planning the sat-range output instead is refused",
+          "title": "P-R18: planning the sat-range output instead is refused",
+          "expected": {
+            "ok": false,
+            "code": "DESTINATION_MISMATCH"
+          }
+        },
+        {
+          "id": "output values play no part in the destination",
+          "title": "output values play no part in the destination",
+          "expected": {
+            "ok": true,
+            "carriedToIndex": 0
+          }
+        },
+        {
+          "id": "a leading OP_RETURN is passed over",
+          "title": "a leading OP_RETURN is passed over",
           "expected": {
             "ok": true,
             "carriedToIndex": 1
+          }
+        },
+        {
+          "id": "a one-byte push of 0x6a is passed over like OP_RETURN",
+          "title": "a one-byte push of 0x6a is passed over like OP_RETURN",
+          "expected": {
+            "ok": true,
+            "carriedToIndex": 1
+          }
+        },
+        {
+          "id": "an OP_RETURN that fails to decode is a destination, and it cannot be spent",
+          "title": "an OP_RETURN that fails to decode is a destination, and it cannot be spent",
+          "expected": {
+            "ok": false,
+            "code": "DESTINATION_UNSPENDABLE"
+          }
+        },
+        {
+          "id": "an OP_RETURN ending in OP_CHECKMULTISIG is never passed over",
+          "title": "an OP_RETURN ending in OP_CHECKMULTISIG is never passed over",
+          "expected": {
+            "ok": false,
+            "code": "DESTINATION_MISMATCH"
+          }
+        },
+        {
+          "id": "another attached input would co-move to the same output",
+          "title": "another attached input would co-move to the same output",
+          "expected": {
+            "ok": false,
+            "code": "OTHER_ATTACHMENTS_COMOVE"
+          }
+        },
+        {
+          "id": "an undeclared co-traveling asset on the outpoint is refused",
+          "title": "an undeclared co-traveling asset on the outpoint is refused",
+          "expected": {
+            "ok": false,
+            "code": "ATTACHMENT_INVENTORY_MISMATCH"
+          }
+        },
+        {
+          "id": "declared co-traveling assets move together",
+          "title": "declared co-traveling assets move together",
+          "expected": {
+            "ok": true,
+            "carriedToIndex": 0
+          }
+        },
+        {
+          "id": "an input without its ledger attachment reading is refused",
+          "title": "an input without its ledger attachment reading is refused",
+          "expected": {
+            "ok": false,
+            "code": "INPUT_ATTACHMENTS_UNKNOWN"
+          }
+        },
+        {
+          "id": "with no spendable output the spend detaches to the owner",
+          "title": "with no spendable output the spend detaches to the owner",
+          "expected": {
+            "ok": false,
+            "code": "NO_DESTINATION_DETACHES"
+          }
+        },
+        {
+          "id": "before spend_utxo_to_detach an OP_RETURN-only spend strands the attachment",
+          "title": "before spend_utxo_to_detach an OP_RETURN-only spend strands the attachment",
+          "expected": {
+            "ok": false,
+            "code": "NO_DESTINATION_STRANDS"
+          }
+        },
+        {
+          "id": "before utxo_support there is no attachment to move",
+          "title": "before utxo_support there is no attachment to move",
+          "expected": {
+            "ok": false,
+            "code": "UTXO_SUPPORT_INACTIVE"
+          }
+        },
+        {
+          "id": "a detach message sends the asset to an address, not an output",
+          "title": "a detach message sends the asset to an address, not an output",
+          "expected": {
+            "ok": false,
+            "code": "DETACH_NOT_A_MOVE"
+          }
+        },
+        {
+          "id": "an attach message still moves existing attachments to the first spendable output",
+          "title": "an attach message still moves existing attachments to the first spendable output",
+          "expected": {
+            "ok": true,
+            "carriedToIndex": 0
+          }
+        },
+        {
+          "id": "an unknown message kind is refused",
+          "title": "an unknown message kind is refused",
+          "expected": {
+            "ok": false,
+            "code": "COUNTERPARTY_MESSAGE_UNKNOWN"
+          }
+        },
+        {
+          "id": "a Signet attachment follows the same rule from its first block",
+          "title": "a Signet attachment follows the same rule from its first block",
+          "expected": {
+            "ok": true,
+            "carriedToIndex": 0
           }
         },
         {
@@ -3361,19 +4361,11 @@
           }
         },
         {
-          "id": "a spend whose sat flow lands the asset elsewhere is refused",
-          "title": "a spend whose sat flow lands the asset elsewhere is refused",
+          "id": "a plan naming a missing output is refused",
+          "title": "a plan naming a missing output is refused",
           "expected": {
             "ok": false,
-            "code": "DESTINATION_MISMATCH"
-          }
-        },
-        {
-          "id": "a spend that never reabsorbs the range start is refused",
-          "title": "a spend that never reabsorbs the range start is refused",
-          "expected": {
-            "ok": false,
-            "code": "SAT_FLOW_SHORTFALL"
+            "code": "DESTINATION_MISSING"
           }
         },
         {
@@ -3391,12 +4383,19 @@
             "ok": false,
             "code": "OUTPOINT_DUPLICATED"
           }
+        },
+        {
+          "id": "ledger events matching the planned move are accepted",
+          "title": "ledger events matching the planned move are accepted",
+          "expected": {
+            "ok": true
+          }
         }
       ]
     },
     "event": {
       "file": "event-vectors.json",
-      "count": 14,
+      "count": 21,
       "description": "ordex-event/v1 envelope and webhook signature vectors.",
       "version": 1,
       "vectors": [
@@ -3508,13 +4507,66 @@
             "ok": false,
             "code": "HEADER_MALFORMED"
           }
+        },
+        {
+          "id": "a delivery signed during a rotation overlap verifies with the previous secret",
+          "title": "a delivery signed during a rotation overlap verifies with the previous secret",
+          "expected": {
+            "ok": true
+          }
+        },
+        {
+          "id": "a delivery signed during a rotation overlap verifies with the new secret",
+          "title": "a delivery signed during a rotation overlap verifies with the new secret",
+          "expected": {
+            "ok": true
+          }
+        },
+        {
+          "id": "a receiver holding both secrets verifies a delivery signed after the overlap",
+          "title": "a receiver holding both secrets verifies a delivery signed after the overlap",
+          "expected": {
+            "ok": true
+          }
+        },
+        {
+          "id": "after the overlap the retired secret no longer verifies",
+          "title": "after the overlap the retired secret no longer verifies",
+          "expected": {
+            "ok": false,
+            "code": "SIGNATURE_INVALID"
+          }
+        },
+        {
+          "id": "a stored hash of the secret is not the signing key",
+          "title": "a stored hash of the secret is not the signing key",
+          "expected": {
+            "ok": false,
+            "code": "SIGNATURE_INVALID"
+          }
+        },
+        {
+          "id": "a header with two timestamps is refused",
+          "title": "a header with two timestamps is refused",
+          "expected": {
+            "ok": false,
+            "code": "HEADER_MALFORMED"
+          }
+        },
+        {
+          "id": "naming both a secret and a secret list is refused",
+          "title": "naming both a secret and a secret list is refused",
+          "expected": {
+            "ok": false,
+            "code": "SECRET_INVALID"
+          }
         }
       ]
     },
     "offer": {
       "file": "offer-vectors.json",
-      "count": 25,
-      "description": "Shared conformance vectors for offers v1. verifier/offers.js and sdk/src/offers.ts must both answer every case exactly as recorded here.",
+      "count": 68,
+      "description": "Shared conformance vectors for funded offers. verifier/offers.js and sdk/src/offers.ts must both answer every case exactly as recorded here. Every signature was made by scripts/vector-signer.mjs with test keys.",
       "version": "1.1",
       "vectors": [
         {
@@ -3522,7 +4574,7 @@
           "title": "a valid ITEM offer verifies and carries its hash",
           "expected": {
             "ok": true,
-            "offerTermsHash": "0f3a4504589332bc4026dbf61fb6dac64458b3e16140d55206dd53b8efcb9562"
+            "offerTermsHash": "0e02bdc5ce1ce10997562d823627b08de41daeb8ea993fd56a6cb0d3e4d4582c"
           }
         },
         {
@@ -3530,7 +4582,23 @@
           "title": "a changed price changes the hash",
           "expected": {
             "ok": true,
-            "offerTermsHash": "3aa9298d5474cbcbc53bbf925b74374d0701441fef9f5e12fb229681af45d105"
+            "offerTermsHash": "6e7309d0c5d283302a513d33a27e326432daa3ef7f5ce9a6e4091c8917c8ff35"
+          }
+        },
+        {
+          "id": "a valid COLLECTION offer verifies",
+          "title": "a valid COLLECTION offer verifies",
+          "expected": {
+            "ok": true,
+            "offerTermsHash": "c74c480388c10d808563c77006be7a5415ffc63d870e63c1cb19cb153a043385"
+          }
+        },
+        {
+          "id": "a valid TRAIT offer verifies",
+          "title": "a valid TRAIT offer verifies",
+          "expected": {
+            "ok": true,
+            "offerTermsHash": "51eb92580fa897132e85e97c3d02001f6692e31672a37f689cedfc12f738ee9a"
           }
         },
         {
@@ -3590,6 +4658,22 @@
           }
         },
         {
+          "id": "a criteria hash that is not the hash of the stated scope is refused",
+          "title": "a criteria hash that is not the hash of the stated scope is refused",
+          "expected": {
+            "ok": false,
+            "code": "TERMS_CRITERIA_INVALID"
+          }
+        },
+        {
+          "id": "an OP_RETURN buyer receive script is refused",
+          "title": "an OP_RETURN buyer receive script is refused",
+          "expected": {
+            "ok": false,
+            "code": "TERMS_SCRIPT_INVALID"
+          }
+        },
+        {
           "id": "a fractional price is refused",
           "title": "a fractional price is refused",
           "expected": {
@@ -3598,8 +4682,32 @@
           }
         },
         {
+          "id": "the last height-domain expiry is accepted",
+          "title": "the last height-domain expiry is accepted",
+          "expected": {
+            "ok": true,
+            "offerTermsHash": "94db9c6deda9097e9cc3c4806b3287e32637a369b8e83af5861fdaf70c601d94"
+          }
+        },
+        {
+          "id": "an expiry at the timestamp threshold is refused",
+          "title": "an expiry at the timestamp threshold is refused",
+          "expected": {
+            "ok": false,
+            "code": "TERMS_EXPIRY_INVALID"
+          }
+        },
+        {
           "id": "an unrepresentable expiry is refused",
           "title": "an unrepresentable expiry is refused",
+          "expected": {
+            "ok": false,
+            "code": "TERMS_EXPIRY_INVALID"
+          }
+        },
+        {
+          "id": "an expiry written as a string is refused",
+          "title": "an expiry written as a string is refused",
           "expected": {
             "ok": false,
             "code": "TERMS_EXPIRY_INVALID"
@@ -3614,11 +4722,97 @@
           }
         },
         {
-          "id": "a valid acceptance passes",
-          "title": "a valid acceptance passes",
+          "id": "a recovery key that is not a curve point is refused",
+          "title": "a recovery key that is not a curve point is refused",
+          "expected": {
+            "ok": false,
+            "code": "TERMS_RECOVERY_KEY_INVALID"
+          }
+        },
+        {
+          "id": "a valid ITEM acceptance settles through both policy signers",
+          "title": "a valid ITEM acceptance settles through both policy signers",
           "expected": {
             "ok": true,
-            "sharedIndex": 2
+            "offerTermsHash": "0e02bdc5ce1ce10997562d823627b08de41daeb8ea993fd56a6cb0d3e4d4582c",
+            "offerInputIndex": 1,
+            "itemInputIndex": 0,
+            "buyerAssetOutputIndex": 0,
+            "sellerPaymentIndex": 1,
+            "feeSats": "1500"
+          }
+        },
+        {
+          "id": "a valid COLLECTION acceptance preserves the seller other inscription",
+          "title": "a valid COLLECTION acceptance preserves the seller other inscription",
+          "expected": {
+            "ok": true,
+            "offerTermsHash": "c74c480388c10d808563c77006be7a5415ffc63d870e63c1cb19cb153a043385",
+            "offerInputIndex": 1,
+            "itemInputIndex": 0,
+            "buyerAssetOutputIndex": 1,
+            "sellerPaymentIndex": 2,
+            "feeSats": "1500"
+          }
+        },
+        {
+          "id": "a valid TRAIT acceptance proves the inscription against the committed trait set",
+          "title": "a valid TRAIT acceptance proves the inscription against the committed trait set",
+          "expected": {
+            "ok": true,
+            "offerTermsHash": "51eb92580fa897132e85e97c3d02001f6692e31672a37f689cedfc12f738ee9a",
+            "offerInputIndex": 1,
+            "itemInputIndex": 0,
+            "buyerAssetOutputIndex": 0,
+            "sellerPaymentIndex": 1,
+            "feeSats": "1500"
+          }
+        },
+        {
+          "id": "policy signatures with SIGHASH_ALL pass",
+          "title": "policy signatures with SIGHASH_ALL pass",
+          "expected": {
+            "ok": true,
+            "offerTermsHash": "0e02bdc5ce1ce10997562d823627b08de41daeb8ea993fd56a6cb0d3e4d4582c",
+            "offerInputIndex": 1,
+            "itemInputIndex": 0,
+            "buyerAssetOutputIndex": 0,
+            "sellerPaymentIndex": 1,
+            "feeSats": "1500"
+          }
+        },
+        {
+          "id": "acceptance at the last height before expiry passes",
+          "title": "acceptance at the last height before expiry passes",
+          "expected": {
+            "ok": true,
+            "offerTermsHash": "0e02bdc5ce1ce10997562d823627b08de41daeb8ea993fd56a6cb0d3e4d4582c",
+            "offerInputIndex": 1,
+            "itemInputIndex": 0,
+            "buyerAssetOutputIndex": 0,
+            "sellerPaymentIndex": 1,
+            "feeSats": "1500"
+          }
+        },
+        {
+          "id": "seller runes stay with the seller when a seller output comes first",
+          "title": "seller runes stay with the seller when a seller output comes first",
+          "expected": {
+            "ok": true,
+            "offerTermsHash": "0e02bdc5ce1ce10997562d823627b08de41daeb8ea993fd56a6cb0d3e4d4582c",
+            "offerInputIndex": 1,
+            "itemInputIndex": 0,
+            "buyerAssetOutputIndex": 1,
+            "sellerPaymentIndex": 2,
+            "feeSats": "1500"
+          }
+        },
+        {
+          "id": "a buyer script ahead of the payment that does not receive the inscription is refused",
+          "title": "a buyer script ahead of the payment that does not receive the inscription is refused",
+          "expected": {
+            "ok": false,
+            "code": "ITEM_NOT_DELIVERED"
           }
         },
         {
@@ -3630,16 +4824,40 @@
           }
         },
         {
+          "id": "one signer signing for both policy keys is refused",
+          "title": "one signer signing for both policy keys is refused",
+          "expected": {
+            "ok": false,
+            "code": "POLICY_SIGNATURE_INVALID"
+          }
+        },
+        {
+          "id": "a policy signature with SIGHASH_SINGLE is refused",
+          "title": "a policy signature with SIGHASH_SINGLE is refused",
+          "expected": {
+            "ok": false,
+            "code": "UNCLOSED_SIGHASH"
+          }
+        },
+        {
           "id": "a leaf that commits to different terms is refused",
           "title": "a leaf that commits to different terms is refused",
           "expected": {
             "ok": false,
-            "code": "TERMS_HASH_NOT_COMMITTED"
+            "code": "ACCEPTANCE_LEAF_MISMATCH"
           }
         },
         {
-          "id": "acceptance after expiry is refused",
-          "title": "acceptance after expiry is refused",
+          "id": "a control block that does not commit the leaf is refused",
+          "title": "a control block that does not commit the leaf is refused",
+          "expected": {
+            "ok": false,
+            "code": "CONTROL_BLOCK_MISMATCH"
+          }
+        },
+        {
+          "id": "acceptance at the expiry height is refused",
+          "title": "acceptance at the expiry height is refused",
           "expected": {
             "ok": false,
             "code": "OFFER_EXPIRED"
@@ -3654,14 +4872,6 @@
           }
         },
         {
-          "id": "a Feline sat range that reaches the payment is refused",
-          "title": "a Feline sat range that reaches the payment is refused",
-          "expected": {
-            "ok": false,
-            "code": "SAT_FLOW_SHORTFALL"
-          }
-        },
-        {
           "id": "a fee over the committed maximum is refused",
           "title": "a fee over the committed maximum is refused",
           "expected": {
@@ -3670,34 +4880,203 @@
           }
         },
         {
-          "id": "the buyer asset output must sit ahead of the payment",
-          "title": "the buyer asset output must sit ahead of the payment",
+          "id": "a buyer padding input is refused because the buyer signs nothing at acceptance",
+          "title": "a buyer padding input is refused because the buyer signs nothing at acceptance",
           "expected": {
             "ok": false,
-            "code": "BUYER_ASSET_OUTPUT_MISSING"
+            "code": "BUYER_INPUT_UNAUTHORIZED"
           }
         },
         {
-          "id": "acceptance without the Feline input is refused",
-          "title": "acceptance without the Feline input is refused",
+          "id": "the funded output ahead of the inscription is refused",
+          "title": "the funded output ahead of the inscription is refused",
           "expected": {
             "ok": false,
-            "code": "FELINE_OUTPOINT_MISSING"
+            "code": "OFFER_INPUT_POSITION"
           }
         },
         {
-          "id": "a valid recovery after expiry passes",
-          "title": "a valid recovery after expiry passes",
+          "id": "an unsigned seller input is refused, never assumed",
+          "title": "an unsigned seller input is refused, never assumed",
           "expected": {
-            "ok": true
+            "ok": false,
+            "code": "SIGNATURE_MISSING"
           }
         },
         {
-          "id": "a recovery before expiry is refused",
-          "title": "a recovery before expiry is refused",
+          "id": "a seller SINGLE|ANYONECANPAY signature is refused",
+          "title": "a seller SINGLE|ANYONECANPAY signature is refused",
+          "expected": {
+            "ok": false,
+            "code": "UNCLOSED_SIGHASH"
+          }
+        },
+        {
+          "id": "a seller signature by another key is refused",
+          "title": "a seller signature by another key is refused",
+          "expected": {
+            "ok": false,
+            "code": "SIGNATURE_INVALID"
+          }
+        },
+        {
+          "id": "an ITEM offer refuses a different inscription",
+          "title": "an ITEM offer refuses a different inscription",
+          "expected": {
+            "ok": false,
+            "code": "SCOPE_MISMATCH"
+          }
+        },
+        {
+          "id": "a COLLECTION offer refuses an inscription outside its root",
+          "title": "a COLLECTION offer refuses an inscription outside its root",
+          "expected": {
+            "ok": false,
+            "code": "COLLECTION_MEMBERSHIP_NOT_PROVEN"
+          }
+        },
+        {
+          "id": "a TRAIT offer refuses a member without the trait",
+          "title": "a TRAIT offer refuses a member without the trait",
+          "expected": {
+            "ok": false,
+            "code": "TRAIT_NOT_PROVEN"
+          }
+        },
+        {
+          "id": "another inscription travelling with the inscription to the buyer is refused",
+          "title": "another inscription travelling with the inscription to the buyer is refused",
+          "expected": {
+            "ok": false,
+            "code": "ASSET_MISDIRECTED"
+          }
+        },
+        {
+          "id": "seller runes that would follow the inscription to the buyer are refused",
+          "title": "seller runes that would follow the inscription to the buyer are refused",
+          "expected": {
+            "ok": false,
+            "code": "ASSET_MISDIRECTED"
+          }
+        },
+        {
+          "id": "policy keys in another order are a different funded output",
+          "title": "policy keys in another order are a different funded output",
+          "expected": {
+            "ok": false,
+            "code": "OFFER_OUTPUT_MISMATCH"
+          }
+        },
+        {
+          "id": "one key named for both policy signers is refused",
+          "title": "one key named for both policy signers is refused",
+          "expected": {
+            "ok": false,
+            "code": "POLICY_KEYS_INVALID"
+          }
+        },
+        {
+          "id": "an acceptance for another network is refused",
+          "title": "an acceptance for another network is refused",
+          "expected": {
+            "ok": false,
+            "code": "NETWORK_MISMATCH"
+          }
+        },
+        {
+          "id": "a locktime above the current height is refused",
+          "title": "a locktime above the current height is refused",
+          "expected": {
+            "ok": false,
+            "code": "LOCKTIME_INVALID"
+          }
+        },
+        {
+          "id": "a relative timelock on a seller input is refused",
+          "title": "a relative timelock on a seller input is refused",
+          "expected": {
+            "ok": false,
+            "code": "SEQUENCE_INVALID"
+          }
+        },
+        {
+          "id": "an output to a third party is refused",
+          "title": "an output to a third party is refused",
+          "expected": {
+            "ok": false,
+            "code": "OUTPUT_UNDESCRIBED"
+          }
+        },
+        {
+          "id": "asset outputs that take offer sats are refused",
+          "title": "asset outputs that take offer sats are refused",
+          "expected": {
+            "ok": false,
+            "code": "ASSET_OUTPUTS_UNBALANCED"
+          }
+        },
+        {
+          "id": "an inscription the authorities do not report on the named outpoint is refused",
+          "title": "an inscription the authorities do not report on the named outpoint is refused",
+          "expected": {
+            "ok": false,
+            "code": "ITEM_NOT_HELD"
+          }
+        },
+        {
+          "id": "the unversioned v1 acceptance shape is refused",
+          "title": "the unversioned v1 acceptance shape is refused",
+          "expected": {
+            "ok": false,
+            "code": "SCHEMA_UNSUPPORTED"
+          }
+        },
+        {
+          "id": "a valid recovery at the expiry height passes",
+          "title": "a valid recovery at the expiry height passes",
+          "expected": {
+            "ok": true,
+            "feeSats": "1000"
+          }
+        },
+        {
+          "id": "a recovery signed with SIGHASH_ALL passes",
+          "title": "a recovery signed with SIGHASH_ALL passes",
+          "expected": {
+            "ok": true,
+            "feeSats": "1000"
+          }
+        },
+        {
+          "id": "a recovery with no locktime is refused",
+          "title": "a recovery with no locktime is refused",
           "expected": {
             "ok": false,
             "code": "RECOVERY_BEFORE_EXPIRY"
+          }
+        },
+        {
+          "id": "a recovery one block before expiry is refused",
+          "title": "a recovery one block before expiry is refused",
+          "expected": {
+            "ok": false,
+            "code": "RECOVERY_BEFORE_EXPIRY"
+          }
+        },
+        {
+          "id": "a timestamp locktime is refused",
+          "title": "a timestamp locktime is refused",
+          "expected": {
+            "ok": false,
+            "code": "LOCKTIME_INVALID"
+          }
+        },
+        {
+          "id": "a final sequence is refused because it disables the locktime",
+          "title": "a final sequence is refused because it disables the locktime",
+          "expected": {
+            "ok": false,
+            "code": "SEQUENCE_FINAL"
           }
         },
         {
@@ -3709,18 +5088,66 @@
           }
         },
         {
-          "id": "a leaf without the recovery key is refused",
-          "title": "a leaf without the recovery key is refused",
+          "id": "key and CHECKLOCKTIMEVERIFY bytes inside pushed data are not a recovery leaf",
+          "title": "key and CHECKLOCKTIMEVERIFY bytes inside pushed data are not a recovery leaf",
           "expected": {
             "ok": false,
             "code": "RECOVERY_LEAF_MISMATCH"
+          }
+        },
+        {
+          "id": "a control block that does not commit the leaf is refused",
+          "title": "a control block that does not commit the leaf is refused",
+          "expected": {
+            "ok": false,
+            "code": "CONTROL_BLOCK_MISMATCH"
+          }
+        },
+        {
+          "id": "a policy key cannot sign the recovery",
+          "title": "a policy key cannot sign the recovery",
+          "expected": {
+            "ok": false,
+            "code": "SIGNATURE_INVALID"
+          }
+        },
+        {
+          "id": "an unsigned recovery is refused",
+          "title": "an unsigned recovery is refused",
+          "expected": {
+            "ok": false,
+            "code": "SIGNATURE_MISSING"
+          }
+        },
+        {
+          "id": "a SIGHASH_NONE recovery is refused",
+          "title": "a SIGHASH_NONE recovery is refused",
+          "expected": {
+            "ok": false,
+            "code": "UNCLOSED_SIGHASH"
+          }
+        },
+        {
+          "id": "a recovery spending another input too is refused",
+          "title": "a recovery spending another input too is refused",
+          "expected": {
+            "ok": false,
+            "code": "RECOVERY_INPUTS_INVALID"
+          }
+        },
+        {
+          "id": "the unversioned v1 recovery shape is refused",
+          "title": "the unversioned v1 recovery shape is refused",
+          "expected": {
+            "ok": false,
+            "code": "SCHEMA_UNSUPPORTED"
           }
         }
       ]
     },
     "offline-signing": {
       "file": "offline-signing-vectors.json",
-      "count": 16,
+      "count": 33,
       "description": "Expected transaction manifest and signed result comparison vectors.",
       "version": 1,
       "vectors": [
@@ -3764,8 +5191,76 @@
           }
         },
         {
-          "id": "a signed result matching the manifest is accepted",
-          "title": "a signed result matching the manifest is accepted",
+          "id": "the same outpoint presented twice is refused",
+          "title": "the same outpoint presented twice is refused",
+          "expected": {
+            "ok": false,
+            "code": "INPUT_DUPLICATED"
+          }
+        },
+        {
+          "id": "a user input without its approved sighash is refused",
+          "title": "a user input without its approved sighash is refused",
+          "expected": {
+            "ok": false,
+            "code": "SIGNING_POLICY_INVALID"
+          }
+        },
+        {
+          "id": "a manifest that does not fix version and locktime is refused",
+          "title": "a manifest that does not fix version and locktime is refused",
+          "expected": {
+            "ok": false,
+            "code": "TRANSACTION_INVALID"
+          }
+        },
+        {
+          "id": "an expected asset without a quantity is refused",
+          "title": "an expected asset without a quantity is refused",
+          "expected": {
+            "ok": false,
+            "code": "ASSET_EXPECTATION_INVALID"
+          }
+        },
+        {
+          "id": "a v1 manifest is refused rather than reinterpreted",
+          "title": "a v1 manifest is refused rather than reinterpreted",
+          "expected": {
+            "ok": false,
+            "code": "SCHEMA_UNSUPPORTED"
+          }
+        },
+        {
+          "id": "a signed transaction matching the manifest is accepted",
+          "title": "a signed transaction matching the manifest is accepted",
+          "expected": {
+            "ok": true
+          }
+        },
+        {
+          "id": "a signed PSBT v0 matching the manifest is accepted",
+          "title": "a signed PSBT v0 matching the manifest is accepted",
+          "expected": {
+            "ok": true
+          }
+        },
+        {
+          "id": "a signed PSBT v2 matching the manifest is accepted",
+          "title": "a signed PSBT v2 matching the manifest is accepted",
+          "expected": {
+            "ok": true
+          }
+        },
+        {
+          "id": "a purchase that preserves the seller signature is accepted",
+          "title": "a purchase that preserves the seller signature is accepted",
+          "expected": {
+            "ok": true
+          }
+        },
+        {
+          "id": "a purchase PSBT that preserves the seller signature is accepted",
+          "title": "a purchase PSBT that preserves the seller signature is accepted",
           "expected": {
             "ok": true
           }
@@ -3811,6 +5306,30 @@
           }
         },
         {
+          "id": "P-R12: a changed sequence is refused",
+          "title": "P-R12: a changed sequence is refused",
+          "expected": {
+            "ok": false,
+            "code": "SEQUENCE_CHANGED"
+          }
+        },
+        {
+          "id": "P-R12: a changed locktime is refused",
+          "title": "P-R12: a changed locktime is refused",
+          "expected": {
+            "ok": false,
+            "code": "TRANSACTION_CHANGED"
+          }
+        },
+        {
+          "id": "P-R12: a changed version is refused",
+          "title": "P-R12: a changed version is refused",
+          "expected": {
+            "ok": false,
+            "code": "TRANSACTION_CHANGED"
+          }
+        },
+        {
           "id": "a missing user signature is refused",
           "title": "a missing user signature is refused",
           "expected": {
@@ -3819,11 +5338,11 @@
           }
         },
         {
-          "id": "a signature on a foreign input is refused",
-          "title": "a signature on a foreign input is refused",
+          "id": "a signature made over another transaction is refused",
+          "title": "a signature made over another transaction is refused",
           "expected": {
             "ok": false,
-            "code": "SIGNATURE_ON_FOREIGN_INPUT"
+            "code": "SIGNATURE_INVALID"
           }
         },
         {
@@ -3835,11 +5354,51 @@
           }
         },
         {
+          "id": "a PSBT naming a different spent output is refused",
+          "title": "a PSBT naming a different spent output is refused",
+          "expected": {
+            "ok": false,
+            "code": "PREVOUT_MISMATCH"
+          }
+        },
+        {
           "id": "a protected asset that moved elsewhere is refused",
           "title": "a protected asset that moved elsewhere is refused",
           "expected": {
             "ok": false,
             "code": "PROTECTED_ASSET_MISPLACED"
+          }
+        },
+        {
+          "id": "a protected asset observed with another quantity is refused",
+          "title": "a protected asset observed with another quantity is refused",
+          "expected": {
+            "ok": false,
+            "code": "PROTECTED_ASSET_MISPLACED"
+          }
+        },
+        {
+          "id": "P-R11: a result without protected asset observations is refused",
+          "title": "P-R11: a result without protected asset observations is refused",
+          "expected": {
+            "ok": false,
+            "code": "PROTECTED_ASSET_OBSERVATION_MISSING"
+          }
+        },
+        {
+          "id": "the seller signature changed after it was presented is refused",
+          "title": "the seller signature changed after it was presented is refused",
+          "expected": {
+            "ok": false,
+            "code": "FOREIGN_SIGNATURE_CHANGED"
+          }
+        },
+        {
+          "id": "a signature on a foreign input is refused",
+          "title": "a signature on a foreign input is refused",
+          "expected": {
+            "ok": false,
+            "code": "SIGNATURE_ON_FOREIGN_INPUT"
           }
         },
         {
@@ -3854,7 +5413,7 @@
     },
     "purchase": {
       "file": "purchase-vectors.json",
-      "count": 11,
+      "count": 17,
       "description": "Conformance vectors for completing an Ordex public ask. Each case names a transaction shape, the order terms, and the exact verdict a compatible verifier must reach. The rules verified here are stated in spec/purchase.md.",
       "version": 1,
       "vectors": [
@@ -3945,13 +5504,61 @@
             "ok": false,
             "code": "INPUT_VALUE_UNKNOWN"
           }
+        },
+        {
+          "id": "arrangement-core-native-single-dummy",
+          "title": "arrangement-core-native-single-dummy",
+          "expected": {
+            "ok": true,
+            "sharedIndex": 1
+          }
+        },
+        {
+          "id": "core-native-receiver-one-sat-short",
+          "title": "core-native-receiver-one-sat-short",
+          "expected": {
+            "ok": false,
+            "code": "SAT_FLOW_SHORTFALL"
+          }
+        },
+        {
+          "id": "nonzero-asset-offset-inside-offered-output",
+          "title": "nonzero-asset-offset-inside-offered-output",
+          "expected": {
+            "ok": true,
+            "sharedIndex": 2
+          }
+        },
+        {
+          "id": "insufficient-padding-ahead-of-offered-input",
+          "title": "insufficient-padding-ahead-of-offered-input",
+          "expected": {
+            "ok": false,
+            "code": "SAT_FLOW_SHORTFALL"
+          }
+        },
+        {
+          "id": "seller-payout-raised-above-the-ask",
+          "title": "seller-payout-raised-above-the-ask",
+          "expected": {
+            "ok": false,
+            "code": "SELLER_VALUE_MISMATCH"
+          }
+        },
+        {
+          "id": "malformed-input-entry-ahead-of-offered",
+          "title": "malformed-input-entry-ahead-of-offered",
+          "expected": {
+            "ok": false,
+            "code": "INPUT_VALUE_UNKNOWN"
+          }
         }
       ]
     },
     "rune-burn": {
       "file": "rune-burn-vectors.json",
-      "count": 25,
-      "description": "Conformance vectors for the Ordex rune burn rule. Each case names the output scripts of a final transaction, what the rune index reports about each input being spent, and the exact verdict a compatible verifier must reach. The rules verified here are stated in spec/runes.md.",
+      "count": 90,
+      "description": "Conformance vectors for the Ordex rune burn rule. Each case names the output scripts of a final transaction, what the rune index reports about each input being spent, and the exact verdict a compatible verifier must reach. Deciphered fields and allocations match ord 0.29.0 (commit 7e37a3bd), checked by conformance/ord-differential. The rules verified here are stated in spec/runes.md.",
       "version": 1,
       "vectors": [
         {
@@ -4187,12 +5794,600 @@
             "code": "CENOTAPH_WITH_UNPROVEN_INPUT",
             "flaw": "UNRECOGNIZED_EVEN_TAG"
           }
+        },
+        {
+          "id": "duplicate-pointer-is-a-cenotaph",
+          "title": "duplicate-pointer-is-a-cenotaph",
+          "expected": {
+            "safe": false,
+            "runestone": "CENOTAPH",
+            "code": "CENOTAPH_BURNS_BALANCE",
+            "flaw": "UNRECOGNIZED_EVEN_TAG"
+          }
+        },
+        {
+          "id": "premine-without-etching-is-a-cenotaph",
+          "title": "premine-without-etching-is-a-cenotaph",
+          "expected": {
+            "safe": false,
+            "runestone": "CENOTAPH",
+            "code": "CENOTAPH_BURNS_BALANCE",
+            "flaw": "UNRECOGNIZED_EVEN_TAG"
+          }
+        },
+        {
+          "id": "incomplete-mint-is-a-cenotaph",
+          "title": "incomplete-mint-is-a-cenotaph",
+          "expected": {
+            "safe": false,
+            "runestone": "CENOTAPH",
+            "code": "CENOTAPH_BURNS_BALANCE",
+            "flaw": "UNRECOGNIZED_EVEN_TAG"
+          }
+        },
+        {
+          "id": "pointer-to-its-own-op-return-burns",
+          "title": "pointer-to-its-own-op-return-burns",
+          "expected": {
+            "safe": false,
+            "runestone": "RUNESTONE",
+            "code": "ALLOCATION_BURNS_BALANCE"
+          }
+        },
+        {
+          "id": "pointer-to-its-own-op-return-burns-exact",
+          "title": "pointer-to-its-own-op-return-burns-exact",
+          "expected": {
+            "safe": false,
+            "runestone": "RUNESTONE",
+            "code": "ALLOCATION_BURNS_BALANCE"
+          }
+        },
+        {
+          "id": "duplicate-flags-is-a-cenotaph",
+          "title": "duplicate-flags-is-a-cenotaph",
+          "expected": {
+            "safe": false,
+            "runestone": "CENOTAPH",
+            "code": "CENOTAPH_BURNS_BALANCE",
+            "flaw": "UNRECOGNIZED_EVEN_TAG"
+          }
+        },
+        {
+          "id": "duplicate-mint-is-a-cenotaph",
+          "title": "duplicate-mint-is-a-cenotaph",
+          "expected": {
+            "safe": false,
+            "runestone": "CENOTAPH",
+            "code": "CENOTAPH_BURNS_BALANCE",
+            "flaw": "UNRECOGNIZED_EVEN_TAG"
+          }
+        },
+        {
+          "id": "mint-with-zero-block-and-nonzero-tx",
+          "title": "mint-with-zero-block-and-nonzero-tx",
+          "expected": {
+            "safe": false,
+            "runestone": "CENOTAPH",
+            "code": "CENOTAPH_BURNS_BALANCE",
+            "flaw": "UNRECOGNIZED_EVEN_TAG"
+          }
+        },
+        {
+          "id": "mint-tx-beyond-u32",
+          "title": "mint-tx-beyond-u32",
+          "expected": {
+            "safe": false,
+            "runestone": "CENOTAPH",
+            "code": "CENOTAPH_BURNS_BALANCE",
+            "flaw": "UNRECOGNIZED_EVEN_TAG"
+          }
+        },
+        {
+          "id": "mint-block-beyond-u64",
+          "title": "mint-block-beyond-u64",
+          "expected": {
+            "safe": false,
+            "runestone": "CENOTAPH",
+            "code": "CENOTAPH_BURNS_BALANCE",
+            "flaw": "UNRECOGNIZED_EVEN_TAG"
+          }
+        },
+        {
+          "id": "valid-mint",
+          "title": "valid-mint",
+          "expected": {
+            "safe": true,
+            "runestone": "RUNESTONE"
+          }
+        },
+        {
+          "id": "etching-flag-alone",
+          "title": "etching-flag-alone",
+          "expected": {
+            "safe": true,
+            "runestone": "RUNESTONE"
+          }
+        },
+        {
+          "id": "etching-with-every-field",
+          "title": "etching-with-every-field",
+          "expected": {
+            "safe": true,
+            "runestone": "RUNESTONE"
+          }
+        },
+        {
+          "id": "turbo-flag-without-etching",
+          "title": "turbo-flag-without-etching",
+          "expected": {
+            "safe": false,
+            "runestone": "CENOTAPH",
+            "code": "CENOTAPH_BURNS_BALANCE",
+            "flaw": "UNRECOGNIZED_FLAG"
+          }
+        },
+        {
+          "id": "unknown-flag-bit",
+          "title": "unknown-flag-bit",
+          "expected": {
+            "safe": false,
+            "runestone": "CENOTAPH",
+            "code": "CENOTAPH_BURNS_BALANCE",
+            "flaw": "UNRECOGNIZED_FLAG"
+          }
+        },
+        {
+          "id": "cenotaph-flag-bit-127",
+          "title": "cenotaph-flag-bit-127",
+          "expected": {
+            "safe": false,
+            "runestone": "CENOTAPH",
+            "code": "CENOTAPH_BURNS_BALANCE",
+            "flaw": "UNRECOGNIZED_FLAG"
+          }
+        },
+        {
+          "id": "cap-without-terms-flag",
+          "title": "cap-without-terms-flag",
+          "expected": {
+            "safe": false,
+            "runestone": "CENOTAPH",
+            "code": "CENOTAPH_BURNS_BALANCE",
+            "flaw": "UNRECOGNIZED_EVEN_TAG"
+          }
+        },
+        {
+          "id": "offset-end-beyond-u64",
+          "title": "offset-end-beyond-u64",
+          "expected": {
+            "safe": false,
+            "runestone": "CENOTAPH",
+            "code": "CENOTAPH_BURNS_BALANCE",
+            "flaw": "UNRECOGNIZED_EVEN_TAG"
+          }
+        },
+        {
+          "id": "supply-at-u128-max-is-readable",
+          "title": "supply-at-u128-max-is-readable",
+          "expected": {
+            "safe": true,
+            "runestone": "RUNESTONE"
+          }
+        },
+        {
+          "id": "supply-overflow-cap-times-amount",
+          "title": "supply-overflow-cap-times-amount",
+          "expected": {
+            "safe": false,
+            "runestone": "CENOTAPH",
+            "code": "CENOTAPH_BURNS_BALANCE",
+            "flaw": "SUPPLY_OVERFLOW"
+          }
+        },
+        {
+          "id": "supply-overflow-premine-plus-terms",
+          "title": "supply-overflow-premine-plus-terms",
+          "expected": {
+            "safe": false,
+            "runestone": "CENOTAPH",
+            "code": "CENOTAPH_BURNS_BALANCE",
+            "flaw": "SUPPLY_OVERFLOW"
+          }
+        },
+        {
+          "id": "divisibility-above-max-is-ignored",
+          "title": "divisibility-above-max-is-ignored",
+          "expected": {
+            "safe": true,
+            "runestone": "RUNESTONE"
+          }
+        },
+        {
+          "id": "invalid-odd-fields-without-etching-are-ignored",
+          "title": "invalid-odd-fields-without-etching-are-ignored",
+          "expected": {
+            "safe": true,
+            "runestone": "RUNESTONE"
+          }
+        },
+        {
+          "id": "symbol-surrogate-is-ignored",
+          "title": "symbol-surrogate-is-ignored",
+          "expected": {
+            "safe": true,
+            "runestone": "RUNESTONE"
+          }
+        },
+        {
+          "id": "symbol-above-max-is-ignored",
+          "title": "symbol-above-max-is-ignored",
+          "expected": {
+            "safe": true,
+            "runestone": "RUNESTONE"
+          }
+        },
+        {
+          "id": "spacers-above-max-are-ignored",
+          "title": "spacers-above-max-are-ignored",
+          "expected": {
+            "safe": true,
+            "runestone": "RUNESTONE"
+          }
+        },
+        {
+          "id": "max-rune-name",
+          "title": "max-rune-name",
+          "expected": {
+            "safe": true,
+            "runestone": "RUNESTONE"
+          }
+        },
+        {
+          "id": "pointer-u128-max-is-a-cenotaph",
+          "title": "pointer-u128-max-is-a-cenotaph",
+          "expected": {
+            "safe": false,
+            "runestone": "CENOTAPH",
+            "code": "CENOTAPH_BURNS_BALANCE",
+            "flaw": "UNRECOGNIZED_EVEN_TAG"
+          }
+        },
+        {
+          "id": "tag-values-are-not-read-as-tags",
+          "title": "tag-values-are-not-read-as-tags",
+          "expected": {
+            "safe": true,
+            "runestone": "RUNESTONE"
+          }
+        },
+        {
+          "id": "multiple-edicts-delta-encoded",
+          "title": "multiple-edicts-delta-encoded",
+          "expected": {
+            "safe": true,
+            "runestone": "RUNESTONE"
+          }
+        },
+        {
+          "id": "edict-output-beyond-u32",
+          "title": "edict-output-beyond-u32",
+          "expected": {
+            "safe": false,
+            "runestone": "CENOTAPH",
+            "code": "CENOTAPH_BURNS_BALANCE",
+            "flaw": "EDICT_OUTPUT"
+          }
+        },
+        {
+          "id": "edict-block-u128-max",
+          "title": "edict-block-u128-max",
+          "expected": {
+            "safe": false,
+            "runestone": "CENOTAPH",
+            "code": "CENOTAPH_BURNS_BALANCE",
+            "flaw": "EDICT_RUNE_ID"
+          }
+        },
+        {
+          "id": "tag-without-value",
+          "title": "tag-without-value",
+          "expected": {
+            "safe": false,
+            "runestone": "CENOTAPH",
+            "code": "CENOTAPH_BURNS_BALANCE",
+            "flaw": "TRUNCATED_FIELD"
+          }
+        },
+        {
+          "id": "pushdata1-missing-length",
+          "title": "pushdata1-missing-length",
+          "expected": {
+            "safe": false,
+            "runestone": "CENOTAPH",
+            "code": "CENOTAPH_BURNS_BALANCE",
+            "flaw": "INVALID_SCRIPT"
+          }
+        },
+        {
+          "id": "pushdata2-truncated-length",
+          "title": "pushdata2-truncated-length",
+          "expected": {
+            "safe": false,
+            "runestone": "CENOTAPH",
+            "code": "CENOTAPH_BURNS_BALANCE",
+            "flaw": "INVALID_SCRIPT"
+          }
+        },
+        {
+          "id": "pushdata4-length-past-end",
+          "title": "pushdata4-length-past-end",
+          "expected": {
+            "safe": false,
+            "runestone": "CENOTAPH",
+            "code": "CENOTAPH_BURNS_BALANCE",
+            "flaw": "INVALID_SCRIPT"
+          }
+        },
+        {
+          "id": "non-minimal-pushdata1-is-a-push",
+          "title": "non-minimal-pushdata1-is-a-push",
+          "expected": {
+            "safe": true,
+            "runestone": "RUNESTONE"
+          }
+        },
+        {
+          "id": "op-1negate-is-an-opcode",
+          "title": "op-1negate-is-an-opcode",
+          "expected": {
+            "safe": false,
+            "runestone": "CENOTAPH",
+            "code": "CENOTAPH_BURNS_BALANCE",
+            "flaw": "OPCODE"
+          }
+        },
+        {
+          "id": "op-reserved-is-an-opcode",
+          "title": "op-reserved-is-an-opcode",
+          "expected": {
+            "safe": false,
+            "runestone": "CENOTAPH",
+            "code": "CENOTAPH_BURNS_BALANCE",
+            "flaw": "OPCODE"
+          }
+        },
+        {
+          "id": "empty-runestone",
+          "title": "empty-runestone",
+          "expected": {
+            "safe": true,
+            "runestone": "RUNESTONE"
+          }
+        },
+        {
+          "id": "truncated-push-before-magic-is-skipped",
+          "title": "truncated-push-before-magic-is-skipped",
+          "expected": {
+            "safe": true,
+            "runestone": "RUNESTONE"
+          }
+        },
+        {
+          "id": "runestone-after-plain-op-return",
+          "title": "runestone-after-plain-op-return",
+          "expected": {
+            "safe": true,
+            "runestone": "RUNESTONE"
+          }
+        },
+        {
+          "id": "truncated-push-after-magic",
+          "title": "truncated-push-after-magic",
+          "expected": {
+            "safe": false,
+            "runestone": "CENOTAPH",
+            "code": "CENOTAPH_BURNS_BALANCE",
+            "flaw": "INVALID_SCRIPT"
+          }
+        },
+        {
+          "id": "bare-op-return-is-not-a-runestone",
+          "title": "bare-op-return-is-not-a-runestone",
+          "expected": {
+            "safe": true,
+            "runestone": "NONE"
+          }
+        },
+        {
+          "id": "odd-tag-127-is-ignored",
+          "title": "odd-tag-127-is-ignored",
+          "expected": {
+            "safe": true,
+            "runestone": "RUNESTONE"
+          }
+        },
+        {
+          "id": "edict-to-op-return-burns",
+          "title": "edict-to-op-return-burns",
+          "expected": {
+            "safe": false,
+            "runestone": "RUNESTONE",
+            "code": "ALLOCATION_BURNS_BALANCE"
+          }
+        },
+        {
+          "id": "edict-zero-amount-to-op-return-burns-all",
+          "title": "edict-zero-amount-to-op-return-burns-all",
+          "expected": {
+            "safe": false,
+            "runestone": "RUNESTONE",
+            "code": "ALLOCATION_BURNS_BALANCE"
+          }
+        },
+        {
+          "id": "edict-for-unheld-rune-is-skipped",
+          "title": "edict-for-unheld-rune-is-skipped",
+          "expected": {
+            "safe": true,
+            "runestone": "RUNESTONE"
+          }
+        },
+        {
+          "id": "split-zero-amount-across-spendable-outputs",
+          "title": "split-zero-amount-across-spendable-outputs",
+          "expected": {
+            "safe": true,
+            "runestone": "RUNESTONE"
+          }
+        },
+        {
+          "id": "split-fixed-amount-until-exhausted",
+          "title": "split-fixed-amount-until-exhausted",
+          "expected": {
+            "safe": true,
+            "runestone": "RUNESTONE"
+          }
+        },
+        {
+          "id": "no-runestone-and-no-spendable-output-burns",
+          "title": "no-runestone-and-no-spendable-output-burns",
+          "expected": {
+            "safe": false,
+            "runestone": "NONE",
+            "code": "ALLOCATION_BURNS_BALANCE"
+          }
+        },
+        {
+          "id": "no-spendable-output-burns-counted",
+          "title": "no-spendable-output-burns-counted",
+          "expected": {
+            "safe": false,
+            "runestone": "NONE",
+            "code": "ALLOCATION_BURNS_BALANCE"
+          }
+        },
+        {
+          "id": "pointer-takes-the-leftover",
+          "title": "pointer-takes-the-leftover",
+          "expected": {
+            "safe": true,
+            "runestone": "RUNESTONE"
+          }
+        },
+        {
+          "id": "cenotaph-burns-exact-balances",
+          "title": "cenotaph-burns-exact-balances",
+          "expected": {
+            "safe": false,
+            "runestone": "CENOTAPH",
+            "code": "CENOTAPH_BURNS_BALANCE",
+            "flaw": "UNRECOGNIZED_EVEN_TAG"
+          }
+        },
+        {
+          "id": "mint-of-held-rune-needs-the-mint-result",
+          "title": "mint-of-held-rune-needs-the-mint-result",
+          "expected": {
+            "safe": false,
+            "runestone": "RUNESTONE",
+            "code": "RUNE_MINT_UNRESOLVED"
+          }
+        },
+        {
+          "id": "two-runes-one-left-for-an-op-return-pointer",
+          "title": "two-runes-one-left-for-an-op-return-pointer",
+          "expected": {
+            "safe": false,
+            "runestone": "RUNESTONE",
+            "code": "ALLOCATION_BURNS_BALANCE"
+          }
+        },
+        {
+          "id": "edicts-cover-everything-before-an-op-return-pointer",
+          "title": "edicts-cover-everything-before-an-op-return-pointer",
+          "expected": {
+            "safe": true,
+            "runestone": "RUNESTONE"
+          }
+        },
+        {
+          "id": "op-return-pointer-with-edicts-needs-balances",
+          "title": "op-return-pointer-with-edicts-needs-balances",
+          "expected": {
+            "safe": false,
+            "runestone": "RUNESTONE",
+            "code": "RUNE_BALANCES_REQUIRED"
+          }
+        },
+        {
+          "id": "unindexed-input-with-a-burn-path",
+          "title": "unindexed-input-with-a-burn-path",
+          "expected": {
+            "safe": false,
+            "runestone": "RUNESTONE",
+            "code": "BURN_PATH_WITH_UNPROVEN_INPUT"
+          }
+        },
+        {
+          "id": "unindexed-input-without-a-burn-path",
+          "title": "unindexed-input-without-a-burn-path",
+          "expected": {
+            "safe": true,
+            "runestone": "RUNESTONE"
+          }
+        },
+        {
+          "id": "counted-edict-to-op-return-needs-balances",
+          "title": "counted-edict-to-op-return-needs-balances",
+          "expected": {
+            "safe": false,
+            "runestone": "RUNESTONE",
+            "code": "RUNE_BALANCES_REQUIRED"
+          }
+        },
+        {
+          "id": "outputs-incomplete",
+          "title": "outputs-incomplete",
+          "expected": {
+            "safe": false,
+            "runestone": "NONE",
+            "code": "RUNE_OUTPUTS_INCOMPLETE"
+          }
+        },
+        {
+          "id": "contradictory-count-and-balances",
+          "title": "contradictory-count-and-balances",
+          "expected": {
+            "safe": false,
+            "runestone": "NONE",
+            "code": "MALFORMED_RUNE_BALANCE"
+          }
+        },
+        {
+          "id": "allocation-matching-the-plan-is-accepted",
+          "title": "allocation-matching-the-plan-is-accepted",
+          "expected": {
+            "ok": true,
+            "safe": true,
+            "runestone": "RUNESTONE"
+          }
+        },
+        {
+          "id": "allocation-differing-from-the-plan-is-refused",
+          "title": "allocation-differing-from-the-plan-is-refused",
+          "expected": {
+            "ok": false,
+            "code": "RUNE_ALLOCATION_MISMATCH",
+            "safe": true,
+            "runestone": "RUNESTONE"
+          }
         }
       ]
     },
     "safeops": {
       "file": "safeops-vectors.json",
-      "count": 17,
+      "count": 45,
       "description": "SafeOps plan and signed result vectors. Every plan digest in this file was computed by safeopsPlanDigest.",
       "version": 1,
       "vectors": [
@@ -4212,11 +6407,26 @@
           }
         },
         {
+          "id": "P-R04: the same outpoint spent twice is refused",
+          "title": "P-R04: the same outpoint spent twice is refused",
+          "expected": {
+            "ok": false,
+            "code": "INPUT_DUPLICATED"
+          }
+        },
+        {
           "id": "a cardinal operation refuses an input that carries an inscription",
           "title": "a cardinal operation refuses an input that carries an inscription",
           "expected": {
             "ok": false,
             "code": "ASSET_IN_CARDINAL_OPERATION"
+          }
+        },
+        {
+          "id": "an inscription at offset 0 moves with the first sat of its input",
+          "title": "an inscription at offset 0 moves with the first sat of its input",
+          "expected": {
+            "ok": true
           }
         },
         {
@@ -4236,11 +6446,49 @@
           }
         },
         {
-          "id": "a transition against the sat flow is refused",
-          "title": "a transition against the sat flow is refused",
+          "id": "P-R01: an inscription 1500 sats in is not delivered to output 0",
+          "title": "P-R01: an inscription 1500 sats in is not delivered to output 0",
           "expected": {
             "ok": false,
-            "code": "TRANSITION_SAT_FLOW_MISMATCH"
+            "code": "TRANSITION_MISMATCH"
+          }
+        },
+        {
+          "id": "P-R01: the same inscription is correctly planned to output 1",
+          "title": "P-R01: the same inscription is correctly planned to output 1",
+          "expected": {
+            "ok": true
+          }
+        },
+        {
+          "id": "an inscription whose sat would fall into the fee is refused",
+          "title": "an inscription whose sat would fall into the fee is refused",
+          "expected": {
+            "ok": false,
+            "code": "ASSET_TO_FEE"
+          }
+        },
+        {
+          "id": "an inscription below the product postage floor is refused",
+          "title": "an inscription below the product postage floor is refused",
+          "expected": {
+            "ok": false,
+            "code": "POSTAGE_BELOW_FLOOR"
+          }
+        },
+        {
+          "id": "a rare sat range delivered whole is accepted",
+          "title": "a rare sat range delivered whole is accepted",
+          "expected": {
+            "ok": true
+          }
+        },
+        {
+          "id": "a rare sat range split across outputs is refused",
+          "title": "a rare sat range split across outputs is refused",
+          "expected": {
+            "ok": false,
+            "code": "RARE_SAT_RANGE_SPLIT"
           }
         },
         {
@@ -4260,11 +6508,18 @@
           }
         },
         {
-          "id": "a dust output is refused",
-          "title": "a dust output is refused",
+          "id": "an output below its script dust threshold is refused",
+          "title": "an output below its script dust threshold is refused",
           "expected": {
             "ok": false,
             "code": "DUST_OUTPUT"
+          }
+        },
+        {
+          "id": "a P2WPKH output at the Bitcoin Core dust threshold of 294 sats is accepted",
+          "title": "a P2WPKH output at the Bitcoin Core dust threshold of 294 sats is accepted",
+          "expected": {
+            "ok": true
           }
         },
         {
@@ -4273,6 +6528,131 @@
           "expected": {
             "ok": false,
             "code": "RUNE_INPUT_MISSING_ALLOCATION"
+          }
+        },
+        {
+          "id": "D7: a rune on a dust output moves with an asset-free funding input",
+          "title": "D7: a rune on a dust output moves with an asset-free funding input",
+          "expected": {
+            "ok": true
+          }
+        },
+        {
+          "id": "D7: a funding input of a rune transfer that carries an inscription is refused",
+          "title": "D7: a funding input of a rune transfer that carries an inscription is refused",
+          "expected": {
+            "ok": false,
+            "code": "RUNE_INPUT_MISSING_ALLOCATION"
+          }
+        },
+        {
+          "id": "D7: a rune transfer whose inputs are all asset-free is refused",
+          "title": "D7: a rune transfer whose inputs are all asset-free is refused",
+          "expected": {
+            "ok": false,
+            "code": "RUNE_INPUT_MISSING_ALLOCATION"
+          }
+        },
+        {
+          "id": "P-R02: a zero-sat runestone with a proved allocation is accepted",
+          "title": "P-R02: a zero-sat runestone with a proved allocation is accepted",
+          "expected": {
+            "ok": true
+          }
+        },
+        {
+          "id": "a runestone whose edict names its own OP_RETURN burns runes and is refused",
+          "title": "a runestone whose edict names its own OP_RETURN burns runes and is refused",
+          "expected": {
+            "ok": false,
+            "code": "ALLOCATION_BURNS_BALANCE"
+          }
+        },
+        {
+          "id": "a rune transition that states the wrong quantity is refused",
+          "title": "a rune transition that states the wrong quantity is refused",
+          "expected": {
+            "ok": false,
+            "code": "RUNE_ALLOCATION_MISMATCH"
+          }
+        },
+        {
+          "id": "a data output that carries value is refused as a burn",
+          "title": "a data output that carries value is refused as a burn",
+          "expected": {
+            "ok": false,
+            "code": "DATA_OUTPUT_BURNS_VALUE"
+          }
+        },
+        {
+          "id": "an OP_RETURN given a spendable role is refused",
+          "title": "an OP_RETURN given a spendable role is refused",
+          "expected": {
+            "ok": false,
+            "code": "DATA_OUTPUT_ROLE_MISMATCH"
+          }
+        },
+        {
+          "id": "an OP_RETURN that is not a runestone is refused",
+          "title": "an OP_RETURN that is not a runestone is refused",
+          "expected": {
+            "ok": false,
+            "code": "DATA_OUTPUT_NOT_PERMITTED"
+          }
+        },
+        {
+          "id": "a Counterparty attachment moves to the first spendable output",
+          "title": "a Counterparty attachment moves to the first spendable output",
+          "expected": {
+            "ok": true
+          }
+        },
+        {
+          "id": "a Counterparty attachment planned along its sat range is refused",
+          "title": "a Counterparty attachment planned along its sat range is refused",
+          "expected": {
+            "ok": false,
+            "code": "TRANSITION_MISMATCH"
+          }
+        },
+        {
+          "id": "P-R03: a null signing policy is refused, never thrown on",
+          "title": "P-R03: a null signing policy is refused, never thrown on",
+          "expected": {
+            "ok": false,
+            "code": "SIGNING_INVALID"
+          }
+        },
+        {
+          "id": "a signing policy that skips an input is refused",
+          "title": "a signing policy that skips an input is refused",
+          "expected": {
+            "ok": false,
+            "code": "SIGNING_INVALID"
+          }
+        },
+        {
+          "id": "a sighash that lets the transaction change after signing is refused",
+          "title": "a sighash that lets the transaction change after signing is refused",
+          "expected": {
+            "ok": false,
+            "code": "SIGHASH_NOT_PERMITTED"
+          }
+        },
+        {
+          "id": "a plan that does not fix version and locktime is refused",
+          "title": "a plan that does not fix version and locktime is refused",
+          "expected": {
+            "ok": false,
+            "code": "TRANSACTION_INVALID"
+          }
+        },
+        {
+          "id": "a v1 plan is refused rather than reinterpreted",
+          "title": "a v1 plan is refused rather than reinterpreted",
+          "expected": {
+            "ok": false,
+            "code": "SCHEMA_UNSUPPORTED"
           }
         },
         {
@@ -4286,6 +6666,13 @@
         {
           "id": "a fully signed result matching its plan is accepted",
           "title": "a fully signed result matching its plan is accepted",
+          "expected": {
+            "ok": true
+          }
+        },
+        {
+          "id": "a signed rune transfer with its runestone is accepted",
+          "title": "a signed rune transfer with its runestone is accepted",
           "expected": {
             "ok": true
           }
@@ -4315,11 +6702,11 @@
           }
         },
         {
-          "id": "a signature outside the signing policy is refused",
-          "title": "a signature outside the signing policy is refused",
+          "id": "a signature made over another transaction is refused",
+          "title": "a signature made over another transaction is refused",
           "expected": {
             "ok": false,
-            "code": "UNEXPECTED_SIGNATURE"
+            "code": "SIGNATURE_INVALID"
           }
         },
         {
@@ -4329,12 +6716,36 @@
             "ok": false,
             "code": "SIGHASH_CHANGED"
           }
+        },
+        {
+          "id": "a changed sequence is refused",
+          "title": "a changed sequence is refused",
+          "expected": {
+            "ok": false,
+            "code": "SEQUENCE_CHANGED"
+          }
+        },
+        {
+          "id": "a changed locktime is refused",
+          "title": "a changed locktime is refused",
+          "expected": {
+            "ok": false,
+            "code": "TRANSACTION_CHANGED"
+          }
+        },
+        {
+          "id": "signed bytes that do not parse are refused",
+          "title": "signed bytes that do not parse are refused",
+          "expected": {
+            "ok": false,
+            "code": "MALFORMED_SIGNED_RESULT"
+          }
         }
       ]
     },
     "swap": {
       "file": "swap-vectors.json",
-      "count": 17,
+      "count": 34,
       "description": "Swap intent and acceptance plan vectors. Intent digests were computed by swapIntentDigest.",
       "version": 1,
       "vectors": [
@@ -4401,8 +6812,22 @@
           }
         },
         {
-          "id": "an acceptance plan matching its intent is accepted",
-          "title": "an acceptance plan matching its intent is accepted",
+          "id": "BTC for an inscription settles with the inscription at the maker",
+          "title": "BTC for an inscription settles with the inscription at the maker",
+          "expected": {
+            "ok": true
+          }
+        },
+        {
+          "id": "an inscription for BTC settles with the inscription at the taker",
+          "title": "an inscription for BTC settles with the inscription at the taker",
+          "expected": {
+            "ok": true
+          }
+        },
+        {
+          "id": "BTC for a rune settles with the exact rune amount at the maker",
+          "title": "BTC for a rune settles with the exact rune amount at the maker",
           "expected": {
             "ok": true
           }
@@ -4413,6 +6838,14 @@
           "expected": {
             "ok": false,
             "code": "INTENT_DIGEST_MISMATCH"
+          }
+        },
+        {
+          "id": "a v1 acceptance plan is refused rather than reinterpreted",
+          "title": "a v1 acceptance plan is refused rather than reinterpreted",
+          "expected": {
+            "ok": false,
+            "code": "SCHEMA_UNSUPPORTED"
           }
         },
         {
@@ -4448,8 +6881,40 @@
           }
         },
         {
-          "id": "a consideration shortfall is refused",
-          "title": "a consideration shortfall is refused",
+          "id": "P-R09: a required rune the taker never supplies is refused",
+          "title": "P-R09: a required rune the taker never supplies is refused",
+          "expected": {
+            "ok": false,
+            "code": "CONSIDERATION_SHORTFALL"
+          }
+        },
+        {
+          "id": "a required rune delivered short is refused",
+          "title": "a required rune delivered short is refused",
+          "expected": {
+            "ok": false,
+            "code": "CONSIDERATION_SHORTFALL"
+          }
+        },
+        {
+          "id": "P-R10: an inscription the maker gives, paid back to the maker, is refused",
+          "title": "P-R10: an inscription the maker gives, paid back to the maker, is refused",
+          "expected": {
+            "ok": false,
+            "code": "MAKER_ASSET_NOT_DELIVERED"
+          }
+        },
+        {
+          "id": "a taker receiving at a maker script is refused",
+          "title": "a taker receiving at a maker script is refused",
+          "expected": {
+            "ok": false,
+            "code": "PARTY_SCRIPTS_OVERLAP"
+          }
+        },
+        {
+          "id": "BTC below the requirement is refused",
+          "title": "BTC below the requirement is refused",
           "expected": {
             "ok": false,
             "code": "CONSIDERATION_SHORTFALL"
@@ -4464,11 +6929,90 @@
           }
         },
         {
-          "id": "a maker asset without a delivery transition is refused",
-          "title": "a maker asset without a delivery transition is refused",
+          "id": "a declared fee split that is not the value flow is refused",
+          "title": "a declared fee split that is not the value flow is refused",
           "expected": {
             "ok": false,
-            "code": "MAKER_ASSET_UNASSIGNED"
+            "code": "FEE_SPLIT_INVALID"
+          }
+        },
+        {
+          "id": "an output to neither party is refused",
+          "title": "an output to neither party is refused",
+          "expected": {
+            "ok": false,
+            "code": "OUTPUT_UNOWNED"
+          }
+        },
+        {
+          "id": "a maker outpoint that does not carry what it gives is refused",
+          "title": "a maker outpoint that does not carry what it gives is refused",
+          "expected": {
+            "ok": false,
+            "code": "GIVE_NOT_HELD"
+          }
+        },
+        {
+          "id": "a taker asset nobody traded, landing with the maker, is refused",
+          "title": "a taker asset nobody traded, landing with the maker, is refused",
+          "expected": {
+            "ok": false,
+            "code": "ASSET_MISDIRECTED"
+          }
+        },
+        {
+          "id": "a transition that states the wrong output is refused",
+          "title": "a transition that states the wrong output is refused",
+          "expected": {
+            "ok": false,
+            "code": "TRANSITION_MISMATCH"
+          }
+        },
+        {
+          "id": "an inscription requirement with a quantity other than 1 is refused",
+          "title": "an inscription requirement with a quantity other than 1 is refused",
+          "expected": {
+            "ok": false,
+            "code": "QUANTITY_UNSUPPORTED"
+          }
+        },
+        {
+          "id": "an intent relying on an adapter this verifier does not run is refused",
+          "title": "an intent relying on an adapter this verifier does not run is refused",
+          "expected": {
+            "ok": false,
+            "code": "ADAPTER_UNSUPPORTED"
+          }
+        },
+        {
+          "id": "a plan that could only confirm after the intent expires is refused",
+          "title": "a plan that could only confirm after the intent expires is refused",
+          "expected": {
+            "ok": false,
+            "code": "INTENT_EXPIRED"
+          }
+        },
+        {
+          "id": "a taker-bound intent needs that taker identity",
+          "title": "a taker-bound intent needs that taker identity",
+          "expected": {
+            "ok": false,
+            "code": "TAKER_BINDING_MISMATCH"
+          }
+        },
+        {
+          "id": "an acceptance whose digest was edited is refused",
+          "title": "an acceptance whose digest was edited is refused",
+          "expected": {
+            "ok": false,
+            "code": "DIGEST_MISMATCH"
+          }
+        },
+        {
+          "id": "a settlement signed by both parties over the accepted plan is accepted",
+          "title": "a settlement signed by both parties over the accepted plan is accepted",
+          "expected": {
+            "ok": true
           }
         }
       ]
@@ -4476,12 +7020,39 @@
   },
   "refusalList": [
     {
+      "code": "ACCEPTANCE_DIGEST_MISMATCH",
+      "verifiers": [
+        "swaps.js"
+      ],
+      "reasons": [
+        "The signed settlement was not produced from this acceptance plan."
+      ]
+    },
+    {
+      "code": "ACCEPTANCE_LEAF_MISMATCH",
+      "verifiers": [
+        "offers.js"
+      ],
+      "reasons": [
+        "The revealed leaf is not the exact acceptance leaf for these terms and policy keys."
+      ]
+    },
+    {
       "code": "ACCOUNT_INVALID",
       "verifiers": [
         "offline-signing.js"
       ],
       "reasons": [
         "The account may carry only an output descriptor string."
+      ]
+    },
+    {
+      "code": "ADAPTER_UNSUPPORTED",
+      "verifiers": [
+        "swaps.js"
+      ],
+      "reasons": [
+        "The intent relies on ${adapter} adapter ${pinned ? pinned.version : 'none'}, which this verifier does not run."
       ]
     },
     {
@@ -4512,6 +7083,16 @@
       ]
     },
     {
+      "code": "ALLOCATION_BURNS_BALANCE",
+      "verifiers": [
+        "runes.js"
+      ],
+      "reasons": [
+        "This transaction allocates rune balances to an OP_RETURN output or leaves them with no output to receive them. Confirming it would destroy them.",
+        "Every rune balance this transaction spends falls to an OP_RETURN output or to no output at all. Confirming it would destroy them."
+      ]
+    },
+    {
       "code": "ANCHOR_INVALID",
       "verifiers": [
         "collection-manifest.js"
@@ -4535,7 +7116,7 @@
         "offline-signing.js"
       ],
       "reasons": [
-        "Output ${i} carries a malformed asset expectation."
+        "Output ${i} carries an asset expectation without a type, an id and an exact quantity."
       ]
     },
     {
@@ -4564,17 +7145,48 @@
         "safeops.js"
       ],
       "reasons": [
-        "Input ${i} carries ${assets[0].assetType} ${assets[0].assetId}; this operation moves cardinal value only."
+        "Input ${i} carries ${read.assets[0].assetType} ${read.assets[0].assetId}; this operation moves cardinal value only."
       ]
     },
     {
-      "code": "ASSET_TRANSITION_DUPLICATED",
+      "code": "ASSET_MISDIRECTED",
       "verifiers": [
-        "safeops.js",
+        "offers.js",
         "swaps.js"
       ],
       "reasons": [
-        "Asset ${key} is assigned to more than one transition."
+        "${m.assetType} ${m.assetId} belongs to the ${from} and would land with the ${owners[m.toOutput]}.",
+        "Rune ${k.split('|')[1]} would move to or from the ${k.split('|')[0]}.",
+        "${m.assetType} ${m.assetId} belongs to the ${from} and would land with the ${owner}.",
+        "Rune ${runeId} would move between the parties though neither side trades it."
+      ]
+    },
+    {
+      "code": "ASSET_OUTPUT_MIXED",
+      "verifiers": [
+        "swaps.js"
+      ],
+      "reasons": [
+        "Output ${output} carries a traded sat-bound asset together with its owner's own."
+      ]
+    },
+    {
+      "code": "ASSET_OUTPUTS_UNBALANCED",
+      "verifiers": [
+        "offers.js"
+      ],
+      "reasons": [
+        "The outputs ahead of the seller payment must absorb exactly the sats of the seller inputs."
+      ]
+    },
+    {
+      "code": "ASSET_TO_FEE",
+      "verifiers": [
+        "asset-flow.js"
+      ],
+      "reasons": [
+        "${m.assetType} ${m.assetId} would land in the fee and be lost to the miner.",
+        "Counterparty asset ${moved.assetId} would be credited to an unspendable output."
       ]
     },
     {
@@ -4583,7 +7195,18 @@
         "swaps.js"
       ],
       "reasons": [
-        "A swap settles both sides in one transaction with inputs and outputs from both parties."
+        "A swap settles both sides in one transaction with inputs and outputs from both parties.",
+        "The taker contributes no input, so this is not a swap.",
+        "Both parties must receive an output."
+      ]
+    },
+    {
+      "code": "ATTACHMENT_INVENTORY_MISMATCH",
+      "verifiers": [
+        "counterparty-asset.js"
+      ],
+      "reasons": [
+        "The ledger lists different assets on the recorded outpoint than the record declares."
       ]
     },
     {
@@ -4614,12 +7237,30 @@
       ]
     },
     {
+      "code": "BURN_PATH_WITH_UNPROVEN_INPUT",
+      "verifiers": [
+        "runes.js"
+      ],
+      "reasons": [
+        "This transaction can send rune balances to an OP_RETURN or to no output at all, and it spends an output the rune index has not examined."
+      ]
+    },
+    {
       "code": "BUYER_ASSET_OUTPUT_MISSING",
       "verifiers": [
         "offers.js"
       ],
       "reasons": [
-        "The buyer receive script must appear exactly once ahead of the seller payment."
+        "No output ahead of the seller payment pays the buyer receive script."
+      ]
+    },
+    {
+      "code": "BUYER_INPUT_UNAUTHORIZED",
+      "verifiers": [
+        "offers.js"
+      ],
+      "reasons": [
+        "Input ${i} is a buyer input. The buyer signs nothing at acceptance; only the funded output is spent for the buyer."
       ]
     },
     {
@@ -4627,14 +7268,18 @@
       "verifiers": [
         "runes.js"
       ],
-      "reasons": []
+      "reasons": [
+        "This transaction carries a malformed runestone. Confirming it would destroy every rune balance it spends."
+      ]
     },
     {
       "code": "CENOTAPH_WITH_UNPROVEN_INPUT",
       "verifiers": [
         "runes.js"
       ],
-      "reasons": []
+      "reasons": [
+        "This transaction carries a malformed runestone and spends an output the rune index has not examined, so it cannot be proven to hold no runes."
+      ]
     },
     {
       "code": "CHECKPOINT_INVALID",
@@ -4646,9 +7291,11 @@
       ],
       "reasons": [
         "The record must carry the block height, block hash, and Counterparty ledger hash it was read at.",
+        "The observation must carry the block height, block hash and ledger hash it was read at.",
         "The event must carry the chain checkpoint it was observed at.",
         "The plan must carry the chain checkpoint it was built against.",
-        "The intent must carry the chain checkpoint it was signed against."
+        "The intent must carry the chain checkpoint it was signed against.",
+        "The plan must carry the checkpoint its outpoints were revalidated at, no earlier than the intent."
       ]
     },
     {
@@ -4662,12 +7309,42 @@
       ]
     },
     {
+      "code": "COLLECTION_MEMBERSHIP_NOT_PROVEN",
+      "verifiers": [
+        "offers.js"
+      ],
+      "reasons": [
+        "The membership proof does not resolve to the collection root the terms commit to."
+      ]
+    },
+    {
       "code": "CONSIDERATION_SHORTFALL",
       "verifiers": [
         "swaps.js"
       ],
       "reasons": [
-        "No output pays the maker receive script at least ${criterion.minQuantitySats} for ${criterion.assetType}."
+        "${m.assetType} ${m.assetId} the maker requires would not reach the maker.",
+        "The maker would receive ${got} of ${assetType} ${assetId}, less than the ${minimum} it requires.",
+        "The maker would receive less BTC than the ${btcRequired} sats it requires within its fee budget."
+      ]
+    },
+    {
+      "code": "CONTEXT_INVALID",
+      "verifiers": [
+        "counterparty-asset.js"
+      ],
+      "reasons": [
+        "The spend needs a known network and a block height to apply Counterparty rules."
+      ]
+    },
+    {
+      "code": "CONTROL_BLOCK_MISMATCH",
+      "verifiers": [
+        "offers.js"
+      ],
+      "reasons": [
+        "The control block does not commit the acceptance leaf to the funded output.",
+        "The control block does not commit the recovery leaf to the funded output."
       ]
     },
     {
@@ -4678,6 +7355,24 @@
       "reasons": [
         "coTravelingAssets must be an array.",
         "Every co-traveling asset needs a name, an asset id, and an exact quantity."
+      ]
+    },
+    {
+      "code": "COUNTERPARTY_MESSAGE_UNKNOWN",
+      "verifiers": [
+        "counterparty-asset.js"
+      ],
+      "reasons": [
+        "counterpartyMessage must be none, attach, detach or other."
+      ]
+    },
+    {
+      "code": "COUNTERPARTY_NOT_MOVED",
+      "verifiers": [
+        "asset-flow.js"
+      ],
+      "reasons": [
+        "Counterparty would ${outcome.operation === 'STRANDED' ? 'strand' : 'detach'} the attached assets instead of moving them."
       ]
     },
     {
@@ -4705,7 +7400,56 @@
       ],
       "reasons": [
         "The manifest must carry a bip322 creator signature.",
-        "The revocation must carry a bip322 creator signature."
+        "The revocation must carry a bip322 creator signature: an address and a base64 signature."
+      ]
+    },
+    {
+      "code": "CURRENT_HEIGHT_INVALID",
+      "verifiers": [
+        "offers.js"
+      ],
+      "reasons": [
+        "An acceptance is checked at a known block height."
+      ]
+    },
+    {
+      "code": "DATA_OUTPUT_BURNS_VALUE",
+      "verifiers": [
+        "safeops.js",
+        "swaps.js"
+      ],
+      "reasons": [
+        "Output ${i} would burn ${output.valueSats} sats in an OP_RETURN."
+      ]
+    },
+    {
+      "code": "DATA_OUTPUT_NONSTANDARD",
+      "verifiers": [
+        "safeops.js",
+        "swaps.js"
+      ],
+      "reasons": [
+        "The runestone exceeds the ${MAX_OP_RETURN_RELAY_BYTES} byte relay limit."
+      ]
+    },
+    {
+      "code": "DATA_OUTPUT_NOT_PERMITTED",
+      "verifiers": [
+        "safeops.js",
+        "swaps.js"
+      ],
+      "reasons": [
+        "The only data output a plan may carry is one readable runestone for the runes it moves.",
+        "The only data output a swap may carry is one runestone for the runes it moves."
+      ]
+    },
+    {
+      "code": "DATA_OUTPUT_ROLE_MISMATCH",
+      "verifiers": [
+        "safeops.js"
+      ],
+      "reasons": [
+        "Output ${i}: an OP_RETURN output is a data output and a data output is an OP_RETURN."
       ]
     },
     {
@@ -4714,7 +7458,7 @@
         "counterparty-asset.js"
       ],
       "reasons": [
-        "The sat range lands on output ${carriedToIndex}, not the planned output ${expectedOutputIndex}."
+        "Counterparty credits output ${outcome.destinationIndex}, not the planned output ${expectedOutputIndex}."
       ]
     },
     {
@@ -4724,6 +7468,24 @@
       ],
       "reasons": [
         "The plan names an output that does not exist."
+      ]
+    },
+    {
+      "code": "DESTINATION_UNSPENDABLE",
+      "verifiers": [
+        "counterparty-asset.js"
+      ],
+      "reasons": [
+        "Counterparty would credit an output whose script begins OP_RETURN, which nobody can spend."
+      ]
+    },
+    {
+      "code": "DETACH_NOT_A_MOVE",
+      "verifiers": [
+        "counterparty-asset.js"
+      ],
+      "reasons": [
+        "A detach message sends the assets to an address, not to an output."
       ]
     },
     {
@@ -4737,9 +7499,10 @@
       "reasons": [
         "The manifest digest does not match its content.",
         "The revocation digest does not match its content.",
-        "The manifest digest does not match the transaction it describes.",
+        "The manifest digest does not match the transaction and policy it describes.",
         "The plan digest does not match its binding content.",
-        "The intent digest does not match its signed content."
+        "The intent digest does not match its signed content.",
+        "The acceptance digest does not match the plan."
       ]
     },
     {
@@ -4754,12 +7517,28 @@
     {
       "code": "DUST_OUTPUT",
       "verifiers": [
+        "offers.js",
         "offline-signing.js",
         "safeops.js",
         "swaps.js"
       ],
       "reasons": [
-        "Output ${i} is below the 546 sat dust floor."
+        "Output ${j} is below the ${dust} sat dust threshold for its script.",
+        "The recovery output is below the ${dust} sat dust threshold for its script.",
+        "Output ${i} would burn ${output.valueSats} sats in an OP_RETURN.",
+        "Output ${i} is below the ${dustThresholdSats(output.scriptHex)} sat dust threshold for its script.",
+        "Output ${i} holds ${output.valueSats} sats, below the ${dustThresholdSats(output.scriptHex)} sat dust threshold for its script."
+      ]
+    },
+    {
+      "code": "ELIGIBILITY_PROOF_MALFORMED",
+      "verifiers": [
+        "offers.js"
+      ],
+      "reasons": [
+        "The acceptance must carry the membership proof of the delivered inscription.",
+        "Every membership proof step needs a sibling digest and a position.",
+        "A TRAIT acceptance must carry a well formed trait proof."
       ]
     },
     {
@@ -4781,6 +7560,17 @@
       ]
     },
     {
+      "code": "EVENTS_MALFORMED",
+      "verifiers": [
+        "counterparty-asset.js"
+      ],
+      "reasons": [
+        "The expectation must name a txid and a list of events.",
+        "The observation must list events.",
+        "An expected event is malformed."
+      ]
+    },
+    {
       "code": "EXPIRY_INVALID",
       "verifiers": [
         "safeops.js",
@@ -4796,7 +7586,7 @@
         "swaps.js"
       ],
       "reasons": [
-        "The maker contribution exceeds the budget the intent approved."
+        "The maker would contribute ${makerFeeActual} sats, above the budget the intent approved."
       ]
     },
     {
@@ -4811,11 +7601,9 @@
     {
       "code": "FEE_CHANGED",
       "verifiers": [
-        "safeops.js",
         "swaps.js"
       ],
       "reasons": [
-        "The signed transaction fee no longer matches the planned fee.",
         "The declared fee does not match the transaction."
       ]
     },
@@ -4857,25 +7645,43 @@
         "swaps.js"
       ],
       "reasons": [
-        "The maker and taker contributions must equal the declared fee."
+        "From the value flow the maker contributes ${makerFeeActual} and the taker ${takerFeeActual}, not the ${feeSpec.makerFeeSats} and ${feeSpec.takerFeeSats} declared."
       ]
     },
     {
-      "code": "FELINE_OUTPOINT_DUPLICATED",
+      "code": "FOREIGN_SIGNATURE_CHANGED",
       "verifiers": [
-        "offers.js"
+        "offline-signing.js"
       ],
       "reasons": [
-        "The Feline outpoint appears at more than one index."
+        "Input ${i} no longer carries the other party's signature exactly as it was presented."
       ]
     },
     {
-      "code": "FELINE_OUTPOINT_MISSING",
+      "code": "FOREIGN_SIGNATURE_INVALID",
       "verifiers": [
-        "offers.js"
+        "offline-signing.js"
       ],
       "reasons": [
-        "No input spends the seller Feline output."
+        "The other party's signature on input ${i} does not verify against this transaction."
+      ]
+    },
+    {
+      "code": "GIVE_NOT_HELD",
+      "verifiers": [
+        "swaps.js"
+      ],
+      "reasons": [
+        "The committed outpoint ${key} does not carry the ${give.assetType} the intent gives."
+      ]
+    },
+    {
+      "code": "GIVE_QUANTITY_MISMATCH",
+      "verifiers": [
+        "swaps.js"
+      ],
+      "reasons": [
+        "Counterparty moves all ${m.quantity} of ${m.assetId}, not the ${gives.get(key).quantitySats} the intent gives."
       ]
     },
     {
@@ -4894,7 +7700,7 @@
       ],
       "reasons": [
         "The header must look like t=<unix>,d=<id>,v1=<hex>.",
-        "The header must carry t, d, and a 64 hex v1 signature."
+        "The header must carry one t, one d, and one to four 64 hex v1 signatures."
       ]
     },
     {
@@ -4916,21 +7722,44 @@
       ]
     },
     {
+      "code": "INPUT_ATTACHMENTS_UNKNOWN",
+      "verifiers": [
+        "counterparty-asset.js"
+      ],
+      "reasons": [
+        "Input ${i} does not carry the Counterparty attachments read for it, so what it moves is unknown."
+      ]
+    },
+    {
       "code": "INPUT_DESCRIPTION_INVALID",
       "verifiers": [
         "offline-signing.js"
       ],
       "reasons": [
-        "Input ${i} needs an outpoint, an exact value and script, whether the user controls it, and why it is spent."
+        "Input ${i} needs an outpoint, a sequence, an exact value and script, whether the user controls it, and why it is spent."
+      ]
+    },
+    {
+      "code": "INPUT_DESCRIPTION_MISMATCH",
+      "verifiers": [
+        "offers.js"
+      ],
+      "reasons": [
+        "Every transaction input needs exactly one description, in order.",
+        "Input ${i} is not described as the outpoint the transaction spends."
       ]
     },
     {
       "code": "INPUT_DUPLICATED",
       "verifiers": [
+        "offers.js",
+        "offline-signing.js",
+        "safeops.js",
         "swaps.js"
       ],
       "reasons": [
-        "Input ${key} appears more than once."
+        "Input ${key} appears more than once.",
+        "Input ${i} spends ${key} a second time."
       ]
     },
     {
@@ -4955,9 +7784,11 @@
     {
       "code": "INPUT_PARTY_INVALID",
       "verifiers": [
+        "offers.js",
         "swaps.js"
       ],
       "reasons": [
+        "Input ${i} must be a seller input or the funded offer output.",
         "Input ${i} must name the maker or the taker."
       ]
     },
@@ -4968,6 +7799,27 @@
       ],
       "reasons": [
         "Input ${i} was reordered or substituted."
+      ]
+    },
+    {
+      "code": "INPUT_SCRIPT_INVALID",
+      "verifiers": [
+        "offers.js",
+        "safeops.js",
+        "swaps.js"
+      ],
+      "reasons": [
+        "Input ${i} does not carry the script of the output it spends."
+      ]
+    },
+    {
+      "code": "INPUT_SEQUENCE_INVALID",
+      "verifiers": [
+        "safeops.js",
+        "swaps.js"
+      ],
+      "reasons": [
+        "Input ${i} does not fix its sequence number."
       ]
     },
     {
@@ -4982,17 +7834,9 @@
       ]
     },
     {
-      "code": "INPUT_VALUE_CHANGED",
-      "verifiers": [
-        "safeops.js"
-      ],
-      "reasons": [
-        "Input ${i} no longer carries its planned value."
-      ]
-    },
-    {
       "code": "INPUT_VALUE_INVALID",
       "verifiers": [
+        "offers.js",
         "safeops.js",
         "swaps.js"
       ],
@@ -5003,15 +7847,9 @@
     {
       "code": "INPUT_VALUE_UNKNOWN",
       "verifiers": [
-        "counterparty-asset.js",
-        "offers.js",
         "purchase.js"
       ],
       "reasons": [
-        "Input ${i} has no readable value, so the sat range cannot be traced.",
-        "The value of input ${i} could not be read, so the invariant cannot be proved.",
-        "The Feline output value could not be read, so the invariant cannot be proved.",
-        "An input value could not be read, so the fee cannot be proved.",
         "The value of input ${i} could not be read, so the sat flow invariant cannot be evaluated.",
         "The value of the offered output could not be read, so the sat flow invariant cannot be evaluated."
       ]
@@ -5035,12 +7873,117 @@
       ]
     },
     {
-      "code": "INVENTORY_UNEXAMINED",
+      "code": "INTENT_EXPIRED",
       "verifiers": [
+        "swaps.js"
+      ],
+      "reasons": [
+        "The intent expires before this plan could confirm."
+      ]
+    },
+    {
+      "code": "INVENTORY_INVALID",
+      "verifiers": [
+        "asset-flow.js",
         "safeops.js"
       ],
       "reasons": [
-        "Input ${i} was never examined against the protocol authorities."
+        "Input ${index} ${what}.",
+        "${id} is listed on more than one input."
+      ]
+    },
+    {
+      "code": "INVENTORY_UNEXAMINED",
+      "verifiers": [
+        "asset-flow.js"
+      ],
+      "reasons": [
+        "Input ${index} was never examined against the protocol authorities."
+      ]
+    },
+    {
+      "code": "ITEM_NOT_DELIVERED",
+      "verifiers": [
+        "offers.js"
+      ],
+      "reasons": [
+        "The inscription would land in output ${m.toOutput}, not the buyer asset output ${buyerAssetIndex}.",
+        "The inscription is not moved to the buyer by this transaction."
+      ]
+    },
+    {
+      "code": "ITEM_NOT_HELD",
+      "verifiers": [
+        "offers.js"
+      ],
+      "reasons": [
+        "The authorities do not report the inscription on the outpoint the acceptance names."
+      ]
+    },
+    {
+      "code": "ITEM_OUTPOINT_MISSING",
+      "verifiers": [
+        "offers.js"
+      ],
+      "reasons": [
+        "No seller input spends the outpoint holding the inscription."
+      ]
+    },
+    {
+      "code": "LEDGER_EVENT_INVALID",
+      "verifiers": [
+        "counterparty-asset.js"
+      ],
+      "reasons": [
+        "The ledger recorded a ${e.event} event that is not valid."
+      ]
+    },
+    {
+      "code": "LEDGER_EVENT_MISSING",
+      "verifiers": [
+        "counterparty-asset.js"
+      ],
+      "reasons": [
+        "The ledger holds no ${slot.split('|')[0]} event for ${slot}."
+      ]
+    },
+    {
+      "code": "LEDGER_EVENT_UNEXPECTED",
+      "verifiers": [
+        "counterparty-asset.js"
+      ],
+      "reasons": [
+        "The ledger moved ${e.quantity} ${e.asset} from ${e.source} to ${e.destination}, which the plan did not expect."
+      ]
+    },
+    {
+      "code": "LOCKTIME_INVALID",
+      "verifiers": [
+        "offers.js"
+      ],
+      "reasons": [
+        "The acceptance locktime must be a block height no later than the current one, so it can confirm before expiry.",
+        "The locktime is a timestamp; the recovery leaf compares a block height."
+      ]
+    },
+    {
+      "code": "LOCKTIME_UNDETERMINED",
+      "verifiers": [
+        "offline-signing.js"
+      ],
+      "reasons": [
+        "The PSBT inputs require both a time and a height locktime, so no transaction can be signed."
+      ]
+    },
+    {
+      "code": "MAKER_ASSET_NOT_DELIVERED",
+      "verifiers": [
+        "swaps.js"
+      ],
+      "reasons": [
+        "${m.assetType} ${m.assetId} would not reach the taker receive script.",
+        "The taker would gain ${gain} of rune ${assetId}, not the ${give.quantitySats} the intent gives.",
+        "${assetType} ${assetId} is not moved by this transaction."
       ]
     },
     {
@@ -5077,11 +8020,8 @@
         "swaps.js"
       ],
       "reasons": [
-        "Expected inputs, outputs, and a policy signature count.",
-        "The acceptance leaf must be lowercase hex bytes.",
-        "Output ${i} does not carry an exact decimal value.",
-        "An output value is not an exact decimal string.",
-        "The outputs carry more than the inputs.",
+        "Expected an acceptance object.",
+        "The acceptance must name the delivered inscription and the outpoint holding it.",
         "Expected an acceptance plan object."
       ]
     },
@@ -5121,10 +8061,8 @@
         "offers.js"
       ],
       "reasons": [
-        "Expected both outpoints and the terms hash.",
-        "priceSats must be an exact decimal string.",
-        "maxNetworkFeeSats must be an exact decimal string.",
-        "Expected the offer outpoint and the recovery key."
+        "Expected the offer terms, the two policy keys and the funded output.",
+        "The funded output needs its outpoint, exact value and script."
       ]
     },
     {
@@ -5139,13 +8077,21 @@
       ]
     },
     {
+      "code": "MALFORMED_OUTPUT_SCRIPT",
+      "verifiers": [
+        "runes.js"
+      ],
+      "reasons": []
+    },
+    {
       "code": "MALFORMED_PLAN",
       "verifiers": [
         "safeops.js"
       ],
       "reasons": [
         "Expected a plan object.",
-        "Expected an outputs array."
+        "Expected a non-empty outputs array.",
+        "Expected an assetTransitions array."
       ]
     },
     {
@@ -5163,8 +8109,7 @@
         "offers.js"
       ],
       "reasons": [
-        "Expected inputs and outputs arrays.",
-        "The recovery values could not be proved exact."
+        "Expected a recovery object."
       ]
     },
     {
@@ -5177,17 +8122,36 @@
       ]
     },
     {
+      "code": "MALFORMED_RUNE_BALANCE",
+      "verifiers": [
+        "runes.js"
+      ],
+      "reasons": [
+        "An input reports a rune count that contradicts the balances it lists."
+      ]
+    },
+    {
+      "code": "MALFORMED_RUNE_EXPECTATION",
+      "verifiers": [
+        "runes.js"
+      ],
+      "reasons": [
+        "The expected allocation must be an array.",
+        "An expected allocation entry is malformed."
+      ]
+    },
+    {
       "code": "MALFORMED_SIGNED_RESULT",
       "verifiers": [
         "offline-signing.js",
-        "safeops.js"
+        "safeops.js",
+        "swaps.js"
       ],
       "reasons": [
         "Expected a signed result object.",
-        "The signed result must carry inputs and outputs.",
-        "Every input needs an exact decimal value.",
-        "Every output needs an exact decimal value.",
-        "The signed result must carry transaction inputs and outputs."
+        "The signed result carries exactly one of a PSBT or a signed transaction.",
+        "Every observed asset names its type, id, exact quantity and output.",
+        "Expected a signed settlement object."
       ]
     },
     {
@@ -5209,6 +8173,8 @@
       ],
       "reasons": [
         "Expected inputs and outputs arrays.",
+        "A transaction has at least one input and one output.",
+        "Input ${i} does not name a txid and vout.",
         "Output ${i} does not carry an exact decimal value."
       ]
     },
@@ -5289,9 +8255,11 @@
     {
       "code": "NETWORK_MISMATCH",
       "verifiers": [
+        "offers.js",
         "swaps.js"
       ],
       "reasons": [
+        "The acceptance was built for a different network than the terms.",
         "The acceptance plan was built for a different network."
       ]
     },
@@ -5307,6 +8275,24 @@
       ],
       "reasons": [
         "The network is not one this protocol names."
+      ]
+    },
+    {
+      "code": "NO_DESTINATION_DETACHES",
+      "verifiers": [
+        "counterparty-asset.js"
+      ],
+      "reasons": [
+        "No output can receive the attachment, so spending detaches it to its owner."
+      ]
+    },
+    {
+      "code": "NO_DESTINATION_STRANDS",
+      "verifiers": [
+        "counterparty-asset.js"
+      ],
+      "reasons": [
+        "No output can receive the attachment and detach on spend is not active yet."
       ]
     },
     {
@@ -5333,17 +8319,26 @@
         "offers.js"
       ],
       "reasons": [
-        "The expiry height has passed; recovery is the only remaining path."
+        "The expiry height has been reached; recovery is the only remaining path."
       ]
     },
     {
-      "code": "OFFER_OUTPOINT_DUPLICATED",
+      "code": "OFFER_INPUT_MISMATCH",
       "verifiers": [
         "offers.js"
       ],
       "reasons": [
-        "The funded output appears at more than one index.",
-        "The funded output appears twice."
+        "Input ${i} is described as ${d.party === 'OFFER' ? 'the offer but spends another output' : 'a seller input but spends the funded offer output'}.",
+        "The offer input is not described with the funded output value and script."
+      ]
+    },
+    {
+      "code": "OFFER_INPUT_POSITION",
+      "verifiers": [
+        "offers.js"
+      ],
+      "reasons": [
+        "The funded offer output must be the last input, so its sats never reach the inscription range."
       ]
     },
     {
@@ -5353,7 +8348,16 @@
       ],
       "reasons": [
         "No input spends the funded offer output.",
-        "No input spends the funded output."
+        "The recovery does not spend the funded output."
+      ]
+    },
+    {
+      "code": "OFFER_OUTPUT_MISMATCH",
+      "verifiers": [
+        "offers.js"
+      ],
+      "reasons": [
+        "The funded output does not commit to the tree these terms and policy keys produce."
       ]
     },
     {
@@ -5384,11 +8388,21 @@
       ]
     },
     {
+      "code": "OTHER_ATTACHMENTS_COMOVE",
+      "verifiers": [
+        "counterparty-asset.js"
+      ],
+      "reasons": [
+        "Input ${others} also carries Counterparty assets, and every attached input moves to the same output."
+      ]
+    },
+    {
       "code": "OUTPOINT_DUPLICATED",
       "verifiers": [
         "counterparty-asset.js"
       ],
       "reasons": [
+        "Input ${i} spends ${key} a second time.",
         "The attached outpoint appears at more than one index."
       ]
     },
@@ -5425,16 +8439,18 @@
         "safeops.js"
       ],
       "reasons": [
-        "Output ${i} does not name a recipient, change, or preserve role."
+        "Output ${i} does not name a recipient, change, preserve, or data role."
       ]
     },
     {
       "code": "OUTPUT_SCRIPT_INVALID",
       "verifiers": [
+        "counterparty-asset.js",
         "safeops.js",
         "swaps.js"
       ],
       "reasons": [
+        "Every output needs its script as lowercase hex.",
         "Output ${i} does not carry lowercase hex script bytes."
       ]
     },
@@ -5450,6 +8466,28 @@
       ]
     },
     {
+      "code": "OUTPUT_UNDESCRIBED",
+      "verifiers": [
+        "offers.js"
+      ],
+      "reasons": [
+        "Output ${j} is a data output; an acceptance carries none.",
+        "Only one output ahead of the seller payment pays the buyer.",
+        "Output ${j} pays a script that is neither the buyer receive script nor a seller script.",
+        "Only buyer change may follow the seller payment.",
+        "The output after the seller payment must be buyer change to the buyer receive script."
+      ]
+    },
+    {
+      "code": "OUTPUT_UNOWNED",
+      "verifiers": [
+        "swaps.js"
+      ],
+      "reasons": [
+        "Output ${i} pays a script that belongs to neither party."
+      ]
+    },
+    {
       "code": "OUTPUT_VALUE_INVALID",
       "verifiers": [
         "safeops.js",
@@ -5460,12 +8498,14 @@
       ]
     },
     {
-      "code": "OUTPUT_VALUE_UNKNOWN",
+      "code": "PARTY_SCRIPTS_OVERLAP",
       "verifiers": [
-        "counterparty-asset.js"
+        "offers.js",
+        "swaps.js"
       ],
       "reasons": [
-        "Output ${i} has no readable value, so the sat range cannot be traced."
+        "A seller script equals the buyer receive script, so no output could be attributed.",
+        "The taker would receive at a maker script, so nothing could prove which party an output belongs to."
       ]
     },
     {
@@ -5487,12 +8527,60 @@
       ]
     },
     {
+      "code": "POLICY_KEYS_INVALID",
+      "verifiers": [
+        "offers.js"
+      ],
+      "reasons": [
+        "An offer names two distinct valid policy signer keys, neither of them the buyer recovery key.",
+        "These leaves produce no valid Taproot output key."
+      ]
+    },
+    {
+      "code": "POLICY_SIGNATURE_INVALID",
+      "verifiers": [
+        "offers.js"
+      ],
+      "reasons": [
+        "The signature for policy key ${keyHex} does not verify."
+      ]
+    },
+    {
       "code": "POLICY_SIGNATURES_MISSING",
       "verifiers": [
         "offers.js"
       ],
       "reasons": [
-        "A valid acceptance carries exactly one signature from each independent policy signer."
+        "The offer input carries no policy signatures.",
+        "A valid acceptance carries a signature from each independent policy signer."
+      ]
+    },
+    {
+      "code": "POLICY_WITNESS_INVALID",
+      "verifiers": [
+        "offers.js"
+      ],
+      "reasons": [
+        "The offer input carries a scriptSig.",
+        "The offer input witness must be two signatures, the acceptance leaf and its control block."
+      ]
+    },
+    {
+      "code": "POSTAGE_BELOW_FLOOR",
+      "verifiers": [
+        "safeops.js"
+      ],
+      "reasons": [
+        "Output ${m.toOutput} carries ${m.assetId} with less than the ${SAFEOPS_POSTAGE_FLOOR_SATS} sat postage floor."
+      ]
+    },
+    {
+      "code": "PRESERVED_SIGNATURE_INVALID",
+      "verifiers": [
+        "offline-signing.js"
+      ],
+      "reasons": [
+        "Input ${i} records a foreign signature that is not a scriptSig and witness."
       ]
     },
     {
@@ -5514,6 +8602,15 @@
       ]
     },
     {
+      "code": "PREVOUT_MISMATCH",
+      "verifiers": [
+        "offline-signing.js"
+      ],
+      "reasons": [
+        "Input ${i} names a different spent output than the manifest presented."
+      ]
+    },
+    {
       "code": "PROOF_MALFORMED",
       "verifiers": [
         "collection-manifest.js"
@@ -5528,8 +8625,17 @@
         "offline-signing.js"
       ],
       "reasons": [
-        "Asset ${key} was not part of the presented plan at all.",
-        "Asset ${key} landed on output ${movement.outputIndex} instead of the presented output ${expectedIndex}."
+        "${a.assetType} ${a.assetId} x${a.quantity} landed on output ${a.outputIndex}, which the manifest did not present.",
+        "${assetType} ${assetId} x${quantity} was presented for output ${outputIndex} and was not observed there."
+      ]
+    },
+    {
+      "code": "PROTECTED_ASSET_OBSERVATION_MISSING",
+      "verifiers": [
+        "offline-signing.js"
+      ],
+      "reasons": [
+        "The manifest protects assets, and the result carries no independent observation of where they landed."
       ]
     },
     {
@@ -5556,6 +8662,13 @@
       ]
     },
     {
+      "code": "PSBT_MALFORMED",
+      "verifiers": [
+        "bitcoin-tx.js"
+      ],
+      "reasons": []
+    },
+    {
       "code": "PURPOSE_MISSING",
       "verifiers": [
         "offline-signing.js"
@@ -5571,6 +8684,24 @@
       ],
       "reasons": [
         "quantitySats must be an exact decimal string of atomic units."
+      ]
+    },
+    {
+      "code": "QUANTITY_UNSUPPORTED",
+      "verifiers": [
+        "swaps.js"
+      ],
+      "reasons": [
+        "An inscription is exchanged whole: its quantity is 1."
+      ]
+    },
+    {
+      "code": "RARE_SAT_RANGE_SPLIT",
+      "verifiers": [
+        "asset-flow.js"
+      ],
+      "reasons": [
+        "Rare sat range ${m.assetId} would be split across outputs ${m.first} and ${m.last}."
       ]
     },
     {
@@ -5597,8 +8728,16 @@
         "offers.js"
       ],
       "reasons": [
-        "The locktime is below the expiry height.",
-        "The locktime is a timestamp, not the block height the terms committed to."
+        "The locktime is below the expiry height, so CHECKLOCKTIMEVERIFY fails."
+      ]
+    },
+    {
+      "code": "RECOVERY_INPUTS_INVALID",
+      "verifiers": [
+        "offers.js"
+      ],
+      "reasons": [
+        "A recovery spends the funded output and nothing else."
       ]
     },
     {
@@ -5607,9 +8746,7 @@
         "offers.js"
       ],
       "reasons": [
-        "The recovery leaf must be lowercase hex bytes.",
-        "The revealed leaf does not carry the buyer recovery key.",
-        "The revealed leaf carries no CHECKLOCKTIMEVERIFY."
+        "The revealed leaf is not the exact recovery leaf for these terms."
       ]
     },
     {
@@ -5618,8 +8755,17 @@
         "offers.js"
       ],
       "reasons": [
-        "A recovery pays one output, the buyer receive script.",
-        "The recovery does not pay the buyer receive script."
+        "A recovery pays one output, the buyer receive script."
+      ]
+    },
+    {
+      "code": "RECOVERY_WITNESS_INVALID",
+      "verifiers": [
+        "offers.js"
+      ],
+      "reasons": [
+        "The recovery input carries a scriptSig.",
+        "The recovery witness must be one signature, the recovery leaf and its control block."
       ]
     },
     {
@@ -5651,24 +8797,76 @@
       ]
     },
     {
+      "code": "REVOCATION_CONTEXT_MISMATCH",
+      "verifiers": [
+        "collection-manifest.js"
+      ],
+      "reasons": [
+        "The revocation names a different network or collection than the manifest it revokes."
+      ]
+    },
+    {
+      "code": "RUNE_ALLOCATION_MISMATCH",
+      "verifiers": [
+        "asset-flow.js",
+        "runes.js"
+      ],
+      "reasons": [
+        "Output ${output} would receive ${(actual.get(mismatch) ?? 0n).toString()} of rune ${runeId}, not the ${(planned.get(mismatch) ?? 0n).toString()} stated.",
+        "Output ${output} would receive ${(actual.get(mismatch) ?? 0n).toString()} of rune ${runeId}, not the ${(wanted.get(mismatch) ?? 0n).toString()} planned."
+      ]
+    },
+    {
+      "code": "RUNE_BALANCES_REQUIRED",
+      "verifiers": [
+        "runes.js"
+      ],
+      "reasons": [
+        "Whether this transaction burns runes depends on the exact balances each input carries, and the index reported only counts."
+      ]
+    },
+    {
       "code": "RUNE_INPUT_MISSING_ALLOCATION",
       "verifiers": [
         "safeops.js"
       ],
       "reasons": [
-        "Input ${i} carries no rune allocation."
+        "Input ${i} carries ${read.assets[0].assetType} ${read.assets[0].assetId} but no rune allocation; a rune transfer is funded only by rune inputs or asset-free inputs.",
+        "No input carries a rune allocation, so there is no rune to transfer."
+      ]
+    },
+    {
+      "code": "RUNE_INPUT_UNPROVEN",
+      "verifiers": [
+        "runes.js"
+      ],
+      "reasons": []
+    },
+    {
+      "code": "RUNE_MINT_UNRESOLVED",
+      "verifiers": [
+        "asset-flow.js",
+        "runes.js"
+      ],
+      "reasons": [
+        "This runestone mints a rune whose minted amount was not supplied, so the allocation is not exact."
+      ]
+    },
+    {
+      "code": "RUNE_OUTPUTS_INCOMPLETE",
+      "verifiers": [
+        "runes.js"
+      ],
+      "reasons": [
+        "Rune allocation depends on every output script, and not every output was supplied."
       ]
     },
     {
       "code": "SAT_FLOW_SHORTFALL",
       "verifiers": [
-        "counterparty-asset.js",
-        "offers.js",
         "purchase.js"
       ],
       "reasons": [
-        "No output absorbs the start of the attached outpoint range; the attachment would be lost.",
-        "The outputs ahead of the seller payment do not absorb the whole range the Feline occupies.",
         "The outputs ahead of the seller payment do not absorb the whole range the offered output occupies,"
       ]
     },
@@ -5678,6 +8876,7 @@
         "collection-manifest.js",
         "counterparty-asset.js",
         "events.js",
+        "offers.js",
         "offline-signing.js",
         "safeops.js",
         "swaps.js"
@@ -5687,12 +8886,24 @@
         "The revocation schema is not ordex.collection-manifest-revocation/v1.",
         "The record schema is not ordex.counterparty-utxo-asset/v1.",
         "The event schema version is not 1.",
-        "The manifest schema is not ordex.expected-transaction-manifest/v1.",
-        "The signed result schema is not ordex.offline-signing-session/v1.",
-        "The plan schema is not ordex.safeops-plan/v1.",
-        "The signed result schema is not ordex.safeops-signed-result/v1.",
+        "The acceptance schema is not ordex.offer-acceptance/v2. Build the acceptance again.",
+        "The recovery schema is not ordex.offer-recovery/v2.",
+        "The manifest schema is not ordex.expected-transaction-manifest/v2. Present the transaction again.",
+        "The signed result schema is not ordex.offline-signing-session/v2.",
+        "The plan schema is not ordex.safeops-plan/v2. Replan an older plan; it is never reinterpreted.",
+        "The signed result schema is not ordex.safeops-signed-result/v2.",
         "The intent schema is not ordex.swap-intent/v1.",
-        "The acceptance schema is not ordex.swap-acceptance-plan/v1."
+        "The acceptance schema is not ordex.swap-acceptance-plan/v2. Build the plan again.",
+        "The signed settlement schema is not ordex.swap-signed-transaction/v1."
+      ]
+    },
+    {
+      "code": "SCOPE_MISMATCH",
+      "verifiers": [
+        "offers.js"
+      ],
+      "reasons": [
+        "The delivered inscription is not the one this ITEM offer names."
       ]
     },
     {
@@ -5712,7 +8923,16 @@
         "events.js"
       ],
       "reasons": [
-        "The subscription secret must be a nonempty string."
+        "Pass the subscription secret, or 1 to ${WEBHOOK_MAX_SIGNING_SECRETS} distinct secrets during a rotation."
+      ]
+    },
+    {
+      "code": "SELLER_INVALID",
+      "verifiers": [
+        "offers.js"
+      ],
+      "reasons": [
+        "The acceptance must name the seller payment script, and a return script only as spendable hex."
       ]
     },
     {
@@ -5722,7 +8942,7 @@
         "purchase.js"
       ],
       "reasons": [
-        "No output exists at index ${n}, the index the seller signed.",
+        "No seller payment follows the asset outputs.",
         "No output exists at index ${n}, the index the seller's signed input occupies."
       ]
     },
@@ -5733,7 +8953,7 @@
         "purchase.js"
       ],
       "reasons": [
-        "The output at the seller index does not pay the signed script.",
+        "The output after the asset outputs does not pay the seller payment script.",
         "The output at index ${n} does not pay the script the seller's signature commits to."
       ]
     },
@@ -5749,21 +8969,33 @@
       ]
     },
     {
-      "code": "SEQUENCE_INVALID",
+      "code": "SEQUENCE_CHANGED",
       "verifiers": [
-        "events.js"
+        "offline-signing.js",
+        "safeops.js"
       ],
       "reasons": [
-        "The sequence must be a positive integer that never decreases."
+        "Input ${i} changed its sequence number."
       ]
     },
     {
-      "code": "SEQUENCE_NOT_REPLACEABLE",
+      "code": "SEQUENCE_FINAL",
       "verifiers": [
         "offers.js"
       ],
       "reasons": [
-        "A final sequence disables the locktime the recovery relies on."
+        "A final sequence disables the locktime, so CHECKLOCKTIMEVERIFY fails."
+      ]
+    },
+    {
+      "code": "SEQUENCE_INVALID",
+      "verifiers": [
+        "events.js",
+        "offers.js"
+      ],
+      "reasons": [
+        "The sequence must be a positive integer that never decreases.",
+        "Input ${i} carries a relative timelock that could hold the acceptance past expiry."
       ]
     },
     {
@@ -5773,6 +9005,15 @@
       ],
       "reasons": [
         "Input ${i} was signed with a different sighash than the plan approved."
+      ]
+    },
+    {
+      "code": "SIGHASH_NOT_PERMITTED",
+      "verifiers": [
+        "safeops.js"
+      ],
+      "reasons": [
+        "SafeOps signs with SIGHASH_ALL or the Taproot default only, so no input or output can change after signing."
       ]
     },
     {
@@ -5796,19 +9037,33 @@
     {
       "code": "SIGNATURE_INVALID",
       "verifiers": [
-        "events.js"
+        "events.js",
+        "offers.js",
+        "offline-signing.js",
+        "safeops.js",
+        "swaps.js"
       ],
       "reasons": [
-        "The signature does not match this secret, delivery id, and body."
+        "The signature does not match this secret, delivery id, and body.",
+        "Seller input ${i} carries a signature that does not verify.",
+        "The buyer signature does not verify against the recovery key.",
+        "Input ${i} carries a signature that does not verify against the presented transaction.",
+        "Input ${i} carries a signature that does not verify against the planned transaction."
       ]
     },
     {
       "code": "SIGNATURE_MISSING",
       "verifiers": [
-        "safeops.js"
+        "offers.js",
+        "safeops.js",
+        "swaps.js"
       ],
       "reasons": [
-        "Input ${i} is required to sign and is still unsigned."
+        "Seller input ${i} is unsigned.",
+        "The recovery input is unsigned.",
+        "The recovery carries no buyer signature.",
+        "Input ${i} is required to sign and is still unsigned.",
+        "Input ${i} of the ${acceptance.tx.inputs[i].party} is unsigned."
       ]
     },
     {
@@ -5818,6 +9073,20 @@
       ],
       "reasons": [
         "Input ${i} belongs to another party and must never be signed here."
+      ]
+    },
+    {
+      "code": "SIGNATURE_UNVERIFIABLE",
+      "verifiers": [
+        "offers.js",
+        "offline-signing.js",
+        "safeops.js",
+        "swaps.js"
+      ],
+      "reasons": [
+        "Seller input ${i} spends a script this verifier cannot check.",
+        "Input ${i} spends a script this verifier cannot check.",
+        "Input ${i} spends a script this verifier cannot check, so its signature is unproven."
       ]
     },
     {
@@ -5837,8 +9106,19 @@
       ],
       "reasons": [
         "The plan must carry a signing object.",
-        "The plan must name at least one required signing index.",
-        "Signing index ${String(index)} is not one of the selected inputs."
+        "The plan must list its required signing indexes.",
+        "The user signs every selected input exactly once; list each input index once."
+      ]
+    },
+    {
+      "code": "SIGNING_POLICY_INVALID",
+      "verifiers": [
+        "offline-signing.js"
+      ],
+      "reasons": [
+        "Input ${i} is signed by the user and must name the one sighash allowed.",
+        "Input ${i} is signed by the user, so it has no foreign signature to preserve.",
+        "A signing session asks the user to sign at least one input."
       ]
     },
     {
@@ -5856,7 +9136,7 @@
         "counterparty-asset.js"
       ],
       "reasons": [
-        "The spent value does not match the record, so the sat range cannot be traced."
+        "The spent value does not match the record, so this is not the recorded outpoint state."
       ]
     },
     {
@@ -5899,6 +9179,24 @@
       ]
     },
     {
+      "code": "TAKER_BINDING_MISMATCH",
+      "verifiers": [
+        "swaps.js"
+      ],
+      "reasons": [
+        "This intent is bound to one taker, and the plan does not carry that taker identity proof."
+      ]
+    },
+    {
+      "code": "TAKER_INVALID",
+      "verifiers": [
+        "swaps.js"
+      ],
+      "reasons": [
+        "The plan must name the taker receive script, and a change script only as hex."
+      ]
+    },
+    {
       "code": "TERMS_AMOUNT_INVALID",
       "verifiers": [
         "offers.js"
@@ -5914,7 +9212,8 @@
         "offers.js"
       ],
       "reasons": [
-        "The criteria hash must be 64 lowercase hex characters."
+        "The criteria hash must be 64 lowercase hex characters.",
+        "The criteria hash is not the hash of the scope these terms state."
       ]
     },
     {
@@ -5923,16 +9222,7 @@
         "offers.js"
       ],
       "reasons": [
-        "expiryHeight must be a block height a node can carry."
-      ]
-    },
-    {
-      "code": "TERMS_HASH_NOT_COMMITTED",
-      "verifiers": [
-        "offers.js"
-      ],
-      "reasons": [
-        "The revealed acceptance leaf does not commit to this offer terms hash."
+        "expiryHeight must be a block height below 500000000, the locktime timestamp threshold."
       ]
     },
     {
@@ -5968,7 +9258,7 @@
         "offers.js"
       ],
       "reasons": [
-        "The buyer recovery key must be 64 lowercase hex characters."
+        "The buyer recovery key must be a valid x-only public key in 64 lowercase hex characters."
       ]
     },
     {
@@ -6009,7 +9299,7 @@
         "offers.js"
       ],
       "reasons": [
-        "The buyer receive script must be lowercase hex bytes."
+        "The buyer receive script must be lowercase hex bytes of a spendable script."
       ]
     },
     {
@@ -6031,53 +9321,92 @@
       ]
     },
     {
-      "code": "TRACKED_ASSET_UNASSIGNED",
+      "code": "TRAIT_NOT_PROVEN",
       "verifiers": [
-        "safeops.js"
+        "offers.js"
       ],
       "reasons": [
-        "Asset ${key} has no destination in the asset transitions."
+        "The trait proof does not resolve to the criteria hash, so this inscription is not one the buyer accepted."
+      ]
+    },
+    {
+      "code": "TRANSACTION_CHANGED",
+      "verifiers": [
+        "offline-signing.js",
+        "safeops.js",
+        "swaps.js"
+      ],
+      "reasons": [
+        "The signed transaction changed its version or locktime.",
+        "The signed transaction is not the presented transaction.",
+        "The signed transaction is not the planned transaction.",
+        "The signed settlement is not the planned transaction."
+      ]
+    },
+    {
+      "code": "TRANSACTION_INVALID",
+      "verifiers": [
+        "offers.js",
+        "offline-signing.js",
+        "safeops.js",
+        "swaps.js"
+      ],
+      "reasons": [
+        "An acceptance is a version 1 or 2 transaction.",
+        "The manifest must fix the transaction version and locktime.",
+        "The plan must fix the transaction version and locktime it will sign.",
+        "The plan must fix the transaction version and locktime."
+      ]
+    },
+    {
+      "code": "TRANSITION_INVALID",
+      "verifiers": [
+        "asset-flow.js"
+      ],
+      "reasons": [
+        "Expected an assetTransitions array.",
+        "Every asset transition names an asset type and id.",
+        "Asset ${t.assetType}:${t.assetId} carries no exact quantity."
       ]
     },
     {
       "code": "TRANSITION_OUTPUT_MISSING",
       "verifiers": [
-        "safeops.js",
-        "swaps.js"
+        "asset-flow.js"
       ],
       "reasons": [
-        "Asset ${key} names output ${transition.toOutput}, which does not exist."
+        "Asset ${t.assetType}:${t.assetId} names output ${t.toOutput}, which does not exist."
       ]
     },
     {
-      "code": "TRANSITION_SAT_FLOW_MISMATCH",
+      "code": "TRANSITION_UNEXPECTED",
       "verifiers": [
-        "safeops.js",
-        "swaps.js"
+        "asset-flow.js"
       ],
       "reasons": [
-        "Asset ${key} declares output ${transition.toOutput}, but the sat range of input ${i} begins in a different output.",
-        "Asset ${key} declares output ${transition.toOutput}, but the sat range of input ${fromIndex} begins in a different output."
+        "The transitions move runes no input carries.",
+        "A transition states a movement no input asset makes: ${key.split('|').slice(0, 2).join(' ')}."
       ]
     },
     {
-      "code": "TRANSITION_SOURCE_MISMATCH",
+      "code": "TX_MALFORMED",
       "verifiers": [
-        "safeops.js",
-        "swaps.js"
+        "bitcoin-tx.js"
       ],
-      "reasons": [
-        "Asset ${key} declares input ${transition.fromInput} but rides on input ${i}.",
-        "Asset ${key} declares input ${transition.fromInput} but rides on input ${fromIndex}."
-      ]
+      "reasons": []
     },
     {
       "code": "UNCLOSED_SIGHASH",
       "verifiers": [
+        "offers.js",
         "swaps.js"
       ],
       "reasons": [
-        "Every input must commit to every output (SIGHASH_ALL), or one party could move its asset without the other receiving theirs."
+        "A policy signature does not commit to every input and output.",
+        "Seller input ${i} was signed without committing to every input and output.",
+        "The buyer signature does not commit to the whole recovery.",
+        "Every input must commit to every output (SIGHASH_ALL), or one party could move its asset without the other receiving theirs.",
+        "Input ${i} was signed without committing to every input and output."
       ]
     },
     {
@@ -6090,21 +9419,12 @@
       ]
     },
     {
-      "code": "UNEXPECTED_SIGNATURE",
-      "verifiers": [
-        "safeops.js"
-      ],
-      "reasons": [
-        "Input ${i} was not part of the signing policy but carries a signature."
-      ]
-    },
-    {
       "code": "UNKNOWN_CLAIM_FAILS_CLOSED",
       "verifiers": [
-        "safeops.js"
+        "asset-flow.js"
       ],
       "reasons": [
-        "Input ${i} carries an unrecognized claim (${asset.assetId}); resolve it before planning."
+        "Input ${index} carries an unrecognized claim (${String(inventory.unknownClaims[0])}); resolve it before planning."
       ]
     },
     {
@@ -6113,7 +9433,16 @@
         "offline-signing.js"
       ],
       "reasons": [
-        "The signed result carries fields this protocol does not define: ${signed.unknownCriticalFields.join(', ')}."
+        "The signed result carries fields this protocol does not define: ${[...unknown, ...(signed.unknownCriticalFields || [])].join(', ')}."
+      ]
+    },
+    {
+      "code": "UTXO_SUPPORT_INACTIVE",
+      "verifiers": [
+        "counterparty-asset.js"
+      ],
+      "reasons": [
+        "Counterparty UTXO attachments do not exist at this height on this network."
       ]
     },
     {
@@ -6123,7 +9452,6 @@
         "safeops.js"
       ],
       "reasons": [
-        "Input ${i} no longer carries its presented value.",
         "Output ${i} no longer carries its presented value.",
         "Output ${i} no longer carries its planned value."
       ]
@@ -6131,14 +9459,16 @@
     {
       "code": "VALUE_NOT_CONSERVED",
       "verifiers": [
+        "offers.js",
         "offline-signing.js",
         "safeops.js",
         "swaps.js"
       ],
       "reasons": [
+        "The outputs exceed the inputs.",
+        "The recovery pays more than the funded output holds.",
         "The inputs do not equal the outputs plus the declared fee.",
-        "The inputs do not equal the outputs plus the declared fee, so the plan cannot be built as written.",
-        "The outputs exceed the inputs."
+        "The inputs do not equal the outputs plus the declared fee, so the plan cannot be built as written."
       ]
     },
     {
@@ -6186,6 +9516,26 @@
         },
         {
           "level": 2,
+          "title": "Errors"
+        },
+        {
+          "level": 2,
+          "title": "Agents"
+        },
+        {
+          "level": 2,
+          "title": "The protocol contract is checkable"
+        },
+        {
+          "level": 2,
+          "title": "Fees are proved, not trusted"
+        },
+        {
+          "level": 2,
+          "title": "Lost replies are recovered, never repeated"
+        },
+        {
+          "level": 2,
           "title": "`POST /orders/:id/quote`"
         },
         {
@@ -6224,7 +9574,7 @@
       "headings": [
         {
           "level": 1,
-          "title": "Cold signing and watch-only mode v1"
+          "title": "Cold signing and watch-only mode v2"
         },
         {
           "level": 2,
@@ -6236,7 +9586,7 @@
         },
         {
           "level": 2,
-          "title": "The nine refusals"
+          "title": "The refusals"
         },
         {
           "level": 2,
@@ -6350,6 +9700,18 @@
           "title": "Signed webhooks"
         },
         {
+          "level": 3,
+          "title": "The delivery signing key"
+        },
+        {
+          "level": 3,
+          "title": "The signature"
+        },
+        {
+          "level": 3,
+          "title": "Delivery"
+        },
+        {
           "level": 2,
           "title": "Historical APIs"
         }
@@ -6394,6 +9756,10 @@
         {
           "level": 2,
           "title": "States"
+        },
+        {
+          "level": 2,
+          "title": "Catch-up at a new block"
         },
         {
           "level": 2,
@@ -6520,6 +9886,10 @@
         },
         {
           "level": 2,
+          "title": "Where a readable runestone sends each balance"
+        },
+        {
+          "level": 2,
           "title": "The rule a client must apply"
         },
         {
@@ -6533,7 +9903,7 @@
       "headings": [
         {
           "level": 1,
-          "title": "SafeOps v1"
+          "title": "SafeOps v2"
         },
         {
           "level": 2,
@@ -6578,7 +9948,7 @@
       "headings": [
         {
           "level": 1,
-          "title": "Atomic swap links and the OTC desk v1"
+          "title": "Atomic swap links and the OTC desk"
         },
         {
           "level": 2,

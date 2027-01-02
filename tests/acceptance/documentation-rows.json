@@ -2385,8 +2385,8 @@
   {
    "id": "OX-S-C340",
    "product": "Failure Navigator",
-   "operation": "Lookup FELINE_OUTPOINT_DUPLICATED",
-   "entryPoint": "/diagnose/?code=FELINE_OUTPOINT_DUPLICATED",
+   "operation": "Lookup ITEM_OUTPOINT_DUPLICATED",
+   "entryPoint": "/diagnose/?code=ITEM_OUTPOINT_DUPLICATED",
    "network": "NO_CHAIN_REQUIRED",
    "expected": [
     "Known exact code displays the correct source-governed invariant, evidence and actionable remediation."
@@ -2395,8 +2395,8 @@
   {
    "id": "OX-S-C540",
    "product": "Failure Navigator",
-   "operation": "Generate and execute reproducer for FELINE_OUTPOINT_DUPLICATED",
-   "entryPoint": "/diagnose/?code=FELINE_OUTPOINT_DUPLICATED",
+   "operation": "Generate and execute reproducer for ITEM_OUTPOINT_DUPLICATED",
+   "entryPoint": "/diagnose/?code=ITEM_OUTPOINT_DUPLICATED",
    "network": "NO_CHAIN_REQUIRED",
    "expected": [
     "Copied runnable snippet invokes the real correct family verifier and asserts the actual refusal code."
@@ -2405,8 +2405,8 @@
   {
    "id": "OX-S-C341",
    "product": "Failure Navigator",
-   "operation": "Lookup FELINE_OUTPOINT_MISSING",
-   "entryPoint": "/diagnose/?code=FELINE_OUTPOINT_MISSING",
+   "operation": "Lookup ITEM_OUTPOINT_MISSING",
+   "entryPoint": "/diagnose/?code=ITEM_OUTPOINT_MISSING",
    "network": "NO_CHAIN_REQUIRED",
    "expected": [
     "Known exact code displays the correct source-governed invariant, evidence and actionable remediation."
@@ -2415,8 +2415,8 @@
   {
    "id": "OX-S-C541",
    "product": "Failure Navigator",
-   "operation": "Generate and execute reproducer for FELINE_OUTPOINT_MISSING",
-   "entryPoint": "/diagnose/?code=FELINE_OUTPOINT_MISSING",
+   "operation": "Generate and execute reproducer for ITEM_OUTPOINT_MISSING",
+   "entryPoint": "/diagnose/?code=ITEM_OUTPOINT_MISSING",
    "network": "NO_CHAIN_REQUIRED",
    "expected": [
     "Copied runnable snippet invokes the real correct family verifier and asserts the actual refusal code."

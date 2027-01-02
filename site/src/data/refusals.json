@@ -676,12 +676,12 @@
       "offers"
     ],
     "reasons": [
-      "The acceptance must carry the membership proof of the delivered Feline.",
+      "The acceptance must carry the membership proof of the delivered inscription.",
       "Every membership proof step needs a sibling digest and a position.",
       "A TRAIT acceptance must carry a well formed trait proof."
     ],
     "category": "structural",
-    "explanation": "The acceptance must carry the membership proof of the delivered Feline.",
+    "explanation": "The acceptance must carry the membership proof of the delivered inscription.",
     "remediation": "Do not sign the acceptance. Rebuild it from the offer as published. Run the Offers verifier on the corrected input and continue only when it accepts."
   },
   {
@@ -823,43 +823,6 @@
     "category": "structural",
     "explanation": "From the value flow the maker contributes <makerFeeActual> and the taker <takerFeeActual>, not the <feeSpec.makerFeeSats> and <feeSpec.takerFeeSats> declared.",
     "remediation": "Do not sign. Rebuild the acceptance plan from the published intent. Run the Swaps verifier on the corrected input and continue only when it accepts."
-  },
-  {
-    "code": "FELINE_NOT_DELIVERED",
-    "verifiers": [
-      "offers"
-    ],
-    "reasons": [
-      "The Feline would land in output <m.toOutput>, not the buyer asset output <buyerAssetIndex>.",
-      "The Feline is not moved to the buyer by this transaction."
-    ],
-    "category": "structural",
-    "explanation": "The Feline would land in output <m.toOutput>, not the buyer asset output <buyerAssetIndex>.",
-    "remediation": "Do not sign the acceptance. Rebuild it from the offer as published. Run the Offers verifier on the corrected input and continue only when it accepts."
-  },
-  {
-    "code": "FELINE_NOT_HELD",
-    "verifiers": [
-      "offers"
-    ],
-    "reasons": [
-      "The authorities do not report the Feline on the outpoint the acceptance names."
-    ],
-    "category": "structural",
-    "explanation": "The authorities do not report the Feline on the outpoint the acceptance names.",
-    "remediation": "Do not sign the acceptance. Rebuild it from the offer as published. Run the Offers verifier on the corrected input and continue only when it accepts."
-  },
-  {
-    "code": "FELINE_OUTPOINT_MISSING",
-    "verifiers": [
-      "offers"
-    ],
-    "reasons": [
-      "No seller input spends the outpoint holding the Feline."
-    ],
-    "category": "structural",
-    "explanation": "No seller input spends the outpoint holding the Feline.",
-    "remediation": "Do not sign the acceptance. Rebuild it from the offer as published. Run the Offers verifier on the corrected input and continue only when it accepts."
   },
   {
     "code": "FOREIGN_SIGNATURE_CHANGED",
@@ -1193,6 +1156,43 @@
     "remediation": "Regenerate the plan from the wallet as it is now and review it again before signing. Run the SafeOps verifier on the corrected input and continue only when it accepts."
   },
   {
+    "code": "ITEM_NOT_DELIVERED",
+    "verifiers": [
+      "offers"
+    ],
+    "reasons": [
+      "The inscription would land in output <m.toOutput>, not the buyer asset output <buyerAssetIndex>.",
+      "The inscription is not moved to the buyer by this transaction."
+    ],
+    "category": "structural",
+    "explanation": "The inscription would land in output <m.toOutput>, not the buyer asset output <buyerAssetIndex>.",
+    "remediation": "Do not sign the acceptance. Rebuild it from the offer as published. Run the Offers verifier on the corrected input and continue only when it accepts."
+  },
+  {
+    "code": "ITEM_NOT_HELD",
+    "verifiers": [
+      "offers"
+    ],
+    "reasons": [
+      "The authorities do not report the inscription on the outpoint the acceptance names."
+    ],
+    "category": "structural",
+    "explanation": "The authorities do not report the inscription on the outpoint the acceptance names.",
+    "remediation": "Do not sign the acceptance. Rebuild it from the offer as published. Run the Offers verifier on the corrected input and continue only when it accepts."
+  },
+  {
+    "code": "ITEM_OUTPOINT_MISSING",
+    "verifiers": [
+      "offers"
+    ],
+    "reasons": [
+      "No seller input spends the outpoint holding the inscription."
+    ],
+    "category": "structural",
+    "explanation": "No seller input spends the outpoint holding the inscription.",
+    "remediation": "Do not sign the acceptance. Rebuild it from the offer as published. Run the Offers verifier on the corrected input and continue only when it accepts."
+  },
+  {
     "code": "LEDGER_EVENT_INVALID",
     "verifiers": [
       "counterparty-asset"
@@ -1311,7 +1311,7 @@
     ],
     "reasons": [
       "Expected an acceptance object.",
-      "The acceptance must name the delivered Feline and the outpoint holding it.",
+      "The acceptance must name the delivered inscription and the outpoint holding it.",
       "Expected an acceptance plan object."
     ],
     "category": "structural",
@@ -1734,10 +1734,10 @@
       "offers"
     ],
     "reasons": [
-      "The funded offer output must be the last input, so its sats never reach the Feline range."
+      "The funded offer output must be the last input, so its sats never reach the inscription range."
     ],
     "category": "structural",
-    "explanation": "The funded offer output must be the last input, so its sats never reach the Feline range.",
+    "explanation": "The funded offer output must be the last input, so its sats never reach the inscription range.",
     "remediation": "Do not sign the acceptance. Rebuild it from the offer as published. Run the Offers verifier on the corrected input and continue only when it accepts."
   },
   {
@@ -3028,10 +3028,10 @@
       "offers"
     ],
     "reasons": [
-      "The trait proof does not resolve to the criteria hash, so this Feline is not one the buyer accepted."
+      "The trait proof does not resolve to the criteria hash, so this inscription is not one the buyer accepted."
     ],
     "category": "structural",
-    "explanation": "The trait proof does not resolve to the criteria hash, so this Feline is not one the buyer accepted.",
+    "explanation": "The trait proof does not resolve to the criteria hash, so this inscription is not one the buyer accepted.",
     "remediation": "Do not sign the acceptance. Rebuild it from the offer as published. Run the Offers verifier on the corrected input and continue only when it accepts."
   },
   {

@@ -2168,15 +2168,15 @@ const OFFER_SELLER_TR = p2trKeyPath(OFFER_SELLER_KEY).scriptHex;
 const OFFER_SELLER_PAY = p2wpkhScript(testKey('offer-seller-pay'));
 const OFFER_BUYER_RECEIVE = p2trKeyPath(testKey('offer-buyer')).scriptHex;
 const OFFER_STRANGER = '0014' + '9'.repeat(40);
-const OFFER_COLLECTION = 'forked-felines';
-const felineId = (n) => `${'f'.repeat(63)}${n}i0`;
-const OFFER_MEMBERS = [1, 2, 3, 4, 5].map(felineId);
+const OFFER_COLLECTION = 'sample-collection';
+const itemId = (n) => `${'f'.repeat(63)}${n}i0`;
+const OFFER_MEMBERS = [1, 2, 3, 4, 5].map(itemId);
 const OFFER_ROOT = membershipRoot(OFFER_COLLECTION, OFFER_MEMBERS);
-const OFFER_FELINE = OFFER_MEMBERS[1];
+const OFFER_ITEM = OFFER_MEMBERS[1];
 const OFFER_OTHER_INSCRIPTION = `${'c'.repeat(64)}i3`;
 const OFFER_TRAIT_MEMBERS = [OFFER_MEMBERS[1], OFFER_MEMBERS[3]];
 const OFFER_FUNDED_OUTPOINT = { txid: '1'.repeat(64), vout: 1 };
-const OFFER_FELINE_OUTPOINT = { txid: '2'.repeat(64), vout: 0 };
+const OFFER_ITEM_OUTPOINT = { txid: '2'.repeat(64), vout: 0 };
 const OFFER_PADDING_OUTPOINT = { txid: '3'.repeat(64), vout: 0 };
 const OFFER_HEIGHT = 900000;
 const OFFER_EXPIRY = 900100;
@@ -2189,7 +2189,7 @@ function offerTerms(overrides = {}) {
     offerKind: 'ITEM',
     collectionId: OFFER_COLLECTION,
     collectionRoot: OFFER_ROOT,
-    itemInscriptionId: OFFER_FELINE,
+    itemInscriptionId: OFFER_ITEM,
     buyerReceiveScriptHex: OFFER_BUYER_RECEIVE,
     priceSats: '90000',
     maxNetworkFeeSats: '2000',
@@ -2215,8 +2215,8 @@ function fundedOffer(terms, { policyKeysHex = OFFER_POLICY_KEYS, valueSats = '93
 }
 
 const offerOut = (scriptHex, valueSats) => ({ scriptHex, valueSats });
-const felineInput = (valueSats = '546', inscriptions = [{ inscriptionId: OFFER_FELINE, offset: '0' }], extra = {}) => ({
-  outpoint: OFFER_FELINE_OUTPOINT,
+const itemInput = (valueSats = '546', inscriptions = [{ inscriptionId: OFFER_ITEM, offset: '0' }], extra = {}) => ({
+  outpoint: OFFER_ITEM_OUTPOINT,
   party: 'SELLER',
   valueSats,
   scriptPubKeyHex: OFFER_SELLER_TR,
@@ -2245,10 +2245,10 @@ function offerEligibility(terms, inscriptionId) {
 
 function offerAcceptance(offer, options = {}) {
   const {
-    inputs = [felineInput(), fundedInput(offer)],
+    inputs = [itemInput(), fundedInput(offer)],
     outputs = standardOutputs(),
     lockTime = OFFER_HEIGHT,
-    felineInscription = OFFER_FELINE,
+    itemInscription = OFFER_ITEM,
     seller = { paymentScriptHex: OFFER_SELLER_PAY, returnScriptHex: OFFER_SELLER_TR },
     eligibility,
     sign = {},
@@ -2277,8 +2277,8 @@ function offerAcceptance(offer, options = {}) {
     schema: OFFER_ACCEPTANCE_SCHEMA,
     network: offer.terms.network,
     seller,
-    feline: { inscriptionId: felineInscription, outpoint: OFFER_FELINE_OUTPOINT },
-    eligibility: eligibility || offerEligibility(offer.terms, felineInscription),
+    item: { inscriptionId: itemInscription, outpoint: OFFER_ITEM_OUTPOINT },
+    eligibility: eligibility || offerEligibility(offer.terms, itemInscription),
     inputs: inputs.map(({ outpoint, party, valueSats, scriptPubKeyHex, inventory }) => ({ outpoint, party, valueSats, scriptPubKeyHex, inventory })),
     transactionHex: bytesToHex(serializeTransaction(tx)),
     ...overrides,
@@ -2290,7 +2290,7 @@ const acceptedAs = (offer, extra) => ({
   ok: true,
   offerTermsHash: offerTermsHash(offer.terms),
   offerInputIndex: 1,
-  felineInputIndex: 0,
+  itemInputIndex: 0,
   buyerAssetOutputIndex: 0,
   sellerPaymentIndex: 1,
   feeSats: '1500',
@@ -2301,9 +2301,9 @@ const itemOffer = fundedOffer(offerTerms());
 const collectionOffer = fundedOffer(offerTerms({ offerKind: 'COLLECTION', itemInscriptionId: undefined }));
 const traitOffer = fundedOffer(traitTerms());
 const multiAssetInputs = (offer) => [
-  felineInput('10000', [
+  itemInput('10000', [
     { inscriptionId: OFFER_OTHER_INSCRIPTION, offset: '0' },
-    { inscriptionId: OFFER_FELINE, offset: '5000' },
+    { inscriptionId: OFFER_ITEM, offset: '5000' },
   ]),
   fundedInput(offer),
 ];
@@ -2315,7 +2315,7 @@ const multiAssetOutputs = () => [
 ];
 const flippedParity = (hex) => (hex.startsWith('c0') ? 'c1' : 'c0') + hex.slice(2);
 const legacyAcceptance = {
-  inputs: [{ txid: OFFER_FELINE_OUTPOINT.txid, vout: 0, valueSats: '546' }],
+  inputs: [{ txid: OFFER_ITEM_OUTPOINT.txid, vout: 0, valueSats: '546' }],
   outputs: [{ scriptHex: OFFER_BUYER_RECEIVE, valueSats: '546' }],
   policySignatureCount: 2,
   acceptanceLeafScriptHex: offerOutputTree(offerTerms(), OFFER_POLICY_KEYS).acceptanceLeafHex,
@@ -2325,26 +2325,26 @@ const withAcceptance = (offer, options) => offerAcceptance(offer, options);
 const offerAcceptanceCases = [
   acceptanceCase('a valid ITEM acceptance settles through both policy signers', itemOffer, withAcceptance(itemOffer), acceptedAs(itemOffer)),
   acceptanceCase('a valid COLLECTION acceptance preserves the seller other inscription', collectionOffer, withAcceptance(collectionOffer, { inputs: multiAssetInputs(collectionOffer), outputs: multiAssetOutputs() }), acceptedAs(collectionOffer, { buyerAssetOutputIndex: 1, sellerPaymentIndex: 2 })),
-  acceptanceCase('a valid TRAIT acceptance proves the Feline against the committed trait set', traitOffer, withAcceptance(traitOffer), acceptedAs(traitOffer)),
+  acceptanceCase('a valid TRAIT acceptance proves the inscription against the committed trait set', traitOffer, withAcceptance(traitOffer), acceptedAs(traitOffer)),
   acceptanceCase('policy signatures with SIGHASH_ALL pass', itemOffer, withAcceptance(itemOffer, { sign: { policyHashType: 0x01 } }), acceptedAs(itemOffer)),
   acceptanceCase('acceptance at the last height before expiry passes', fundedOffer(offerTerms(), { currentHeight: OFFER_EXPIRY - 1 }), withAcceptance(fundedOffer(offerTerms(), { currentHeight: OFFER_EXPIRY - 1 })), acceptedAs(itemOffer)),
   acceptanceCase(
     'seller runes stay with the seller when a seller output comes first',
     itemOffer,
     withAcceptance(itemOffer, {
-      inputs: [felineInput('1092', [{ inscriptionId: OFFER_FELINE, offset: '546' }], { runeAllocations: [{ runeId: '840000:1', amount: '500' }] }), fundedInput(itemOffer)],
+      inputs: [itemInput('1092', [{ inscriptionId: OFFER_ITEM, offset: '546' }], { runeAllocations: [{ runeId: '840000:1', amount: '500' }] }), fundedInput(itemOffer)],
       outputs: [offerOut(OFFER_SELLER_TR, '546'), offerOut(OFFER_BUYER_RECEIVE, '546'), offerOut(OFFER_SELLER_PAY, '90000'), offerOut(OFFER_BUYER_RECEIVE, '1500')],
     }),
     acceptedAs(itemOffer, { buyerAssetOutputIndex: 1, sellerPaymentIndex: 2 }),
   ),
   acceptanceCase(
-    'a buyer script ahead of the payment that does not receive the Feline is refused',
+    'a buyer script ahead of the payment that does not receive the inscription is refused',
     itemOffer,
     withAcceptance(itemOffer, {
-      inputs: [felineInput('1092'), fundedInput(itemOffer)],
+      inputs: [itemInput('1092'), fundedInput(itemOffer)],
       outputs: [offerOut(OFFER_SELLER_TR, '546'), offerOut(OFFER_BUYER_RECEIVE, '546'), offerOut(OFFER_SELLER_PAY, '90000'), offerOut(OFFER_BUYER_RECEIVE, '1500')],
     }),
-    { ok: false, code: 'FELINE_NOT_DELIVERED' },
+    { ok: false, code: 'ITEM_NOT_DELIVERED' },
   ),
   acceptanceCase('one policy signature is not an acceptance', itemOffer, withAcceptance(itemOffer, { sign: { omitPolicyB: true } }), { ok: false, code: 'POLICY_SIGNATURES_MISSING' }),
   acceptanceCase('one signer signing for both policy keys is refused', itemOffer, withAcceptance(itemOffer, { sign: { policyKeyB: OFFER_POLICY_A } }), { ok: false, code: 'POLICY_SIGNATURE_INVALID' }),
@@ -2380,7 +2380,7 @@ const offerAcceptanceCases = [
     withAcceptance(itemOffer, {
       inputs: [
         { outpoint: OFFER_PADDING_OUTPOINT, party: 'BUYER', valueSats: '1000', scriptPubKeyHex: OFFER_BUYER_RECEIVE, inventory: { examined: true } },
-        felineInput(),
+        itemInput(),
         fundedInput(itemOffer),
       ],
       outputs: [offerOut(OFFER_BUYER_RECEIVE, '1000'), offerOut(OFFER_BUYER_RECEIVE, '546'), offerOut(OFFER_SELLER_PAY, '90000'), offerOut(OFFER_BUYER_RECEIVE, '1500')],
@@ -2388,9 +2388,9 @@ const offerAcceptanceCases = [
     { ok: false, code: 'BUYER_INPUT_UNAUTHORIZED' },
   ),
   acceptanceCase(
-    'the funded output ahead of the Feline is refused',
+    'the funded output ahead of the inscription is refused',
     itemOffer,
-    withAcceptance(itemOffer, { inputs: [fundedInput(itemOffer), felineInput()] }),
+    withAcceptance(itemOffer, { inputs: [fundedInput(itemOffer), itemInput()] }),
     { ok: false, code: 'OFFER_INPUT_POSITION' },
   ),
   acceptanceCase('an unsigned seller input is refused, never assumed', itemOffer, withAcceptance(itemOffer, { sign: { unsignedSeller: true } }), { ok: false, code: 'SIGNATURE_MISSING' }),
@@ -2398,17 +2398,17 @@ const offerAcceptanceCases = [
   acceptanceCase(
     'a seller signature by another key is refused',
     itemOffer,
-    withAcceptance(itemOffer, { inputs: [{ ...felineInput(), key: testKey('offer-stranger') }, fundedInput(itemOffer)] }),
+    withAcceptance(itemOffer, { inputs: [{ ...itemInput(), key: testKey('offer-stranger') }, fundedInput(itemOffer)] }),
     { ok: false, code: 'SIGNATURE_INVALID' },
   ),
   acceptanceCase(
-    'an ITEM offer refuses a different Feline',
+    'an ITEM offer refuses a different inscription',
     itemOffer,
-    withAcceptance(itemOffer, { felineInscription: OFFER_MEMBERS[2], inputs: [felineInput('546', [{ inscriptionId: OFFER_MEMBERS[2], offset: '0' }]), fundedInput(itemOffer)] }),
+    withAcceptance(itemOffer, { itemInscription: OFFER_MEMBERS[2], inputs: [itemInput('546', [{ inscriptionId: OFFER_MEMBERS[2], offset: '0' }]), fundedInput(itemOffer)] }),
     { ok: false, code: 'SCOPE_MISMATCH' },
   ),
   acceptanceCase(
-    'a COLLECTION offer refuses a Feline outside its root',
+    'a COLLECTION offer refuses an inscription outside its root',
     fundedOffer(offerTerms({ offerKind: 'COLLECTION', itemInscriptionId: undefined, collectionRoot: membershipRoot(OFFER_COLLECTION, OFFER_MEMBERS.slice(2)) })),
     withAcceptance(fundedOffer(offerTerms({ offerKind: 'COLLECTION', itemInscriptionId: undefined, collectionRoot: membershipRoot(OFFER_COLLECTION, OFFER_MEMBERS.slice(2)) }))),
     { ok: false, code: 'COLLECTION_MEMBERSHIP_NOT_PROVEN' },
@@ -2417,8 +2417,8 @@ const offerAcceptanceCases = [
     'a TRAIT offer refuses a member without the trait',
     traitOffer,
     withAcceptance(traitOffer, {
-      felineInscription: OFFER_MEMBERS[2],
-      inputs: [felineInput('546', [{ inscriptionId: OFFER_MEMBERS[2], offset: '0' }]), fundedInput(traitOffer)],
+      itemInscription: OFFER_MEMBERS[2],
+      inputs: [itemInput('546', [{ inscriptionId: OFFER_MEMBERS[2], offset: '0' }]), fundedInput(traitOffer)],
       eligibility: {
         membershipProof: buildMembershipProof(OFFER_COLLECTION, OFFER_MEMBERS, OFFER_MEMBERS[2]),
         traitProof: buildTraitMemberProof(traitTerms(), OFFER_TRAIT_MEMBERS, OFFER_MEMBERS[1]),
@@ -2427,17 +2427,17 @@ const offerAcceptanceCases = [
     { ok: false, code: 'TRAIT_NOT_PROVEN' },
   ),
   acceptanceCase(
-    'another inscription travelling with the Feline to the buyer is refused',
+    'another inscription travelling with the inscription to the buyer is refused',
     itemOffer,
     withAcceptance(itemOffer, {
-      inputs: [felineInput('546', [{ inscriptionId: OFFER_FELINE, offset: '0' }, { inscriptionId: OFFER_OTHER_INSCRIPTION, offset: '300' }]), fundedInput(itemOffer)],
+      inputs: [itemInput('546', [{ inscriptionId: OFFER_ITEM, offset: '0' }, { inscriptionId: OFFER_OTHER_INSCRIPTION, offset: '300' }]), fundedInput(itemOffer)],
     }),
     { ok: false, code: 'ASSET_MISDIRECTED' },
   ),
   acceptanceCase(
-    'seller runes that would follow the Feline to the buyer are refused',
+    'seller runes that would follow the inscription to the buyer are refused',
     itemOffer,
-    withAcceptance(itemOffer, { inputs: [felineInput('546', undefined, { runeAllocations: [{ runeId: '840000:1', amount: '500' }] }), fundedInput(itemOffer)] }),
+    withAcceptance(itemOffer, { inputs: [itemInput('546', undefined, { runeAllocations: [{ runeId: '840000:1', amount: '500' }] }), fundedInput(itemOffer)] }),
     { ok: false, code: 'ASSET_MISDIRECTED' },
   ),
   acceptanceCase(
@@ -2457,7 +2457,7 @@ const offerAcceptanceCases = [
   acceptanceCase(
     'a relative timelock on a seller input is refused',
     itemOffer,
-    withAcceptance(itemOffer, { inputs: [{ ...felineInput(), sequence: 10 }, fundedInput(itemOffer)] }),
+    withAcceptance(itemOffer, { inputs: [{ ...itemInput(), sequence: 10 }, fundedInput(itemOffer)] }),
     { ok: false, code: 'SEQUENCE_INVALID' },
   ),
   acceptanceCase(
@@ -2473,10 +2473,10 @@ const offerAcceptanceCases = [
     { ok: false, code: 'ASSET_OUTPUTS_UNBALANCED' },
   ),
   acceptanceCase(
-    'a Feline the authorities do not report on the named outpoint is refused',
+    'an inscription the authorities do not report on the named outpoint is refused',
     itemOffer,
-    withAcceptance(itemOffer, { inputs: [felineInput('546', []), fundedInput(itemOffer)] }),
-    { ok: false, code: 'FELINE_NOT_HELD' },
+    withAcceptance(itemOffer, { inputs: [itemInput('546', []), fundedInput(itemOffer)] }),
+    { ok: false, code: 'ITEM_NOT_HELD' },
   ),
   acceptanceCase('the unversioned v1 acceptance shape is refused', itemOffer, legacyAcceptance, { ok: false, code: 'SCHEMA_UNSUPPORTED' }),
 ];

@@ -885,7 +885,7 @@ happened rather than a listing's current state restated after the fact.
 - URL: /reference/specifications/#spec-offers
 
 A listing lets a seller name a price and wait. An offer inverts that: a buyer
-commits funds first, and a seller who holds an eligible Feline can accept.
+commits funds first, and a seller who holds an eligible inscription can accept.
 This document is the exact contract for the three offer kinds Ordex v1.1
 carries, the funded output that holds a buyer's commitment, the acceptance
 transaction that settles it, and the recovery path that returns the funds when
@@ -910,7 +910,7 @@ they may sign and what every verifier can recheck for itself.
 - Source: spec/offers.md
 - URL: /reference/specifications/#spec-offers
 
-| Kind | Scope | An eligible Feline is one that |
+| Kind | Scope | An eligible inscription is one that |
 | --- | --- | --- |
 | `ITEM` | one exact inscription | has exactly the named inscription ID and is a member of the named collection root. |
 | `COLLECTION` | a whole collection | is a member of the collection the named root commits to. |
@@ -925,9 +925,9 @@ identity is the inscription ID.
 
 <!-- OX-P05: P-R14 (buyer script placement passed for delivery), P-R15 (missing
 locktime passed) and P-R16 (timestamp expiry passed) are closed by proving
-delivery from the Feline satpoint and every leaf, tree, locktime and signature
+delivery from the inscription satpoint and every leaf, tree, locktime and signature
 from the transaction bytes. Buyer padding was removed: the buyer signs nothing
-at acceptance, so no accept
+at acceptance, so
 
 ---
 
@@ -949,8 +949,8 @@ The terms are an object with schema `ordex.offer-terms/v1`:
 | `traitName` | string | `TRAIT` only | The exact trait name. |
 | `traitValue` | string | `TRAIT` only | The exact trait value. |
 | `criteriaHash` | string | always | Lowercase hex commitment to the scope the buyer accepted; see below. |
-| `buyerReceiveScriptHex` | string | always | Lowercase hex of a spendable script (not `OP_RETURN`). The Feline, buyer change, and a recovery all pay it. |
-| `priceSats` | string | always | Exact price paid to the seller, a
+| `buyerReceiveScriptHex` | string | always | Lowercase hex of a spendable script (not `OP_RETURN`). The inscription, buyer change, and a recovery all pay it. |
+| `priceSats` | string | always | Exact price paid to the sell
 
 ---
 
@@ -1001,8 +1001,8 @@ Acceptance is one transaction, `ordex.offer-acceptance/v2`:
 
 ```
 inputs                                outputs
-0..s-1  seller inputs (the Feline     0..a-1  asset outputs: exactly the seller
-        input among them)                     input sats, one of them the buyer
+0..s-1  seller inputs (inscription    0..a-1  asset outputs: exactly the seller
+        among them)                           input sats, one of them the buyer
 s       the funded offer output               asset output, the rest seller
                                               returns
                                       a       seller payment, = priceSats
@@ -1014,10 +1014,10 @@ The seller builds the transaction and signs every seller input with
 The two policy signers spend the funded output under the acceptance leaf. The
 buyer signs nothing at acceptance time; the buyer's only commitment is the
 funded output, signed when funding. There are no buyer padding inputs: a seller
-output ahead of the buyer asset output takes the sats that precede the Feline,
+output ahead of the buyer asset output takes the sats that precede the inscription,
 so no input of the buyer's could ever be spent without a buyer signature, and
 no verifier ever has to assume one. An input described as the buyer's is
-refused (`BUYER_INPUT_UNAUTHORIZED`)
+refused (`BUYER_INPUT_UNAUTHORI
 
 ---
 
@@ -1798,7 +1798,7 @@ POST /api/ordex/offers/{id}/withdraw (withdrawOffer): Remove an offer from disco
 - Source: spec/openapi.json
 - URL: /reference/api/#planOfferAcceptance
 
-POST /api/ordex/offers/{id}/acceptance-plan (planOfferAcceptance): State the exact acceptance arrangement for one live offer. Given the seller outpoint, reads every value from the node and the ord index and lays out the seller inputs, the funded output last, the asset outputs that absorb exactly the seller sats (the Feline to the buyer, every other seller asset preserved in sat order), the seller payment, and buyer change. Refuses when the Feline is elsewhere, the root or trait set does not prove it, or expiry has been reached. No buyer input is ever planned.. Evidence level: Deterministic example. Tag: offers.
+POST /api/ordex/offers/{id}/acceptance-plan (planOfferAcceptance): State the exact acceptance arrangement for one live offer. Given the seller outpoint, reads every value from the node and the ord index and lays out the seller inputs, the funded output last, the asset outputs that absorb exactly the seller sats (the inscription to the buyer, every other seller asset preserved in sat order), the seller payment, and buyer change. Refuses when the inscription is elsewhere, the root or trait set does not prove it, or expiry has been reached. No buyer input is ever planned.. Evidence level: Deterministic example. Tag: offers.
 
 ---
 
@@ -2686,7 +2686,7 @@ Output <j> is below the <dust> sat dust threshold for its script. Category: stru
 - Source: verifier/offers.js
 - URL: /reference/refusal-codes/#ELIGIBILITY_PROOF_MALFORMED
 
-The acceptance must carry the membership proof of the delivered Feline. Category: structural. Remediation: Do not sign the acceptance. Rebuild it from the offer as published. Run the Offers verifier on the corrected input and continue only when it accepts.
+The acceptance must carry the membership proof of the delivered inscription. Category: structural. Remediation: Do not sign the acceptance. Rebuild it from the offer as published. Run the Offers verifier on the corrected input and continue only when it accepts.
 
 ---
 
@@ -2775,30 +2775,6 @@ The fee exceeds the maximum the terms committed to. Category: structural. Remedi
 - URL: /reference/refusal-codes/#FEE_SPLIT_INVALID
 
 From the value flow the maker contributes <makerFeeActual> and the taker <takerFeeActual>, not the <feeSpec.makerFeeSats> and <feeSpec.takerFeeSats> declared. Category: structural. Remediation: Do not sign. Rebuild the acceptance plan from the published intent. Run the Swaps verifier on the corrected input and continue only when it accepts.
-
----
-
-## Refusal: FELINE_NOT_DELIVERED (refusal:FELINE_NOT_DELIVERED)
-- Source: verifier/offers.js
-- URL: /reference/refusal-codes/#FELINE_NOT_DELIVERED
-
-The Feline would land in output <m.toOutput>, not the buyer asset output <buyerAssetIndex>. Category: structural. Remediation: Do not sign the acceptance. Rebuild it from the offer as published. Run the Offers verifier on the corrected input and continue only when it accepts.
-
----
-
-## Refusal: FELINE_NOT_HELD (refusal:FELINE_NOT_HELD)
-- Source: verifier/offers.js
-- URL: /reference/refusal-codes/#FELINE_NOT_HELD
-
-The authorities do not report the Feline on the outpoint the acceptance names. Category: structural. Remediation: Do not sign the acceptance. Rebuild it from the offer as published. Run the Offers verifier on the corrected input and continue only when it accepts.
-
----
-
-## Refusal: FELINE_OUTPOINT_MISSING (refusal:FELINE_OUTPOINT_MISSING)
-- Source: verifier/offers.js
-- URL: /reference/refusal-codes/#FELINE_OUTPOINT_MISSING
-
-No seller input spends the outpoint holding the Feline. Category: structural. Remediation: Do not sign the acceptance. Rebuild it from the offer as published. Run the Offers verifier on the corrected input and continue only when it accepts.
 
 ---
 
@@ -3007,6 +2983,30 @@ Input <index> <what>. Category: structural. Remediation: Regenerate the plan fro
 - URL: /reference/refusal-codes/#INVENTORY_UNEXAMINED
 
 Input <index> was never examined against the protocol authorities. Category: structural. Remediation: Regenerate the plan from the wallet as it is now and review it again before signing. Run the SafeOps verifier on the corrected input and continue only when it accepts.
+
+---
+
+## Refusal: ITEM_NOT_DELIVERED (refusal:ITEM_NOT_DELIVERED)
+- Source: verifier/offers.js
+- URL: /reference/refusal-codes/#ITEM_NOT_DELIVERED
+
+The inscription would land in output <m.toOutput>, not the buyer asset output <buyerAssetIndex>. Category: structural. Remediation: Do not sign the acceptance. Rebuild it from the offer as published. Run the Offers verifier on the corrected input and continue only when it accepts.
+
+---
+
+## Refusal: ITEM_NOT_HELD (refusal:ITEM_NOT_HELD)
+- Source: verifier/offers.js
+- URL: /reference/refusal-codes/#ITEM_NOT_HELD
+
+The authorities do not report the inscription on the outpoint the acceptance names. Category: structural. Remediation: Do not sign the acceptance. Rebuild it from the offer as published. Run the Offers verifier on the corrected input and continue only when it accepts.
+
+---
+
+## Refusal: ITEM_OUTPOINT_MISSING (refusal:ITEM_OUTPOINT_MISSING)
+- Source: verifier/offers.js
+- URL: /reference/refusal-codes/#ITEM_OUTPOINT_MISSING
+
+No seller input spends the outpoint holding the inscription. Category: structural. Remediation: Do not sign the acceptance. Rebuild it from the offer as published. Run the Offers verifier on the corrected input and continue only when it accepts.
 
 ---
 
@@ -3342,7 +3342,7 @@ Input <i> is described as <d.party === 'OFFER' ? 'the offer but spends another o
 - Source: verifier/offers.js
 - URL: /reference/refusal-codes/#OFFER_INPUT_POSITION
 
-The funded offer output must be the last input, so its sats never reach the Feline range. Category: structural. Remediation: Do not sign the acceptance. Rebuild it from the offer as published. Run the Offers verifier on the corrected input and continue only when it accepts.
+The funded offer output must be the last input, so its sats never reach the inscription range. Category: structural. Remediation: Do not sign the acceptance. Rebuild it from the offer as published. Run the Offers verifier on the corrected input and continue only when it accepts.
 
 ---
 
@@ -4142,7 +4142,7 @@ The event must carry a trace id of at most 128 characters. Category: structural.
 - Source: verifier/offers.js
 - URL: /reference/refusal-codes/#TRAIT_NOT_PROVEN
 
-The trait proof does not resolve to the criteria hash, so this Feline is not one the buyer accepted. Category: structural. Remediation: Do not sign the acceptance. Rebuild it from the offer as published. Run the Offers verifier on the corrected input and continue only when it accepts.
+The trait proof does not resolve to the criteria hash, so this inscription is not one the buyer accepted. Category: structural. Remediation: Do not sign the acceptance. Rebuild it from the offer as published. Run the Offers verifier on the corrected input and continue only when it accepts.
 
 ---
 

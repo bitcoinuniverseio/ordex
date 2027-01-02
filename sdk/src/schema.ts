@@ -495,7 +495,7 @@ export interface paths {
         put?: never;
         /**
          * State the exact acceptance arrangement for one live offer
-         * @description Given the seller outpoint, reads every value from the node and the ord index and lays out the seller inputs, the funded output last, the asset outputs that absorb exactly the seller sats (the Feline to the buyer, every other seller asset preserved in sat order), the seller payment, and buyer change. Refuses when the Feline is elsewhere, the root or trait set does not prove it, or expiry has been reached. No buyer input is ever planned.
+         * @description Given the seller outpoint, reads every value from the node and the ord index and lays out the seller inputs, the funded output last, the asset outputs that absorb exactly the seller sats (the inscription to the buyer, every other seller asset preserved in sat order), the seller payment, and buyer change. Refuses when the inscription is elsewhere, the root or trait set does not prove it, or expiry has been reached. No buyer input is ever planned.
          */
         post: operations["planOfferAcceptance"];
         delete?: never;
@@ -1963,7 +1963,7 @@ export interface components {
             };
         };
         /**
-         * @description What an offer binds to. ITEM names one exact inscription; COLLECTION names every Feline included in the committed root; TRAIT names one exact trait name and value inside that root.
+         * @description What an offer binds to. ITEM names one exact inscription; COLLECTION names every inscription included in the committed root; TRAIT names one exact trait name and value inside that root.
          * @enum {string}
          */
         OfferKind: "ITEM" | "COLLECTION" | "TRAIT";
@@ -1992,9 +1992,9 @@ export interface components {
             traitName?: string;
             /** @description TRAIT offers only: the exact trait value. */
             traitValue?: string;
-            /** @description Commitment to the scope the buyer accepted. ITEM and COLLECTION: SHA-256 over the sorted-key JSON of the stated scope under domain ordex.offer-criteria/v1, recomputed by every verifier. TRAIT: the Merkle root over the members the buyer accepted as carrying the trait, which each acceptance proves its Feline against. */
+            /** @description Commitment to the scope the buyer accepted. ITEM and COLLECTION: SHA-256 over the sorted-key JSON of the stated scope under domain ordex.offer-criteria/v1, recomputed by every verifier. TRAIT: the Merkle root over the members the buyer accepted as carrying the trait, which each acceptance proves its inscription against. */
             criteriaHash: string;
-            /** @description Lowercase hex of a spendable script (not OP_RETURN). The bought Feline, buyer change and a recovery all pay it. */
+            /** @description Lowercase hex of a spendable script (not OP_RETURN). The bought inscription, buyer change and a recovery all pay it. */
             buyerReceiveScriptHex: string;
             /** @description Exact price paid to the accepting seller. */
             priceSats: components["schemas"]["AtomicSats"];
@@ -2071,16 +2071,16 @@ export interface components {
             traitMembers?: string[];
         };
         OfferAcceptancePlanRequest: {
-            /** @description The output the accepting seller will spend to deliver the Feline. */
-            sellerFelineOutpoint: components["schemas"]["Outpoint"];
+            /** @description The output the accepting seller will spend to deliver the inscription. */
+            sellerItemOutpoint: components["schemas"]["Outpoint"];
             /** @description The script the seller payment output must carry, exactly priceSats. The seller signs every input with SIGHASH_ALL. */
             sellerPaymentScriptHex: string;
-            /** @description Optional: the script the seller receives its own other assets and the sats around the Feline at. Defaults to sellerPaymentScriptHex. */
+            /** @description Optional: the script the seller receives its own other assets and the sats around the inscription at. Defaults to sellerPaymentScriptHex. */
             sellerReturnScriptHex?: string;
         };
         OfferAcceptancePlan: {
             offerId: string;
-            /** @description The Feline input: always 0. */
+            /** @description The inscription input: always 0. */
             sellerInputIndex: number;
             /** @description The funded offer output: always the last input. */
             offerInputIndex: number;
@@ -2113,7 +2113,7 @@ export interface components {
                     paymentScriptHex: string;
                     returnScriptHex?: string;
                 };
-                feline: {
+                item: {
                     inscriptionId: string;
                     outpoint: components["schemas"]["Outpoint"];
                 };
@@ -2159,7 +2159,7 @@ export interface components {
         BatchPurchaseRequest: {
             /** @description The live asks to settle in one transaction, in the order the buyer reviewed them. */
             orderIds: string[];
-            /** @description Where every purchased Feline lands, one output per ask. */
+            /** @description Where every purchased inscription lands, one output per ask. */
             assetReceiveAddress: string;
             /** @description Where padding merges and change return to the buyer. */
             paymentAddress: string;

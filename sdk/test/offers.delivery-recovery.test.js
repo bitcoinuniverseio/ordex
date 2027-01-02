@@ -39,7 +39,7 @@ const find = (kind, name) => {
   return found;
 };
 const validAcceptance = find('acceptance', 'a valid ITEM acceptance settles through both policy signers');
-const validTrait = find('acceptance', 'a valid TRAIT acceptance proves the Feline against the committed trait set');
+const validTrait = find('acceptance', 'a valid TRAIT acceptance proves the inscription against the committed trait set');
 const validRecovery = find('recovery', 'a valid recovery at the expiry height passes');
 const itemTerms = validAcceptance.offer.terms;
 
@@ -80,14 +80,14 @@ test('Bitcoin Core script verification agrees with every vector transaction verd
   assert.ok(compared >= 45, `only ${compared} transactions were compared`);
 });
 
-test('P-R14: the Feline satpoint, not a buyer script ahead of the payment, decides delivery', () => {
-  const vector = find('acceptance', 'a buyer script ahead of the payment that does not receive the Feline is refused');
+test('P-R14: the inscription satpoint, not a buyer script ahead of the payment, decides delivery', () => {
+  const vector = find('acceptance', 'a buyer script ahead of the payment that does not receive the inscription is refused');
   const { tx } = parseTransaction(vector.acceptance.transactionHex);
   const sellerIndex = tx.outputs.findIndex((o) => o.scriptHex === vector.acceptance.seller.paymentScriptHex);
   const buyerAhead = tx.outputs.slice(0, sellerIndex).filter((o) => o.scriptHex === itemTerms.buyerReceiveScriptHex);
   assert.equal(buyerAhead.length, 1, 'the old check saw exactly one buyer output ahead of the payment');
   const verdict = verifyOfferAcceptance(vector.acceptance, vector.offer);
-  assert.equal(verdict.code, 'FELINE_NOT_DELIVERED', verdict.reason);
+  assert.equal(verdict.code, 'ITEM_NOT_DELIVERED', verdict.reason);
   assert.match(verdict.reason, /output 0/);
   const ok = verifyOfferAcceptance(validAcceptance.acceptance, validAcceptance.offer);
   assert.equal(ok.ok, true, ok.reason);
@@ -248,7 +248,7 @@ test('criteria hashes: recomputed for ITEM and COLLECTION, a committed member se
   assert.equal(itemTerms.criteriaHash, offerCriteriaHash(itemTerms));
   assert.equal(verifyOfferTerms({ ...itemTerms, criteriaHash: 'b'.repeat(64) }).code, 'TERMS_CRITERIA_INVALID');
   const traitTerms = validTrait.offer.terms;
-  const members = [validTrait.acceptance.feline.inscriptionId];
+  const members = [validTrait.acceptance.item.inscriptionId];
   const proof = validTrait.acceptance.eligibility.traitProof;
   assert.ok(Array.isArray(proof) && proof.length > 0);
   const traitMembers = ['1', '2', '3', '4', '5'].map((n) => `${'a'.repeat(63)}${n}i0`);
@@ -269,7 +269,7 @@ test('criteria hashes: recomputed for ITEM and COLLECTION, a committed member se
 });
 
 test('membership proofs resolve to the bare collection root', () => {
-  const collectionId = 'forked-felines';
+  const collectionId = 'sample-collection';
   const members = ['1', '2', '3', '4', '5'].map((n) => `${'f'.repeat(63)}${n}i0`);
   const root = membershipRoot(collectionId, members);
   for (const member of members) {

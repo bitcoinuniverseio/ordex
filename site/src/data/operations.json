@@ -3230,7 +3230,7 @@
     "method": "POST",
     "path": "/api/ordex/offers/{id}/acceptance-plan",
     "summary": "State the exact acceptance arrangement for one live offer",
-    "description": "Given the seller outpoint, reads every value from the node and the ord index and lays out the seller inputs, the funded output last, the asset outputs that absorb exactly the seller sats (the Feline to the buyer, every other seller asset preserved in sat order), the seller payment, and buyer change. Refuses when the Feline is elsewhere, the root or trait set does not prove it, or expiry has been reached. No buyer input is ever planned.",
+    "description": "Given the seller outpoint, reads every value from the node and the ord index and lays out the seller inputs, the funded output last, the asset outputs that absorb exactly the seller sats (the inscription to the buyer, every other seller asset preserved in sat order), the seller payment, and buyer change. Refuses when the inscription is elsewhere, the root or trait set does not prove it, or expiry has been reached. No buyer input is ever planned.",
     "tag": "offers",
     "isWrite": true,
     "authorityLevel": "Deterministic example",
@@ -3249,7 +3249,7 @@
       "$ref": "#/components/schemas/OfferAcceptancePlanRequest"
     },
     "requestExample": {
-      "sellerFelineOutpoint": {
+      "sellerItemOutpoint": {
         "txid": "a0b1c2d3e4f5061728394a5b6c7d8e9f0123456789abcdef0123456789abcdef",
         "vout": 0
       },
@@ -3294,7 +3294,7 @@
           "paymentScriptHex": "0014d85c2b71d0060b09c9886aeb815e50991dda124d",
           "returnScriptHex": "0014d85c2b71d0060b09c9886aeb815e50991dda124d"
         },
-        "feline": {
+        "item": {
           "inscriptionId": "example",
           "outpoint": {
             "txid": "a0b1c2d3e4f5061728394a5b6c7d8e9f0123456789abcdef0123456789abcdef",

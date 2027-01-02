@@ -90,7 +90,7 @@ test('a malformed acceptance or recovery is refused, never thrown on', () => {
   const offer = recoveryCases[0].offer;
   assert.equal(verifyOfferAcceptance(null, null).ok, false);
   assert.equal(verifyOfferAcceptance([], offer).code, 'MALFORMED_ACCEPTANCE');
-  assert.equal(verifyOfferAcceptance({}, { offerOutpoint: {}, felineOutpoint: {} }).code, 'SCHEMA_UNSUPPORTED');
+  assert.equal(verifyOfferAcceptance({}, { offerOutpoint: {}, itemOutpoint: {} }).code, 'SCHEMA_UNSUPPORTED');
   assert.equal(verifyOfferAcceptance({ schema: OFFER_ACCEPTANCE_SCHEMA }, null).code, 'MALFORMED_OFFER');
   assert.equal(verifyOfferRecovery(null, offer).ok, false);
   assert.equal(verifyOfferRecovery({ inputs: [], outputs: [], nLockTime: 0 }, offer).code, 'SCHEMA_UNSUPPORTED');

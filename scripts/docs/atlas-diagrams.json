@@ -456,7 +456,7 @@
     {
       "id": "offers-lifecycle",
       "title": "Offer Creation, Acceptance, and Recovery",
-      "summary": "A buyer funds a two-leaf Taproot output. A seller accepts with an eligible Feline, which needs both independent policy signatures. After expiryHeight the buyer can recover alone. Before expiry the two policy signers together could spend the output, so an offer is not trustless.",
+      "summary": "A buyer funds a two-leaf Taproot output. A seller accepts with an eligible inscription, which needs both independent policy signatures. After expiryHeight the buyer can recover alone. Before expiry the two policy signers together could spend the output, so an offer is not trustless.",
       "actors": [
         "Buyer",
         "Seller",
@@ -522,8 +522,8 @@
           "step": 3,
           "from": "Seller",
           "to": "Gateway",
-          "label": "POST /api/ordex/offers/{id}/acceptance-plan (sellerFelineOutpoint, sellerPaymentScriptHex)",
-          "safety": "Refuses when the Feline is elsewhere, the root or trait set does not prove it, or expiry is reached; no buyer input is ever planned",
+          "label": "POST /api/ordex/offers/{id}/acceptance-plan (sellerItemOutpoint, sellerPaymentScriptHex)",
+          "safety": "Refuses when the inscription is elsewhere, the root or trait set does not prove it, or expiry is reached; no buyer input is ever planned",
           "ref": {
             "operationId": "planOfferAcceptance"
           }
@@ -544,7 +544,7 @@
           "from": "Policy Signers",
           "to": "Taproot Script",
           "label": "Each of the two independent signers signs the funded input under the acceptance leaf with SIGHASH_DEFAULT",
-          "safety": "Each signs only after proving from its own authorities that the output is unspent, the Feline is eligible, the height is below expiryHeight, and the node would accept",
+          "safety": "Each signs only after proving from its own authorities that the output is unspent, the inscription is eligible, the height is below expiryHeight, and the node would accept",
           "ref": {
             "path": "spec/offers.md",
             "heading": "The policy signers"
@@ -565,7 +565,7 @@
           "step": 7,
           "from": "Seller",
           "to": "Bitcoin Consensus",
-          "label": "Broadcast the acceptance: the seller receives exactly priceSats, the buyer receives the Feline",
+          "label": "Broadcast the acceptance: the seller receives exactly priceSats, the buyer receives the inscription",
           "safety": "Checked below expiryHeight; once confirmed the offer is ACCEPTED",
           "ref": {
             "path": "spec/offers.md",

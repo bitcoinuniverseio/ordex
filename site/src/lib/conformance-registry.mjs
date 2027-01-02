@@ -33,7 +33,7 @@ export const FAMILY_REGISTRY = Object.freeze({
     label: 'Offers',
     spec: 'spec/offers.md',
     result: 'ok',
-    expectedFields: ['ok', 'code', 'sharedIndex', 'offerTermsHash', 'offerInputIndex', 'felineInputIndex', 'buyerAssetOutputIndex', 'sellerPaymentIndex', 'feeSats'],
+    expectedFields: ['ok', 'code', 'sharedIndex', 'offerTermsHash', 'offerInputIndex', 'itemInputIndex', 'buyerAssetOutputIndex', 'sellerPaymentIndex', 'feeSats'],
     variants: {
       terms: { label: 'Offer terms', args: ['terms'], match: (c) => c.kind === 'terms' },
       acceptance: { label: 'Offer acceptance', args: ['acceptance', 'offer'], match: (c) => c.kind === 'acceptance' },

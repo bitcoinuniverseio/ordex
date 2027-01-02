@@ -2,9 +2,9 @@
   "schema": "ordex.vector-manifest/v1",
   "total": 356,
   "familyCount": 9,
-  "vectorDigest": "92067b4170fb40a00ea0a2372468a1a8f59a9c213b0fd88e9f8cd83614ae5662",
-  "specDigest": "a0f4894b21aa9c23247f796f9b07bf0bbf01ab89075689a12ccef98edbc298be",
-  "verifierDigest": "038e774eeba6180427edce94eaaaafb9966e5cceb9fb05bbeb88247b52e9ed42",
+  "vectorDigest": "55b780f8ed5bf437786bc27a24b73e193812a66cad486ebec7437c9490939471",
+  "specDigest": "eae93567a39fa69d6b32a8db45c7d6ae733ecd63f45115a61ed7bfe50aabbafb",
+  "verifierDigest": "e1df5f0a9a66a69f61e62b6769153d243065ea53742034b6aa54f73177270115",
   "families": {
     "purchase": {
       "file": "purchase-vectors.json",
@@ -13,7 +13,7 @@
     },
     "offers": {
       "file": "offer-vectors.json",
-      "sha256": "b4efc24608474e3ef8fb6cf9332bf1e8dd739a7de473e17409495a7c07fd4986",
+      "sha256": "98007b868f4755335e52005d7998d99123bf3c032909578132bef01cad6df8fc",
       "count": 68
     },
     "runes": {

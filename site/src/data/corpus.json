@@ -164,7 +164,7 @@
     "contentType": "specification",
     "title": "Buying several asks in one transaction - The arrangement",
     "content": "Each ask contributes one seller input, signed\n`SIGHASH_SINGLE | SIGHASH_ANYONECANPAY`, and one seller payment output at the\nsame index. `ANYONECANPAY` is what makes a batch possible at all: each seller\nsigned one input and one output and committed to neither neighbor, so many\nsigned halves can sit side by side in one transaction none of them foresaw.\n\nFor up to eight asks, Ordex composes:\n\n```\ninputs                                  outputs\n0..2T-1  buyer padding inputs           0..      one padding merge and one buyer\n                                                  asset output per ask, each block\n                                                  ahead of its ask's payment\nj_1..    seller input, ask one          k_1      seller payment, ask one\nj_2..    seller input, ask two          k_2      seller payment, ask two\n...                                     ...      ...\nlast buyer funding inputs              last     buyer change, when above dust\n```\n\nwhere each ask is laid out as the block [two padding inputs, seller input]\nwith the matching outputs [padding merge, buyer asset output] placed so that\nthe buyer asset output for ask `i` sits before the seller input of ask `i`,\nand ",
-    "digest": "36dd086d738fdca1",
+    "digest": "9de9b100654867a7",
     "docUrl": "/reference/specifications/#spec-batch-purchase"
   },
   {
@@ -703,8 +703,8 @@
     "protocolVersion": "1.2",
     "contentType": "specification",
     "title": "Offers v1 - Offers v1",
-    "content": "A listing lets a seller name a price and wait. An offer inverts that: a buyer\ncommits funds first, and a seller who holds an eligible Feline can accept.\nThis document is the exact contract for the three offer kinds Ordex v1.1\ncarries, the funded output that holds a buyer's commitment, the acceptance\ntransaction that settles it, and the recovery path that returns the funds when\nno seller ever accepts.\n\nTwo sentences describe the trust model honestly, because a customer deciding\nwhether to post an offer deserves the second one as much as the first:\n\n- A valid acceptance requires two independent policy signers, and after the\n  expiry height the buyer can recover alone.\n- Before expiry, the two policy signers together could spend the funded\n  output outside these rules, so an offer is not trustless, and nothing here\n  may describe it as trustless.\n\nOrdex never holds a customer's private key. The policy signers are operated by\nthe collection deployment that runs a gateway; the protocol only fixes what\nthey may sign and what every verifier can recheck for itself.",
-    "digest": "3c3ccd00d2dbebaf",
+    "content": "A listing lets a seller name a price and wait. An offer inverts that: a buyer\ncommits funds first, and a seller who holds an eligible inscription can accept.\nThis document is the exact contract for the three offer kinds Ordex v1.1\ncarries, the funded output that holds a buyer's commitment, the acceptance\ntransaction that settles it, and the recovery path that returns the funds when\nno seller ever accepts.\n\nTwo sentences describe the trust model honestly, because a customer deciding\nwhether to post an offer deserves the second one as much as the first:\n\n- A valid acceptance requires two independent policy signers, and after the\n  expiry height the buyer can recover alone.\n- Before expiry, the two policy signers together could spend the funded\n  output outside these rules, so an offer is not trustless, and nothing here\n  may describe it as trustless.\n\nOrdex never holds a customer's private key. The policy signers are operated by\nthe collection deployment that runs a gateway; the protocol only fixes what\nthey may sign and what every verifier can recheck for itself.",
+    "digest": "be22134e1a06d3eb",
     "docUrl": "/reference/specifications/#spec-offers"
   },
   {
@@ -715,8 +715,8 @@
     "protocolVersion": "1.2",
     "contentType": "specification",
     "title": "Offers v1 - The three offer kinds",
-    "content": "| Kind | Scope | An eligible Feline is one that |\n| --- | --- | --- |\n| `ITEM` | one exact inscription | has exactly the named inscription ID and is a member of the named collection root. |\n| `COLLECTION` | a whole collection | is a member of the collection the named root commits to. |\n| `TRAIT` | one trait value | is a member of that root and one of the members the buyer accepted as carrying exactly the named trait name and value. |\n\nEvery offer binds to one confirmed collection root. The root is part of the\nterms, so acceptance is provable against a fixed member set instead of against\n\"whatever the collection is this week\". When the collection publishes a new\nroot, existing offers keep binding the root they were posted with, and a buyer\nwho wants the new root posts new offers. Offers bind collections whose member\nidentity is the inscription ID.\n\n<!-- OX-P05: P-R14 (buyer script placement passed for delivery), P-R15 (missing\nlocktime passed) and P-R16 (timestamp expiry passed) are closed by proving\ndelivery from the Feline satpoint and every leaf, tree, locktime and signature\nfrom the transaction bytes. Buyer padding was removed: the buyer signs nothing\nat acceptance, so no accept",
-    "digest": "52f27469c348f326",
+    "content": "| Kind | Scope | An eligible inscription is one that |\n| --- | --- | --- |\n| `ITEM` | one exact inscription | has exactly the named inscription ID and is a member of the named collection root. |\n| `COLLECTION` | a whole collection | is a member of the collection the named root commits to. |\n| `TRAIT` | one trait value | is a member of that root and one of the members the buyer accepted as carrying exactly the named trait name and value. |\n\nEvery offer binds to one confirmed collection root. The root is part of the\nterms, so acceptance is provable against a fixed member set instead of against\n\"whatever the collection is this week\". When the collection publishes a new\nroot, existing offers keep binding the root they were posted with, and a buyer\nwho wants the new root posts new offers. Offers bind collections whose member\nidentity is the inscription ID.\n\n<!-- OX-P05: P-R14 (buyer script placement passed for delivery), P-R15 (missing\nlocktime passed) and P-R16 (timestamp expiry passed) are closed by proving\ndelivery from the inscription satpoint and every leaf, tree, locktime and signature\nfrom the transaction bytes. Buyer padding was removed: the buyer signs nothing\nat acceptance, so",
+    "digest": "498dac33aff5be94",
     "docUrl": "/reference/specifications/#spec-offers"
   },
   {
@@ -727,8 +727,8 @@
     "protocolVersion": "1.2",
     "contentType": "specification",
     "title": "Offers v1 - Offer terms",
-    "content": "The terms are an object with schema `ordex.offer-terms/v1`:\n\n| Field | Type | Present | Meaning |\n| --- | --- | --- | --- |\n| `schema` | string | always | The literal `ordex.offer-terms/v1`. |\n| `protocolVersion` | string | always | The gateway protocol version the terms were written for, `1.1` or later. |\n| `network` | string | always | `mainnet`, `testnet`, `signet`, or `regtest`. |\n| `offerKind` | string | always | `ITEM`, `COLLECTION`, or `TRAIT`. |\n| `collectionId` | string | always | The collection the scope names. |\n| `collectionRoot` | string | always | Lowercase hex membership root of that collection (the manifest `membershipRoot`). |\n| `itemInscriptionId` | string | `ITEM` only | The exact inscription the offer buys. |\n| `traitName` | string | `TRAIT` only | The exact trait name. |\n| `traitValue` | string | `TRAIT` only | The exact trait value. |\n| `criteriaHash` | string | always | Lowercase hex commitment to the scope the buyer accepted; see below. |\n| `buyerReceiveScriptHex` | string | always | Lowercase hex of a spendable script (not `OP_RETURN`). The Feline, buyer change, and a recovery all pay it. |\n| `priceSats` | string | always | Exact price paid to the seller, a",
-    "digest": "f092c246ec27a2a4",
+    "content": "The terms are an object with schema `ordex.offer-terms/v1`:\n\n| Field | Type | Present | Meaning |\n| --- | --- | --- | --- |\n| `schema` | string | always | The literal `ordex.offer-terms/v1`. |\n| `protocolVersion` | string | always | The gateway protocol version the terms were written for, `1.1` or later. |\n| `network` | string | always | `mainnet`, `testnet`, `signet`, or `regtest`. |\n| `offerKind` | string | always | `ITEM`, `COLLECTION`, or `TRAIT`. |\n| `collectionId` | string | always | The collection the scope names. |\n| `collectionRoot` | string | always | Lowercase hex membership root of that collection (the manifest `membershipRoot`). |\n| `itemInscriptionId` | string | `ITEM` only | The exact inscription the offer buys. |\n| `traitName` | string | `TRAIT` only | The exact trait name. |\n| `traitValue` | string | `TRAIT` only | The exact trait value. |\n| `criteriaHash` | string | always | Lowercase hex commitment to the scope the buyer accepted; see below. |\n| `buyerReceiveScriptHex` | string | always | Lowercase hex of a spendable script (not `OP_RETURN`). The inscription, buyer change, and a recovery all pay it. |\n| `priceSats` | string | always | Exact price paid to the sell",
+    "digest": "43de41c13f512223",
     "docUrl": "/reference/specifications/#spec-offers"
   },
   {
@@ -740,7 +740,7 @@
     "contentType": "specification",
     "title": "Offers v1 - The funded offer output",
     "content": "A posted offer is one Taproot output the buyer funded and signed. Its internal\nkey is BIP341's unspendable point\n`H = 50929b74c1a04954b78b4b6035e97a5e078a5a0f28ec96d547bfee9ace803ac0`, so no\nkey path exists, and its tree is exactly two leaves at depth one, so the output\ncannot be spent in a way its address does not describe. `offerOutputTree`\nreturns every byte below from the terms and the two policy keys.\n\n### Acceptance leaf\n\n```\n<offerTermsHash 32 bytes> OP_DROP\n<policyKeyA> OP_CHECKSIG\n<policyKeyB> OP_CHECKSIGADD\nOP_2 OP_EQUAL\n```\n\nIn bytes: `20 <offerTermsHash> 75 20 <policyKeyA> ac 20 <policyKeyB> ba 52 87`.\nBoth policy signatures are required. `CHECKSIGADD` accumulates, so the leaf\nevaluates to true only when each independent key signed, and the witness is\n`<sigB> <sigA> <leaf> <control block>`. The leaf embeds the terms hash, so the\nleaf, the tree, the tweak, and the address all change if one term changes. No\nsingle policy key can spend the output.\n\n### Recovery leaf\n\n```\n<expiryHeight> OP_CHECKLOCKTIMEVERIFY OP_DROP\n<buyerRecoveryKey> OP_CHECKSIG\n```\n\nIn bytes: `<minimal push of expiryHeight> b1 75 20 <buyerRecoveryKey> ac`. The\nheight is pushed as the minimal script numbe",
-    "digest": "b85e35d189a9d0cc",
+    "digest": "568827c6ed18a540",
     "docUrl": "/reference/specifications/#spec-offers"
   },
   {
@@ -751,8 +751,8 @@
     "protocolVersion": "1.2",
     "contentType": "specification",
     "title": "Offers v1 - Acceptance",
-    "content": "Acceptance is one transaction, `ordex.offer-acceptance/v2`:\n\n```\ninputs                                outputs\n0..s-1  seller inputs (the Feline     0..a-1  asset outputs: exactly the seller\n        input among them)                     input sats, one of them the buyer\ns       the funded offer output               asset output, the rest seller\n                                              returns\n                                      a       seller payment, = priceSats\n                                      a+1     buyer change, when above dust\n```\n\nThe seller builds the transaction and signs every seller input with\n`SIGHASH_ALL` (or the Taproot default), committing to the whole arrangement.\nThe two policy signers spend the funded output under the acceptance leaf. The\nbuyer signs nothing at acceptance time; the buyer's only commitment is the\nfunded output, signed when funding. There are no buyer padding inputs: a seller\noutput ahead of the buyer asset output takes the sats that precede the Feline,\nso no input of the buyer's could ever be spent without a buyer signature, and\nno verifier ever has to assume one. An input described as the buyer's is\nrefused (`BUYER_INPUT_UNAUTHORIZED`)",
-    "digest": "36dacecb104a6fc2",
+    "content": "Acceptance is one transaction, `ordex.offer-acceptance/v2`:\n\n```\ninputs                                outputs\n0..s-1  seller inputs (inscription    0..a-1  asset outputs: exactly the seller\n        among them)                           input sats, one of them the buyer\ns       the funded offer output               asset output, the rest seller\n                                              returns\n                                      a       seller payment, = priceSats\n                                      a+1     buyer change, when above dust\n```\n\nThe seller builds the transaction and signs every seller input with\n`SIGHASH_ALL` (or the Taproot default), committing to the whole arrangement.\nThe two policy signers spend the funded output under the acceptance leaf. The\nbuyer signs nothing at acceptance time; the buyer's only commitment is the\nfunded output, signed when funding. There are no buyer padding inputs: a seller\noutput ahead of the buyer asset output takes the sats that precede the inscription,\nso no input of the buyer's could ever be spent without a buyer signature, and\nno verifier ever has to assume one. An input described as the buyer's is\nrefused (`BUYER_INPUT_UNAUTHORI",
+    "digest": "742a7001567f1c0c",
     "docUrl": "/reference/specifications/#spec-offers"
   },
   {
@@ -1519,8 +1519,8 @@
     "protocolVersion": "1.2",
     "contentType": "api-operation",
     "title": "POST /api/ordex/offers/{id}/acceptance-plan (planOfferAcceptance)",
-    "content": "POST /api/ordex/offers/{id}/acceptance-plan (planOfferAcceptance): State the exact acceptance arrangement for one live offer. Given the seller outpoint, reads every value from the node and the ord index and lays out the seller inputs, the funded output last, the asset outputs that absorb exactly the seller sats (the Feline to the buyer, every other seller asset preserved in sat order), the seller payment, and buyer change. Refuses when the Feline is elsewhere, the root or trait set does not prove it, or expiry has been reached. No buyer input is ever planned.. Evidence level: Deterministic example. Tag: offers.",
-    "digest": "3ebb3d20989b662c",
+    "content": "POST /api/ordex/offers/{id}/acceptance-plan (planOfferAcceptance): State the exact acceptance arrangement for one live offer. Given the seller outpoint, reads every value from the node and the ord index and lays out the seller inputs, the funded output last, the asset outputs that absorb exactly the seller sats (the inscription to the buyer, every other seller asset preserved in sat order), the seller payment, and buyer change. Refuses when the inscription is elsewhere, the root or trait set does not prove it, or expiry has been reached. No buyer input is ever planned.. Evidence level: Deterministic example. Tag: offers.",
+    "digest": "d95d2cb2f94e76b2",
     "docUrl": "/reference/api/#planOfferAcceptance"
   },
   {
@@ -2851,8 +2851,8 @@
     "protocolVersion": "1.2",
     "contentType": "refusal-code",
     "title": "Refusal: ELIGIBILITY_PROOF_MALFORMED",
-    "content": "The acceptance must carry the membership proof of the delivered Feline. Category: structural. Remediation: Do not sign the acceptance. Rebuild it from the offer as published. Run the Offers verifier on the corrected input and continue only when it accepts.",
-    "digest": "df1f8b43a7fdccb9",
+    "content": "The acceptance must carry the membership proof of the delivered inscription. Category: structural. Remediation: Do not sign the acceptance. Rebuild it from the offer as published. Run the Offers verifier on the corrected input and continue only when it accepts.",
+    "digest": "53cad7c18cfac1d4",
     "docUrl": "/reference/refusal-codes/#ELIGIBILITY_PROOF_MALFORMED"
   },
   {
@@ -2986,42 +2986,6 @@
     "content": "From the value flow the maker contributes <makerFeeActual> and the taker <takerFeeActual>, not the <feeSpec.makerFeeSats> and <feeSpec.takerFeeSats> declared. Category: structural. Remediation: Do not sign. Rebuild the acceptance plan from the published intent. Run the Swaps verifier on the corrected input and continue only when it accepts.",
     "digest": "b919ddb8779dc83a",
     "docUrl": "/reference/refusal-codes/#FEE_SPLIT_INVALID"
-  },
-  {
-    "id": "ref-FELINE_NOT_DELIVERED",
-    "sourcePath": "verifier/offers.js",
-    "pointer": "refusal:FELINE_NOT_DELIVERED",
-    "product": "refusals",
-    "protocolVersion": "1.2",
-    "contentType": "refusal-code",
-    "title": "Refusal: FELINE_NOT_DELIVERED",
-    "content": "The Feline would land in output <m.toOutput>, not the buyer asset output <buyerAssetIndex>. Category: structural. Remediation: Do not sign the acceptance. Rebuild it from the offer as published. Run the Offers verifier on the corrected input and continue only when it accepts.",
-    "digest": "2f4f15bc57bc6644",
-    "docUrl": "/reference/refusal-codes/#FELINE_NOT_DELIVERED"
-  },
-  {
-    "id": "ref-FELINE_NOT_HELD",
-    "sourcePath": "verifier/offers.js",
-    "pointer": "refusal:FELINE_NOT_HELD",
-    "product": "refusals",
-    "protocolVersion": "1.2",
-    "contentType": "refusal-code",
-    "title": "Refusal: FELINE_NOT_HELD",
-    "content": "The authorities do not report the Feline on the outpoint the acceptance names. Category: structural. Remediation: Do not sign the acceptance. Rebuild it from the offer as published. Run the Offers verifier on the corrected input and continue only when it accepts.",
-    "digest": "e7125a66eb90049a",
-    "docUrl": "/reference/refusal-codes/#FELINE_NOT_HELD"
-  },
-  {
-    "id": "ref-FELINE_OUTPOINT_MISSING",
-    "sourcePath": "verifier/offers.js",
-    "pointer": "refusal:FELINE_OUTPOINT_MISSING",
-    "product": "refusals",
-    "protocolVersion": "1.2",
-    "contentType": "refusal-code",
-    "title": "Refusal: FELINE_OUTPOINT_MISSING",
-    "content": "No seller input spends the outpoint holding the Feline. Category: structural. Remediation: Do not sign the acceptance. Rebuild it from the offer as published. Run the Offers verifier on the corrected input and continue only when it accepts.",
-    "digest": "05bcf843ec8aedd7",
-    "docUrl": "/reference/refusal-codes/#FELINE_OUTPOINT_MISSING"
   },
   {
     "id": "ref-FOREIGN_SIGNATURE_CHANGED",
@@ -3334,6 +3298,42 @@
     "content": "Input <index> was never examined against the protocol authorities. Category: structural. Remediation: Regenerate the plan from the wallet as it is now and review it again before signing. Run the SafeOps verifier on the corrected input and continue only when it accepts.",
     "digest": "9dcf554534ca065e",
     "docUrl": "/reference/refusal-codes/#INVENTORY_UNEXAMINED"
+  },
+  {
+    "id": "ref-ITEM_NOT_DELIVERED",
+    "sourcePath": "verifier/offers.js",
+    "pointer": "refusal:ITEM_NOT_DELIVERED",
+    "product": "refusals",
+    "protocolVersion": "1.2",
+    "contentType": "refusal-code",
+    "title": "Refusal: ITEM_NOT_DELIVERED",
+    "content": "The inscription would land in output <m.toOutput>, not the buyer asset output <buyerAssetIndex>. Category: structural. Remediation: Do not sign the acceptance. Rebuild it from the offer as published. Run the Offers verifier on the corrected input and continue only when it accepts.",
+    "digest": "e5a42f54cf2b8c1d",
+    "docUrl": "/reference/refusal-codes/#ITEM_NOT_DELIVERED"
+  },
+  {
+    "id": "ref-ITEM_NOT_HELD",
+    "sourcePath": "verifier/offers.js",
+    "pointer": "refusal:ITEM_NOT_HELD",
+    "product": "refusals",
+    "protocolVersion": "1.2",
+    "contentType": "refusal-code",
+    "title": "Refusal: ITEM_NOT_HELD",
+    "content": "The authorities do not report the inscription on the outpoint the acceptance names. Category: structural. Remediation: Do not sign the acceptance. Rebuild it from the offer as published. Run the Offers verifier on the corrected input and continue only when it accepts.",
+    "digest": "14104ba00b3ef766",
+    "docUrl": "/reference/refusal-codes/#ITEM_NOT_HELD"
+  },
+  {
+    "id": "ref-ITEM_OUTPOINT_MISSING",
+    "sourcePath": "verifier/offers.js",
+    "pointer": "refusal:ITEM_OUTPOINT_MISSING",
+    "product": "refusals",
+    "protocolVersion": "1.2",
+    "contentType": "refusal-code",
+    "title": "Refusal: ITEM_OUTPOINT_MISSING",
+    "content": "No seller input spends the outpoint holding the inscription. Category: structural. Remediation: Do not sign the acceptance. Rebuild it from the offer as published. Run the Offers verifier on the corrected input and continue only when it accepts.",
+    "digest": "86d70fb834a3048b",
+    "docUrl": "/reference/refusal-codes/#ITEM_OUTPOINT_MISSING"
   },
   {
     "id": "ref-LEDGER_EVENT_INVALID",
@@ -3835,8 +3835,8 @@
     "protocolVersion": "1.2",
     "contentType": "refusal-code",
     "title": "Refusal: OFFER_INPUT_POSITION",
-    "content": "The funded offer output must be the last input, so its sats never reach the Feline range. Category: structural. Remediation: Do not sign the acceptance. Rebuild it from the offer as published. Run the Offers verifier on the corrected input and continue only when it accepts.",
-    "digest": "64bee177508511f6",
+    "content": "The funded offer output must be the last input, so its sats never reach the inscription range. Category: structural. Remediation: Do not sign the acceptance. Rebuild it from the offer as published. Run the Offers verifier on the corrected input and continue only when it accepts.",
+    "digest": "a675c7e2c2c136d0",
     "docUrl": "/reference/refusal-codes/#OFFER_INPUT_POSITION"
   },
   {
@@ -5035,8 +5035,8 @@
     "protocolVersion": "1.2",
     "contentType": "refusal-code",
     "title": "Refusal: TRAIT_NOT_PROVEN",
-    "content": "The trait proof does not resolve to the criteria hash, so this Feline is not one the buyer accepted. Category: structural. Remediation: Do not sign the acceptance. Rebuild it from the offer as published. Run the Offers verifier on the corrected input and continue only when it accepts.",
-    "digest": "f20b965b4c4ea40c",
+    "content": "The trait proof does not resolve to the criteria hash, so this inscription is not one the buyer accepted. Category: structural. Remediation: Do not sign the acceptance. Rebuild it from the offer as published. Run the Offers verifier on the corrected input and continue only when it accepts.",
+    "digest": "2cf4f9da16cc89e8",
     "docUrl": "/reference/refusal-codes/#TRAIT_NOT_PROVEN"
   },
   {

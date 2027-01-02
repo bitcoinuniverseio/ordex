@@ -1,7 +1,7 @@
 # Offers v1
 
 A listing lets a seller name a price and wait. An offer inverts that: a buyer
-commits funds first, and a seller who holds an eligible Feline can accept.
+commits funds first, and a seller who holds an eligible inscription can accept.
 This document is the exact contract for the three offer kinds Ordex v1.1
 carries, the funded output that holds a buyer's commitment, the acceptance
 transaction that settles it, and the recovery path that returns the funds when
@@ -22,7 +22,7 @@ they may sign and what every verifier can recheck for itself.
 
 ## The three offer kinds
 
-| Kind | Scope | An eligible Feline is one that |
+| Kind | Scope | An eligible inscription is one that |
 | --- | --- | --- |
 | `ITEM` | one exact inscription | has exactly the named inscription ID and is a member of the named collection root. |
 | `COLLECTION` | a whole collection | is a member of the collection the named root commits to. |
@@ -37,7 +37,7 @@ identity is the inscription ID.
 
 <!-- OX-P05: P-R14 (buyer script placement passed for delivery), P-R15 (missing
 locktime passed) and P-R16 (timestamp expiry passed) are closed by proving
-delivery from the Feline satpoint and every leaf, tree, locktime and signature
+delivery from the inscription satpoint and every leaf, tree, locktime and signature
 from the transaction bytes. Buyer padding was removed: the buyer signs nothing
 at acceptance, so no acceptance can depend on a buyer signature that was never
 given. -->
@@ -58,7 +58,7 @@ The terms are an object with schema `ordex.offer-terms/v1`:
 | `traitName` | string | `TRAIT` only | The exact trait name. |
 | `traitValue` | string | `TRAIT` only | The exact trait value. |
 | `criteriaHash` | string | always | Lowercase hex commitment to the scope the buyer accepted; see below. |
-| `buyerReceiveScriptHex` | string | always | Lowercase hex of a spendable script (not `OP_RETURN`). The Feline, buyer change, and a recovery all pay it. |
+| `buyerReceiveScriptHex` | string | always | Lowercase hex of a spendable script (not `OP_RETURN`). The inscription, buyer change, and a recovery all pay it. |
 | `priceSats` | string | always | Exact price paid to the seller, atomic sats as a decimal string. |
 | `maxNetworkFeeSats` | string | always | The largest fee an acceptance may pay, decimal string. |
 | `expiryHeight` | integer | always | Block height from which acceptance is refused and recovery can confirm; see below. |
@@ -83,7 +83,7 @@ or more is a timestamp, which a height can never satisfy.
   children in ascending order, leaves sorted, and a lone node promoted, exactly
   as the collection membership tree is built. The buyer's wallet computes it
   from the member list it showed the buyer (`offerCriteriaHash`), and every
-  acceptance proves its Feline against it (`buildTraitMemberProof`).
+  acceptance proves its inscription against it (`buildTraitMemberProof`).
 
 The `offerTermsHash` is SHA-256 over the terms serialized as UTF-8 JSON with
 object keys sorted recursively and no insignificant whitespace. Two parties
@@ -153,10 +153,10 @@ from its own authorities:
 
 - the funded output is currently unspent and is the output the terms, the two
   policy keys and `H` produce;
-- the offered Feline is currently at the outpoint the acceptance names, owned
+- the offered inscription is currently at the outpoint the acceptance names, owned
   by the accepting seller, and the inventory of every input is what the ord,
   runes and Counterparty authorities report;
-- the Feline belongs to the collection root, and for `TRAIT`, to the committed
+- the inscription belongs to the collection root, and for `TRAIT`, to the committed
   trait set;
 - the current height is below `expiryHeight`;
 - the node would accept the transaction.
@@ -172,8 +172,8 @@ Acceptance is one transaction, `ordex.offer-acceptance/v2`:
 
 ```
 inputs                                outputs
-0..s-1  seller inputs (the Feline     0..a-1  asset outputs: exactly the seller
-        input among them)                     input sats, one of them the buyer
+0..s-1  seller inputs (inscription    0..a-1  asset outputs: exactly the seller
+        among them)                           input sats, one of them the buyer
 s       the funded offer output               asset output, the rest seller
                                               returns
                                       a       seller payment, = priceSats
@@ -185,13 +185,13 @@ The seller builds the transaction and signs every seller input with
 The two policy signers spend the funded output under the acceptance leaf. The
 buyer signs nothing at acceptance time; the buyer's only commitment is the
 funded output, signed when funding. There are no buyer padding inputs: a seller
-output ahead of the buyer asset output takes the sats that precede the Feline,
+output ahead of the buyer asset output takes the sats that precede the inscription,
 so no input of the buyer's could ever be spent without a buyer signature, and
 no verifier ever has to assume one. An input described as the buyer's is
 refused (`BUYER_INPUT_UNAUTHORIZED`).
 
 The acceptance document names the seller payment script and an optional seller
-return script, the delivered Feline and its outpoint, the membership proof (and
+return script, the delivered inscription and its outpoint, the membership proof (and
 for `TRAIT`, the trait proof), every input with its outpoint, party (`SELLER`
 or `OFFER`), value, script and authority inventory, and the transaction bytes.
 Every asset movement is derived, never declared: inscriptions and rare sat
@@ -207,14 +207,14 @@ The rules an acceptance must satisfy, each recheckable by anyone:
    with a height-domain locktime no later than that height, and no input
    carries a relative timelock (`OFFER_EXPIRED`, `NETWORK_MISMATCH`,
    `LOCKTIME_INVALID`, `SEQUENCE_INVALID`).
-3. The Feline is the named inscription for `ITEM`, proves membership in the
+3. The inscription is the named inscription for `ITEM`, proves membership in the
    collection root, and for `TRAIT` proves membership in the committed trait
    set (`SCOPE_MISMATCH`, `COLLECTION_MEMBERSHIP_NOT_PROVEN`,
    `TRAIT_NOT_PROVEN`).
 4. Every input is described once and in order; the funded output is spent
    exactly once, as the last input, with its funded value and script; the
-   Feline is on a seller input (`OFFER_INPUT_POSITION`, `OFFER_INPUT_MISMATCH`,
-   `FELINE_NOT_HELD`).
+   inscription is on a seller input (`OFFER_INPUT_POSITION`, `OFFER_INPUT_MISMATCH`,
+   `ITEM_NOT_HELD`).
 5. The asset outputs absorb exactly the sats of the seller inputs, so the offer
    output's sats never reach them; exactly one pays the buyer receive script and
    the rest pay seller scripts; then the seller payment pays exactly
@@ -224,11 +224,11 @@ The rules an acceptance must satisfy, each recheckable by anyone:
    `DUST_OUTPUT`).
 6. The fee actually paid, `sum(inputs) - sum(outputs)`, is at or below
    `maxNetworkFeeSats` (`FEE_OVER_MAXIMUM`).
-7. The Feline lands in the buyer asset output, and every other asset lands
+7. The inscription lands in the buyer asset output, and every other asset lands
    with its owner: the seller's other inscriptions, rare sats, runes and
-   Counterparty attachments in seller outputs (`FELINE_NOT_DELIVERED`,
-   `ASSET_MISDIRECTED`). The buyer receives the Feline and nothing else of the
-   seller's, and the seller loses the Feline and nothing else.
+   Counterparty attachments in seller outputs (`ITEM_NOT_DELIVERED`,
+   `ASSET_MISDIRECTED`). The buyer receives the inscription and nothing else of the
+   seller's, and the seller loses the inscription and nothing else.
 8. Both policy signatures verify under the exact acceptance leaf and control
    block, and every seller input carries a verifying closing signature
    (`POLICY_SIGNATURES_MISSING`, `POLICY_SIGNATURE_INVALID`,
@@ -236,7 +236,7 @@ The rules an acceptance must satisfy, each recheckable by anyone:
    `UNCLOSED_SIGHASH`). A missing signature is refused, never assumed.
 
 `verifyOfferAcceptance` answers the txid, the fee, and the indexes of the funded
-input, the Feline input, the buyer asset output and the seller payment. The
+input, the inscription input, the buyer asset output and the seller payment. The
 node is the final authority on consensus and relay; Ordex refuses a
 transaction before a node sees it when any rule fails, and asks the node
 whether it would accept the result before anyone broadcasts. An acceptance

@@ -65,7 +65,7 @@
         "anchor": "-post-orders-id-preflight-"
       }
     ],
-    "rawLength": 11003
+    "rawLength": 10799
   },
   {
     "file": "batch-purchase.md",
@@ -98,7 +98,7 @@
         "anchor": "no-partial-result"
       }
     ],
-    "rawLength": 4470
+    "rawLength": 4395
   },
   {
     "file": "cold-signing.md",
@@ -184,7 +184,7 @@
         "anchor": "gates"
       }
     ],
-    "rawLength": 6180
+    "rawLength": 6127
   },
   {
     "file": "counterparty-utxo-asset.md",
@@ -290,7 +290,7 @@
         "anchor": "historical-apis"
       }
     ],
-    "rawLength": 8508
+    "rawLength": 8444
   },
   {
     "file": "interoperability.md",
@@ -328,7 +328,7 @@
         "anchor": "what-a-source-may-never-do"
       }
     ],
-    "rawLength": 4495
+    "rawLength": 4403
   },
   {
     "file": "lifecycle.md",
@@ -366,7 +366,7 @@
         "anchor": "the-activity-log"
       }
     ],
-    "rawLength": 4569
+    "rawLength": 4483
   },
   {
     "file": "offers.md",
@@ -429,7 +429,7 @@
         "anchor": "what-ordex-never-does"
       }
     ],
-    "rawLength": 17553
+    "rawLength": 17328
   },
   {
     "file": "purchase.md",
@@ -477,7 +477,7 @@
         "anchor": "a-public-ask-can-be-raced"
       }
     ],
-    "rawLength": 6188
+    "rawLength": 6055
   },
   {
     "file": "runes.md",
@@ -583,7 +583,7 @@
         "anchor": "monitoring"
       }
     ],
-    "rawLength": 10209
+    "rawLength": 10134
   },
   {
     "file": "swaps.md",

@@ -36,7 +36,7 @@ export const RULE_CONTEXT = Object.freeze({
   },
   'offers:acceptance': {
     lifecycle: 'Offer acceptance, before the seller signs',
-    inputs: ['The acceptance transaction with every input and output', 'The offer: funded outpoint, Feline outpoint and terms'],
+    inputs: ['The acceptance transaction with every input and output', 'The offer: funded outpoint, inscription outpoint and terms'],
     recovery: 'Do not sign the acceptance. Rebuild it from the offer as published.'
   },
   'offers:recovery': {

@@ -139,7 +139,7 @@
         "required": true
       },
       {
-        "evidenceType": "The offer: funded outpoint, Feline outpoint and terms",
+        "evidenceType": "The offer: funded outpoint, inscription outpoint and terms",
         "required": true
       }
     ],
@@ -165,7 +165,7 @@
         "lifecycle": "Offer acceptance, before the seller signs",
         "inputs": [
           "The acceptance transaction with every input and output",
-          "The offer: funded outpoint, Feline outpoint and terms"
+          "The offer: funded outpoint, inscription outpoint and terms"
         ],
         "recovery": "Do not sign the acceptance. Rebuild it from the offer as published."
       }
@@ -1427,7 +1427,7 @@
       "1.2"
     ],
     "summary": "<m.assetType> <m.assetId> belongs to the <from> and would land with the <owners[m.toOutput]>.",
-    "invariant": "The Feline lands in the buyer asset output, and every other asset lands with its owner: the seller's other inscriptions, rare sats, runes and Counterparty attachments in seller outputs (FELINE_NOT_DELIVERED, ASSET_MISDIRECTED).",
+    "invariant": "The inscription lands in the buyer asset output, and every other asset lands with its owner: the seller's other inscriptions, rare sats, runes and Counterparty attachments in seller outputs (ITEM_NOT_DELIVERED, ASSET_MISDIRECTED).",
     "causes": [
       {
         "family": "offers",
@@ -1476,7 +1476,7 @@
         "required": true
       },
       {
-        "evidenceType": "The offer: funded outpoint, Feline outpoint and terms",
+        "evidenceType": "The offer: funded outpoint, inscription outpoint and terms",
         "required": true
       }
     ],
@@ -1494,15 +1494,15 @@
       {
         "family": "offers",
         "variant": "acceptance",
-        "base": "offers/another-inscription-travelling-with-the-feline-to-the-buyer-is-refused",
-        "baseName": "another inscription travelling with the Feline to the buyer is refused",
+        "base": "offers/another-inscription-travelling-with-the-inscription-to-the-buyer-is-refused",
+        "baseName": "another inscription travelling with the inscription to the buyer is refused",
         "patch": [],
         "derivation": "vector",
         "verifiedReason": "ORDINAL cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccci3 belongs to the seller and would land with the buyer.",
         "lifecycle": "Offer acceptance, before the seller signs",
         "inputs": [
           "The acceptance transaction with every input and output",
-          "The offer: funded outpoint, Feline outpoint and terms"
+          "The offer: funded outpoint, inscription outpoint and terms"
         ],
         "recovery": "Do not sign the acceptance. Rebuild it from the offer as published."
       },
@@ -1567,7 +1567,7 @@
         "type": "spec"
       },
       {
-        "title": "conformance/offer-vectors.json: another inscription travelling with the Feline to the buyer is refused",
+        "title": "conformance/offer-vectors.json: another inscription travelling with the inscription to the buyer is refused",
         "path": "conformance/offer-vectors.json",
         "line": null,
         "type": "vector"
@@ -1742,7 +1742,7 @@
         "required": true
       },
       {
-        "evidenceType": "The offer: funded outpoint, Feline outpoint and terms",
+        "evidenceType": "The offer: funded outpoint, inscription outpoint and terms",
         "required": true
       }
     ],
@@ -1768,7 +1768,7 @@
         "lifecycle": "Offer acceptance, before the seller signs",
         "inputs": [
           "The acceptance transaction with every input and output",
-          "The offer: funded outpoint, Feline outpoint and terms"
+          "The offer: funded outpoint, inscription outpoint and terms"
         ],
         "recovery": "Do not sign the acceptance. Rebuild it from the offer as published."
       }
@@ -2558,7 +2558,7 @@
         "required": true
       },
       {
-        "evidenceType": "The offer: funded outpoint, Feline outpoint and terms",
+        "evidenceType": "The offer: funded outpoint, inscription outpoint and terms",
         "required": true
       }
     ],
@@ -2582,7 +2582,7 @@
           {
             "op": "replace",
             "path": "/acceptance/transactionHex",
-            "value": "0200000000010222222222222222222222222222222222222222222222222222222222222222220000000000fdffffff11111111111111111111111111111111111111111111111111111111111111110100000000fdffffff0322020000000000001600146273b36544919676a1b88a88383af91923403629905f0100000000001600146273b36544919676a1b88a88383af91923403629dc05000000000000225120306e8b6560a6134d50291383a811da9ae96b67bf1d3fab8c0ce46f956675da86014047dd8f7f6b4ff7d7acd6af9c68c77ceee4eee7cd1cee7f66af8095cb489350f4a25677ab5446201a93ac5fe4ba60c93fea297fd308e0c7edb24a0d975375eb58044026bc742c1247b0975acd091a24fd22880c077a70bc4a672051294c328802f1fce9f92b9645cd5c22f9021e062265dbda855672dc3b8ca0fd6cb4efb6dfa641b2408ee6d702a1aa72686a7ab5d209dfef19491b74fc634d3893bade168898d17f0c49d96eb3ec11a20a2c1cf825ce56376532291f1465d33bb6728f03b2663364b468204316ef62bee6269a6dd34fac518ea4b0c12fd5f284cdd8778c4303d5a7a0f9e775206c9e3441f69a73f023b28edab12f4629f0f24f3b09d73809bc93bfc77a83666eac207127a94acdf7c051359400fc2bc216cda6ce17dda83b9fcd784a68802c7af3acba528741c050929b74c1a04954b78b4b6035e97a5e078a5a0f28ec96d547bfee9ace803ac05a49ff7d5fc0002f0eb0c4c65b16bd48738695fdaf185f3433f01db9031fc150a0bb0d00"
+            "value": "0200000000010222222222222222222222222222222222222222222222222222222222222222220000000000fdffffff11111111111111111111111111111111111111111111111111111111111111110100000000fdffffff0322020000000000001600146273b36544919676a1b88a88383af91923403629905f0100000000001600146273b36544919676a1b88a88383af91923403629dc05000000000000225120306e8b6560a6134d50291383a811da9ae96b67bf1d3fab8c0ce46f956675da8601407cc38874251aa06397126f858f020156deda362eb1a203ecc5f21c1cdf215363d6f9cc21de8892f152fcbbcef1c1afaef0c237b9497123acdb7cac64bd9ba5210440f81fa11f636b26fc4694cc518dcbadb217fc3ee9c37b0c5c5c5b9fce456bbf89c75df824b4e9a7b1ad671341437f2b47eb9f4962913f6f126f73fc3e8ee8bc7240f3171047061a56350c6f491c2d6714a7b5d695b2b5c0929ae7125055b6b45dfc7f58883762ed4168923a50b5c15008bd81be411d55d044281e5f2d4f81c4913868200e02bdc5ce1ce10997562d823627b08de41daeb8ea993fd56a6cb0d3e4d4582c75206c9e3441f69a73f023b28edab12f4629f0f24f3b09d73809bc93bfc77a83666eac207127a94acdf7c051359400fc2bc216cda6ce17dda83b9fcd784a68802c7af3acba528741c150929b74c1a04954b78b4b6035e97a5e078a5a0f28ec96d547bfee9ace803ac05a49ff7d5fc0002f0eb0c4c65b16bd48738695fdaf185f3433f01db9031fc150a0bb0d00"
           }
         ],
         "derivation": "authored",
@@ -2591,7 +2591,7 @@
         "lifecycle": "Offer acceptance, before the seller signs",
         "inputs": [
           "The acceptance transaction with every input and output",
-          "The offer: funded outpoint, Feline outpoint and terms"
+          "The offer: funded outpoint, inscription outpoint and terms"
         ],
         "recovery": "Do not sign the acceptance. Rebuild it from the offer as published."
       }
@@ -2657,7 +2657,7 @@
         "required": true
       },
       {
-        "evidenceType": "The offer: funded outpoint, Feline outpoint and terms",
+        "evidenceType": "The offer: funded outpoint, inscription outpoint and terms",
         "required": true
       }
     ],
@@ -2683,7 +2683,7 @@
         "lifecycle": "Offer acceptance, before the seller signs",
         "inputs": [
           "The acceptance transaction with every input and output",
-          "The offer: funded outpoint, Feline outpoint and terms"
+          "The offer: funded outpoint, inscription outpoint and terms"
         ],
         "recovery": "Do not sign the acceptance. Rebuild it from the offer as published."
       }
@@ -3364,7 +3364,7 @@
       "1.2"
     ],
     "summary": "The membership proof does not resolve to the collection root the terms commit to.",
-    "invariant": "The Feline is the named inscription for ITEM, proves membership in the collection root, and for TRAIT proves membership in the committed trait set (SCOPE_MISMATCH, COLLECTION_MEMBERSHIP_NOT_PROVEN, TRAIT_NOT_PROVEN).",
+    "invariant": "The inscription is the named inscription for ITEM, proves membership in the collection root, and for TRAIT proves membership in the committed trait set (SCOPE_MISMATCH, COLLECTION_MEMBERSHIP_NOT_PROVEN, TRAIT_NOT_PROVEN).",
     "causes": [
       {
         "family": "offers",
@@ -3383,7 +3383,7 @@
         "required": true
       },
       {
-        "evidenceType": "The offer: funded outpoint, Feline outpoint and terms",
+        "evidenceType": "The offer: funded outpoint, inscription outpoint and terms",
         "required": true
       }
     ],
@@ -3401,15 +3401,15 @@
       {
         "family": "offers",
         "variant": "acceptance",
-        "base": "offers/a-collection-offer-refuses-a-feline-outside-its-root",
-        "baseName": "a COLLECTION offer refuses a Feline outside its root",
+        "base": "offers/a-collection-offer-refuses-an-inscription-outside-its-root",
+        "baseName": "a COLLECTION offer refuses an inscription outside its root",
         "patch": [],
         "derivation": "vector",
         "verifiedReason": "The membership proof does not resolve to the collection root the terms commit to.",
         "lifecycle": "Offer acceptance, before the seller signs",
         "inputs": [
           "The acceptance transaction with every input and output",
-          "The offer: funded outpoint, Feline outpoint and terms"
+          "The offer: funded outpoint, inscription outpoint and terms"
         ],
         "recovery": "Do not sign the acceptance. Rebuild it from the offer as published."
       }
@@ -3436,7 +3436,7 @@
         "type": "spec"
       },
       {
-        "title": "conformance/offer-vectors.json: a COLLECTION offer refuses a Feline outside its root",
+        "title": "conformance/offer-vectors.json: a COLLECTION offer refuses an inscription outside its root",
         "path": "conformance/offer-vectors.json",
         "line": null,
         "type": "vector"
@@ -3722,7 +3722,7 @@
         "required": true
       },
       {
-        "evidenceType": "The offer: funded outpoint, Feline outpoint and terms",
+        "evidenceType": "The offer: funded outpoint, inscription outpoint and terms",
         "required": true
       }
     ],
@@ -3748,7 +3748,7 @@
         "lifecycle": "Offer acceptance, before the seller signs",
         "inputs": [
           "The acceptance transaction with every input and output",
-          "The offer: funded outpoint, Feline outpoint and terms"
+          "The offer: funded outpoint, inscription outpoint and terms"
         ],
         "recovery": "Do not sign the acceptance. Rebuild it from the offer as published."
       }
@@ -4523,7 +4523,7 @@
         "required": true
       },
       {
-        "evidenceType": "The offer: funded outpoint, Feline outpoint and terms",
+        "evidenceType": "The offer: funded outpoint, inscription outpoint and terms",
         "required": true
       }
     ],
@@ -4554,7 +4554,7 @@
         "lifecycle": "Offer acceptance, before the seller signs",
         "inputs": [
           "The acceptance transaction with every input and output",
-          "The offer: funded outpoint, Feline outpoint and terms"
+          "The offer: funded outpoint, inscription outpoint and terms"
         ],
         "recovery": "Do not sign the acceptance. Rebuild it from the offer as published."
       }
@@ -4787,8 +4787,8 @@
       {
         "family": "safeops",
         "variant": "plan",
-        "base": "safeops/p-r02-a-zero-sat-runestone-with-a-proved-allocation-is-accepted",
-        "baseName": "P-R02: a zero-sat runestone with a proved allocation is accepted",
+        "base": "safeops/d7-a-rune-on-a-dust-output-moves-with-an-asset-free-funding-input",
+        "baseName": "D7: a rune on a dust output moves with an asset-free funding input",
         "patch": [
           {
             "op": "replace",
@@ -4798,7 +4798,7 @@
           {
             "op": "replace",
             "path": "/plan/digest",
-            "value": "e429c12bb301e678cf148d373a26fdec045a861eaa5f6ec983f1c8219b4e0e11"
+            "value": "8a11a74445d5c358406bf1af38b37331806f56a8e4450227abd41f09c39784c8"
           }
         ],
         "derivation": "authored",
@@ -4866,7 +4866,7 @@
         "type": "spec"
       },
       {
-        "title": "conformance/safeops-vectors.json: P-R02: a zero-sat runestone with a proved allocation is accepted",
+        "title": "conformance/safeops-vectors.json: D7: a rune on a dust output moves with an asset-free funding input",
         "path": "conformance/safeops-vectors.json",
         "line": null,
         "type": "vector"
@@ -5982,7 +5982,7 @@
           {
             "op": "replace",
             "path": "/recovery/transactionHex",
-            "value": "0200000000010111111111111111111111111111111111111111111111111111111111111111110100000000feffffff010100000000000000225120306e8b6560a6134d50291383a811da9ae96b67bf1d3fab8c0ce46f956675da860340143000fc24c010b7a7c7e8dac1d1bbd3b8a3ac74f5efc392988e76127757200f70f63a0f3c86045fbc24734dad968f93b8db7b885835fe152ad9b5fb7ad7a9a6280304bc0db17520154d36d972f43ffd4d9761816a85cbc0df46154f1ae052e4a317bf2af420bacaac41c050929b74c1a04954b78b4b6035e97a5e078a5a0f28ec96d547bfee9ace803ac0001a1752b1e9eea11baa54aacbff87b09e03549670c71310f2ebed5e7639166c04bc0d00"
+            "value": "0200000000010111111111111111111111111111111111111111111111111111111111111111110100000000feffffff010100000000000000225120306e8b6560a6134d50291383a811da9ae96b67bf1d3fab8c0ce46f956675da860340c83d1937825cd803dfe74308239056a9e49335470f12ebe5c969e72b725882ae734b019b8ee77b1613d7382337bdc49802064a84d8f9fb66b70cc9fcc1c680f7280304bc0db17520154d36d972f43ffd4d9761816a85cbc0df46154f1ae052e4a317bf2af420bacaac41c150929b74c1a04954b78b4b6035e97a5e078a5a0f28ec96d547bfee9ace803ac0fffff5cb31adb975fe84898cdf8e59f055533e6d874fa3ba109db68f7e052ab104bc0d00"
           }
         ],
         "derivation": "authored",
@@ -6155,12 +6155,12 @@
       "1.1",
       "1.2"
     ],
-    "summary": "The acceptance must carry the membership proof of the delivered Feline.",
+    "summary": "The acceptance must carry the membership proof of the delivered inscription.",
     "invariant": null,
     "causes": [
       {
         "family": "offers",
-        "predicate": "The acceptance must carry the membership proof of the delivered Feline.",
+        "predicate": "The acceptance must carry the membership proof of the delivered inscription.",
         "source": {
           "path": "verifier/offers.js",
           "line": 378,
@@ -6195,7 +6195,7 @@
         "required": true
       },
       {
-        "evidenceType": "The offer: funded outpoint, Feline outpoint and terms",
+        "evidenceType": "The offer: funded outpoint, inscription outpoint and terms",
         "required": true
       }
     ],
@@ -6222,11 +6222,11 @@
           }
         ],
         "derivation": "mutation",
-        "verifiedReason": "The acceptance must carry the membership proof of the delivered Feline.",
+        "verifiedReason": "The acceptance must carry the membership proof of the delivered inscription.",
         "lifecycle": "Offer acceptance, before the seller signs",
         "inputs": [
           "The acceptance transaction with every input and output",
-          "The offer: funded outpoint, Feline outpoint and terms"
+          "The offer: funded outpoint, inscription outpoint and terms"
         ],
         "recovery": "Do not sign the acceptance. Rebuild it from the offer as published."
       }
@@ -7366,7 +7366,7 @@
         "required": true
       },
       {
-        "evidenceType": "The offer: funded outpoint, Feline outpoint and terms",
+        "evidenceType": "The offer: funded outpoint, inscription outpoint and terms",
         "required": true
       }
     ],
@@ -7392,7 +7392,7 @@
         "lifecycle": "Offer acceptance, before the seller signs",
         "inputs": [
           "The acceptance transaction with every input and output",
-          "The offer: funded outpoint, Feline outpoint and terms"
+          "The offer: funded outpoint, inscription outpoint and terms"
         ],
         "recovery": "Do not sign the acceptance. Rebuild it from the offer as published."
       }
@@ -7518,316 +7518,6 @@
       {
         "title": "conformance/swap-vectors.json: a declared fee split that is not the value flow is refused",
         "path": "conformance/swap-vectors.json",
-        "line": null,
-        "type": "vector"
-      }
-    ]
-  },
-  {
-    "id": "diag-feline-not-delivered",
-    "exactCodes": [
-      "FELINE_NOT_DELIVERED"
-    ],
-    "family": "offers",
-    "families": [
-      "offers"
-    ],
-    "variant": "acceptance",
-    "category": "structural",
-    "lifecyclePhases": [
-      "Offer acceptance, before the seller signs"
-    ],
-    "supportedProtocolVersions": [
-      "1.1",
-      "1.2"
-    ],
-    "summary": "The Feline would land in output <m.toOutput>, not the buyer asset output <buyerAssetIndex>.",
-    "invariant": "The Feline lands in the buyer asset output, and every other asset lands with its owner: the seller's other inscriptions, rare sats, runes and Counterparty attachments in seller outputs (FELINE_NOT_DELIVERED, ASSET_MISDIRECTED).",
-    "causes": [
-      {
-        "family": "offers",
-        "predicate": "The Feline would land in output <m.toOutput>, not the buyer asset output <buyerAssetIndex>.",
-        "source": {
-          "path": "verifier/offers.js",
-          "line": 590,
-          "symbol": "ownerOf"
-        },
-        "reachable": true
-      },
-      {
-        "family": "offers",
-        "predicate": "The Feline is not moved to the buyer by this transaction.",
-        "source": {
-          "path": "verifier/offers.js",
-          "line": 600,
-          "symbol": "ownerOf"
-        },
-        "reachable": true
-      }
-    ],
-    "evidenceRequirements": [
-      {
-        "evidenceType": "The acceptance transaction with every input and output",
-        "required": true
-      },
-      {
-        "evidenceType": "The offer: funded outpoint, Feline outpoint and terms",
-        "required": true
-      }
-    ],
-    "resolutionSteps": [
-      {
-        "step": 1,
-        "action": "Do not sign the acceptance. Rebuild it from the offer as published."
-      },
-      {
-        "step": 2,
-        "action": "Run the Offers verifier on the corrected input and continue only when it accepts."
-      }
-    ],
-    "reproducers": [
-      {
-        "family": "offers",
-        "variant": "acceptance",
-        "base": "offers/a-buyer-script-ahead-of-the-payment-that-does-not-receive-the-feline-is-refused",
-        "baseName": "a buyer script ahead of the payment that does not receive the Feline is refused",
-        "patch": [],
-        "derivation": "vector",
-        "verifiedReason": "The Feline would land in output 0, not the buyer asset output 1.",
-        "lifecycle": "Offer acceptance, before the seller signs",
-        "inputs": [
-          "The acceptance transaction with every input and output",
-          "The offer: funded outpoint, Feline outpoint and terms"
-        ],
-        "recovery": "Do not sign the acceptance. Rebuild it from the offer as published."
-      }
-    ],
-    "unreachable": [],
-    "nextTools": [
-      {
-        "tool": "lab",
-        "label": "Open the Offers reproducer in Protocol Lab",
-        "href": "/lab/?reproduce=FELINE_NOT_DELIVERED&family=offers"
-      }
-    ],
-    "sourceRefs": [
-      {
-        "title": "verifier/offers.js:590 (ownerOf)",
-        "path": "verifier/offers.js",
-        "line": 590,
-        "type": "verifier"
-      },
-      {
-        "title": "verifier/offers.js:600 (ownerOf)",
-        "path": "verifier/offers.js",
-        "line": 600,
-        "type": "verifier"
-      },
-      {
-        "title": "spec/offers.md: Acceptance",
-        "path": "spec/offers.md",
-        "line": 229,
-        "type": "spec"
-      },
-      {
-        "title": "conformance/offer-vectors.json: a buyer script ahead of the payment that does not receive the Feline is refused",
-        "path": "conformance/offer-vectors.json",
-        "line": null,
-        "type": "vector"
-      }
-    ]
-  },
-  {
-    "id": "diag-feline-not-held",
-    "exactCodes": [
-      "FELINE_NOT_HELD"
-    ],
-    "family": "offers",
-    "families": [
-      "offers"
-    ],
-    "variant": "acceptance",
-    "category": "structural",
-    "lifecyclePhases": [
-      "Offer acceptance, before the seller signs"
-    ],
-    "supportedProtocolVersions": [
-      "1.1",
-      "1.2"
-    ],
-    "summary": "The authorities do not report the Feline on the outpoint the acceptance names.",
-    "invariant": "Every input is described once and in order; the funded output is spent exactly once, as the last input, with its funded value and script; the Feline is on a seller input (OFFER_INPUT_POSITION, OFFER_INPUT_MISMATCH, FELINE_NOT_HELD).",
-    "causes": [
-      {
-        "family": "offers",
-        "predicate": "The authorities do not report the Feline on the outpoint the acceptance names.",
-        "source": {
-          "path": "verifier/offers.js",
-          "line": 507,
-          "symbol": "script"
-        },
-        "reachable": true
-      }
-    ],
-    "evidenceRequirements": [
-      {
-        "evidenceType": "The acceptance transaction with every input and output",
-        "required": true
-      },
-      {
-        "evidenceType": "The offer: funded outpoint, Feline outpoint and terms",
-        "required": true
-      }
-    ],
-    "resolutionSteps": [
-      {
-        "step": 1,
-        "action": "Do not sign the acceptance. Rebuild it from the offer as published."
-      },
-      {
-        "step": 2,
-        "action": "Run the Offers verifier on the corrected input and continue only when it accepts."
-      }
-    ],
-    "reproducers": [
-      {
-        "family": "offers",
-        "variant": "acceptance",
-        "base": "offers/a-feline-the-authorities-do-not-report-on-the-named-outpoint-is-refused",
-        "baseName": "a Feline the authorities do not report on the named outpoint is refused",
-        "patch": [],
-        "derivation": "vector",
-        "verifiedReason": "The authorities do not report the Feline on the outpoint the acceptance names.",
-        "lifecycle": "Offer acceptance, before the seller signs",
-        "inputs": [
-          "The acceptance transaction with every input and output",
-          "The offer: funded outpoint, Feline outpoint and terms"
-        ],
-        "recovery": "Do not sign the acceptance. Rebuild it from the offer as published."
-      }
-    ],
-    "unreachable": [],
-    "nextTools": [
-      {
-        "tool": "lab",
-        "label": "Open the Offers reproducer in Protocol Lab",
-        "href": "/lab/?reproduce=FELINE_NOT_HELD&family=offers"
-      }
-    ],
-    "sourceRefs": [
-      {
-        "title": "verifier/offers.js:507 (script)",
-        "path": "verifier/offers.js",
-        "line": 507,
-        "type": "verifier"
-      },
-      {
-        "title": "spec/offers.md: Acceptance",
-        "path": "spec/offers.md",
-        "line": 217,
-        "type": "spec"
-      },
-      {
-        "title": "conformance/offer-vectors.json: a Feline the authorities do not report on the named outpoint is refused",
-        "path": "conformance/offer-vectors.json",
-        "line": null,
-        "type": "vector"
-      }
-    ]
-  },
-  {
-    "id": "diag-feline-outpoint-missing",
-    "exactCodes": [
-      "FELINE_OUTPOINT_MISSING"
-    ],
-    "family": "offers",
-    "families": [
-      "offers"
-    ],
-    "variant": "acceptance",
-    "category": "structural",
-    "lifecyclePhases": [
-      "Offer acceptance, before the seller signs"
-    ],
-    "supportedProtocolVersions": [
-      "1.1",
-      "1.2"
-    ],
-    "summary": "No seller input spends the outpoint holding the Feline.",
-    "invariant": null,
-    "causes": [
-      {
-        "family": "offers",
-        "predicate": "No seller input spends the outpoint holding the Feline.",
-        "source": {
-          "path": "verifier/offers.js",
-          "line": 505,
-          "symbol": "script"
-        },
-        "reachable": true
-      }
-    ],
-    "evidenceRequirements": [
-      {
-        "evidenceType": "The acceptance transaction with every input and output",
-        "required": true
-      },
-      {
-        "evidenceType": "The offer: funded outpoint, Feline outpoint and terms",
-        "required": true
-      }
-    ],
-    "resolutionSteps": [
-      {
-        "step": 1,
-        "action": "Do not sign the acceptance. Rebuild it from the offer as published."
-      },
-      {
-        "step": 2,
-        "action": "Run the Offers verifier on the corrected input and continue only when it accepts."
-      }
-    ],
-    "reproducers": [
-      {
-        "family": "offers",
-        "variant": "acceptance",
-        "base": "offers/a-valid-item-acceptance-settles-through-both-policy-signers",
-        "baseName": "a valid ITEM acceptance settles through both policy signers",
-        "patch": [
-          {
-            "op": "replace",
-            "path": "/acceptance/feline/outpoint/vout",
-            "value": 1
-          }
-        ],
-        "derivation": "mutation",
-        "verifiedReason": "No seller input spends the outpoint holding the Feline.",
-        "lifecycle": "Offer acceptance, before the seller signs",
-        "inputs": [
-          "The acceptance transaction with every input and output",
-          "The offer: funded outpoint, Feline outpoint and terms"
-        ],
-        "recovery": "Do not sign the acceptance. Rebuild it from the offer as published."
-      }
-    ],
-    "unreachable": [],
-    "nextTools": [
-      {
-        "tool": "lab",
-        "label": "Open the Offers reproducer in Protocol Lab",
-        "href": "/lab/?reproduce=FELINE_OUTPOINT_MISSING&family=offers"
-      }
-    ],
-    "sourceRefs": [
-      {
-        "title": "verifier/offers.js:505 (script)",
-        "path": "verifier/offers.js",
-        "line": 505,
-        "type": "verifier"
-      },
-      {
-        "title": "conformance/offer-vectors.json: a valid ITEM acceptance settles through both policy signers",
-        "path": "conformance/offer-vectors.json",
         "line": null,
         "type": "vector"
       }
@@ -8938,7 +8628,7 @@
         "required": true
       },
       {
-        "evidenceType": "The offer: funded outpoint, Feline outpoint and terms",
+        "evidenceType": "The offer: funded outpoint, inscription outpoint and terms",
         "required": true
       }
     ],
@@ -8969,7 +8659,7 @@
         "lifecycle": "Offer acceptance, before the seller signs",
         "inputs": [
           "The acceptance transaction with every input and output",
-          "The offer: funded outpoint, Feline outpoint and terms"
+          "The offer: funded outpoint, inscription outpoint and terms"
         ],
         "recovery": "Do not sign the acceptance. Rebuild it from the offer as published."
       }
@@ -9077,7 +8767,7 @@
         "required": true
       },
       {
-        "evidenceType": "The offer: funded outpoint, Feline outpoint and terms",
+        "evidenceType": "The offer: funded outpoint, inscription outpoint and terms",
         "required": true
       }
     ],
@@ -9101,7 +8791,7 @@
           {
             "op": "replace",
             "path": "/acceptance/transactionHex",
-            "value": "0200000000010322222222222222222222222222222222222222222222222222222222222222220000000000fdffffff22222222222222222222222222222222222222222222222222222222222222220000000000fdffffff11111111111111111111111111111111111111111111111111111111111111110100000000fdffffff032202000000000000225120306e8b6560a6134d50291383a811da9ae96b67bf1d3fab8c0ce46f956675da86905f0100000000001600146273b36544919676a1b88a88383af91923403629dc05000000000000225120306e8b6560a6134d50291383a811da9ae96b67bf1d3fab8c0ce46f956675da86014047dd8f7f6b4ff7d7acd6af9c68c77ceee4eee7cd1cee7f66af8095cb489350f4a25677ab5446201a93ac5fe4ba60c93fea297fd308e0c7edb24a0d975375eb58014047dd8f7f6b4ff7d7acd6af9c68c77ceee4eee7cd1cee7f66af8095cb489350f4a25677ab5446201a93ac5fe4ba60c93fea297fd308e0c7edb24a0d975375eb58044026bc742c1247b0975acd091a24fd22880c077a70bc4a672051294c328802f1fce9f92b9645cd5c22f9021e062265dbda855672dc3b8ca0fd6cb4efb6dfa641b2408ee6d702a1aa72686a7ab5d209dfef19491b74fc634d3893bade168898d17f0c49d96eb3ec11a20a2c1cf825ce56376532291f1465d33bb6728f03b2663364b468204316ef62bee6269a6dd34fac518ea4b0c12fd5f284cdd8778c4303d5a7a0f9e775206c9e3441f69a73f023b28edab12f4629f0f24f3b09d73809bc93bfc77a83666eac207127a94acdf7c051359400fc2bc216cda6ce17dda83b9fcd784a68802c7af3acba528741c050929b74c1a04954b78b4b6035e97a5e078a5a0f28ec96d547bfee9ace803ac05a49ff7d5fc0002f0eb0c4c65b16bd48738695fdaf185f3433f01db9031fc150a0bb0d00"
+            "value": "0200000000010322222222222222222222222222222222222222222222222222222222222222220000000000fdffffff22222222222222222222222222222222222222222222222222222222222222220000000000fdffffff11111111111111111111111111111111111111111111111111111111111111110100000000fdffffff032202000000000000225120306e8b6560a6134d50291383a811da9ae96b67bf1d3fab8c0ce46f956675da86905f0100000000001600146273b36544919676a1b88a88383af91923403629dc05000000000000225120306e8b6560a6134d50291383a811da9ae96b67bf1d3fab8c0ce46f956675da8601407cc38874251aa06397126f858f020156deda362eb1a203ecc5f21c1cdf215363d6f9cc21de8892f152fcbbcef1c1afaef0c237b9497123acdb7cac64bd9ba52101407cc38874251aa06397126f858f020156deda362eb1a203ecc5f21c1cdf215363d6f9cc21de8892f152fcbbcef1c1afaef0c237b9497123acdb7cac64bd9ba5210440f81fa11f636b26fc4694cc518dcbadb217fc3ee9c37b0c5c5c5b9fce456bbf89c75df824b4e9a7b1ad671341437f2b47eb9f4962913f6f126f73fc3e8ee8bc7240f3171047061a56350c6f491c2d6714a7b5d695b2b5c0929ae7125055b6b45dfc7f58883762ed4168923a50b5c15008bd81be411d55d044281e5f2d4f81c4913868200e02bdc5ce1ce10997562d823627b08de41daeb8ea993fd56a6cb0d3e4d4582c75206c9e3441f69a73f023b28edab12f4629f0f24f3b09d73809bc93bfc77a83666eac207127a94acdf7c051359400fc2bc216cda6ce17dda83b9fcd784a68802c7af3acba528741c150929b74c1a04954b78b4b6035e97a5e078a5a0f28ec96d547bfee9ace803ac05a49ff7d5fc0002f0eb0c4c65b16bd48738695fdaf185f3433f01db9031fc150a0bb0d00"
           },
           {
             "op": "add",
@@ -9132,7 +8822,7 @@
         "lifecycle": "Offer acceptance, before the seller signs",
         "inputs": [
           "The acceptance transaction with every input and output",
-          "The offer: funded outpoint, Feline outpoint and terms"
+          "The offer: funded outpoint, inscription outpoint and terms"
         ],
         "recovery": "Do not sign the acceptance. Rebuild it from the offer as published."
       },
@@ -9572,7 +9262,7 @@
         "required": true
       },
       {
-        "evidenceType": "The offer: funded outpoint, Feline outpoint and terms",
+        "evidenceType": "The offer: funded outpoint, inscription outpoint and terms",
         "required": true
       }
     ],
@@ -9603,7 +9293,7 @@
         "lifecycle": "Offer acceptance, before the seller signs",
         "inputs": [
           "The acceptance transaction with every input and output",
-          "The offer: funded outpoint, Feline outpoint and terms"
+          "The offer: funded outpoint, inscription outpoint and terms"
         ],
         "recovery": "Do not sign the acceptance. Rebuild it from the offer as published."
       },
@@ -9827,7 +9517,7 @@
         "required": true
       },
       {
-        "evidenceType": "The offer: funded outpoint, Feline outpoint and terms",
+        "evidenceType": "The offer: funded outpoint, inscription outpoint and terms",
         "required": true
       }
     ],
@@ -9858,7 +9548,7 @@
         "lifecycle": "Offer acceptance, before the seller signs",
         "inputs": [
           "The acceptance transaction with every input and output",
-          "The offer: funded outpoint, Feline outpoint and terms"
+          "The offer: funded outpoint, inscription outpoint and terms"
         ],
         "recovery": "Do not sign the acceptance. Rebuild it from the offer as published."
       },
@@ -10328,7 +10018,7 @@
         "required": true
       },
       {
-        "evidenceType": "The offer: funded outpoint, Feline outpoint and terms",
+        "evidenceType": "The offer: funded outpoint, inscription outpoint and terms",
         "required": true
       }
     ],
@@ -10359,7 +10049,7 @@
         "lifecycle": "Offer acceptance, before the seller signs",
         "inputs": [
           "The acceptance transaction with every input and output",
-          "The offer: funded outpoint, Feline outpoint and terms"
+          "The offer: funded outpoint, inscription outpoint and terms"
         ],
         "recovery": "Do not sign the acceptance. Rebuild it from the offer as published."
       },
@@ -11097,6 +10787,316 @@
     ]
   },
   {
+    "id": "diag-item-not-delivered",
+    "exactCodes": [
+      "ITEM_NOT_DELIVERED"
+    ],
+    "family": "offers",
+    "families": [
+      "offers"
+    ],
+    "variant": "acceptance",
+    "category": "structural",
+    "lifecyclePhases": [
+      "Offer acceptance, before the seller signs"
+    ],
+    "supportedProtocolVersions": [
+      "1.1",
+      "1.2"
+    ],
+    "summary": "The inscription would land in output <m.toOutput>, not the buyer asset output <buyerAssetIndex>.",
+    "invariant": "The inscription lands in the buyer asset output, and every other asset lands with its owner: the seller's other inscriptions, rare sats, runes and Counterparty attachments in seller outputs (ITEM_NOT_DELIVERED, ASSET_MISDIRECTED).",
+    "causes": [
+      {
+        "family": "offers",
+        "predicate": "The inscription would land in output <m.toOutput>, not the buyer asset output <buyerAssetIndex>.",
+        "source": {
+          "path": "verifier/offers.js",
+          "line": 590,
+          "symbol": "ownerOf"
+        },
+        "reachable": true
+      },
+      {
+        "family": "offers",
+        "predicate": "The inscription is not moved to the buyer by this transaction.",
+        "source": {
+          "path": "verifier/offers.js",
+          "line": 600,
+          "symbol": "ownerOf"
+        },
+        "reachable": true
+      }
+    ],
+    "evidenceRequirements": [
+      {
+        "evidenceType": "The acceptance transaction with every input and output",
+        "required": true
+      },
+      {
+        "evidenceType": "The offer: funded outpoint, inscription outpoint and terms",
+        "required": true
+      }
+    ],
+    "resolutionSteps": [
+      {
+        "step": 1,
+        "action": "Do not sign the acceptance. Rebuild it from the offer as published."
+      },
+      {
+        "step": 2,
+        "action": "Run the Offers verifier on the corrected input and continue only when it accepts."
+      }
+    ],
+    "reproducers": [
+      {
+        "family": "offers",
+        "variant": "acceptance",
+        "base": "offers/a-buyer-script-ahead-of-the-payment-that-does-not-receive-the-inscription-is-refused",
+        "baseName": "a buyer script ahead of the payment that does not receive the inscription is refused",
+        "patch": [],
+        "derivation": "vector",
+        "verifiedReason": "The inscription would land in output 0, not the buyer asset output 1.",
+        "lifecycle": "Offer acceptance, before the seller signs",
+        "inputs": [
+          "The acceptance transaction with every input and output",
+          "The offer: funded outpoint, inscription outpoint and terms"
+        ],
+        "recovery": "Do not sign the acceptance. Rebuild it from the offer as published."
+      }
+    ],
+    "unreachable": [],
+    "nextTools": [
+      {
+        "tool": "lab",
+        "label": "Open the Offers reproducer in Protocol Lab",
+        "href": "/lab/?reproduce=ITEM_NOT_DELIVERED&family=offers"
+      }
+    ],
+    "sourceRefs": [
+      {
+        "title": "verifier/offers.js:590 (ownerOf)",
+        "path": "verifier/offers.js",
+        "line": 590,
+        "type": "verifier"
+      },
+      {
+        "title": "verifier/offers.js:600 (ownerOf)",
+        "path": "verifier/offers.js",
+        "line": 600,
+        "type": "verifier"
+      },
+      {
+        "title": "spec/offers.md: Acceptance",
+        "path": "spec/offers.md",
+        "line": 229,
+        "type": "spec"
+      },
+      {
+        "title": "conformance/offer-vectors.json: a buyer script ahead of the payment that does not receive the inscription is refused",
+        "path": "conformance/offer-vectors.json",
+        "line": null,
+        "type": "vector"
+      }
+    ]
+  },
+  {
+    "id": "diag-item-not-held",
+    "exactCodes": [
+      "ITEM_NOT_HELD"
+    ],
+    "family": "offers",
+    "families": [
+      "offers"
+    ],
+    "variant": "acceptance",
+    "category": "structural",
+    "lifecyclePhases": [
+      "Offer acceptance, before the seller signs"
+    ],
+    "supportedProtocolVersions": [
+      "1.1",
+      "1.2"
+    ],
+    "summary": "The authorities do not report the inscription on the outpoint the acceptance names.",
+    "invariant": "Every input is described once and in order; the funded output is spent exactly once, as the last input, with its funded value and script; the inscription is on a seller input (OFFER_INPUT_POSITION, OFFER_INPUT_MISMATCH, ITEM_NOT_HELD).",
+    "causes": [
+      {
+        "family": "offers",
+        "predicate": "The authorities do not report the inscription on the outpoint the acceptance names.",
+        "source": {
+          "path": "verifier/offers.js",
+          "line": 507,
+          "symbol": "script"
+        },
+        "reachable": true
+      }
+    ],
+    "evidenceRequirements": [
+      {
+        "evidenceType": "The acceptance transaction with every input and output",
+        "required": true
+      },
+      {
+        "evidenceType": "The offer: funded outpoint, inscription outpoint and terms",
+        "required": true
+      }
+    ],
+    "resolutionSteps": [
+      {
+        "step": 1,
+        "action": "Do not sign the acceptance. Rebuild it from the offer as published."
+      },
+      {
+        "step": 2,
+        "action": "Run the Offers verifier on the corrected input and continue only when it accepts."
+      }
+    ],
+    "reproducers": [
+      {
+        "family": "offers",
+        "variant": "acceptance",
+        "base": "offers/an-inscription-the-authorities-do-not-report-on-the-named-outpoint-is-refused",
+        "baseName": "an inscription the authorities do not report on the named outpoint is refused",
+        "patch": [],
+        "derivation": "vector",
+        "verifiedReason": "The authorities do not report the inscription on the outpoint the acceptance names.",
+        "lifecycle": "Offer acceptance, before the seller signs",
+        "inputs": [
+          "The acceptance transaction with every input and output",
+          "The offer: funded outpoint, inscription outpoint and terms"
+        ],
+        "recovery": "Do not sign the acceptance. Rebuild it from the offer as published."
+      }
+    ],
+    "unreachable": [],
+    "nextTools": [
+      {
+        "tool": "lab",
+        "label": "Open the Offers reproducer in Protocol Lab",
+        "href": "/lab/?reproduce=ITEM_NOT_HELD&family=offers"
+      }
+    ],
+    "sourceRefs": [
+      {
+        "title": "verifier/offers.js:507 (script)",
+        "path": "verifier/offers.js",
+        "line": 507,
+        "type": "verifier"
+      },
+      {
+        "title": "spec/offers.md: Acceptance",
+        "path": "spec/offers.md",
+        "line": 217,
+        "type": "spec"
+      },
+      {
+        "title": "conformance/offer-vectors.json: an inscription the authorities do not report on the named outpoint is refused",
+        "path": "conformance/offer-vectors.json",
+        "line": null,
+        "type": "vector"
+      }
+    ]
+  },
+  {
+    "id": "diag-item-outpoint-missing",
+    "exactCodes": [
+      "ITEM_OUTPOINT_MISSING"
+    ],
+    "family": "offers",
+    "families": [
+      "offers"
+    ],
+    "variant": "acceptance",
+    "category": "structural",
+    "lifecyclePhases": [
+      "Offer acceptance, before the seller signs"
+    ],
+    "supportedProtocolVersions": [
+      "1.1",
+      "1.2"
+    ],
+    "summary": "No seller input spends the outpoint holding the inscription.",
+    "invariant": null,
+    "causes": [
+      {
+        "family": "offers",
+        "predicate": "No seller input spends the outpoint holding the inscription.",
+        "source": {
+          "path": "verifier/offers.js",
+          "line": 505,
+          "symbol": "script"
+        },
+        "reachable": true
+      }
+    ],
+    "evidenceRequirements": [
+      {
+        "evidenceType": "The acceptance transaction with every input and output",
+        "required": true
+      },
+      {
+        "evidenceType": "The offer: funded outpoint, inscription outpoint and terms",
+        "required": true
+      }
+    ],
+    "resolutionSteps": [
+      {
+        "step": 1,
+        "action": "Do not sign the acceptance. Rebuild it from the offer as published."
+      },
+      {
+        "step": 2,
+        "action": "Run the Offers verifier on the corrected input and continue only when it accepts."
+      }
+    ],
+    "reproducers": [
+      {
+        "family": "offers",
+        "variant": "acceptance",
+        "base": "offers/a-valid-item-acceptance-settles-through-both-policy-signers",
+        "baseName": "a valid ITEM acceptance settles through both policy signers",
+        "patch": [
+          {
+            "op": "replace",
+            "path": "/acceptance/item/outpoint/vout",
+            "value": 1
+          }
+        ],
+        "derivation": "mutation",
+        "verifiedReason": "No seller input spends the outpoint holding the inscription.",
+        "lifecycle": "Offer acceptance, before the seller signs",
+        "inputs": [
+          "The acceptance transaction with every input and output",
+          "The offer: funded outpoint, inscription outpoint and terms"
+        ],
+        "recovery": "Do not sign the acceptance. Rebuild it from the offer as published."
+      }
+    ],
+    "unreachable": [],
+    "nextTools": [
+      {
+        "tool": "lab",
+        "label": "Open the Offers reproducer in Protocol Lab",
+        "href": "/lab/?reproduce=ITEM_OUTPOINT_MISSING&family=offers"
+      }
+    ],
+    "sourceRefs": [
+      {
+        "title": "verifier/offers.js:505 (script)",
+        "path": "verifier/offers.js",
+        "line": 505,
+        "type": "verifier"
+      },
+      {
+        "title": "conformance/offer-vectors.json: a valid ITEM acceptance settles through both policy signers",
+        "path": "conformance/offer-vectors.json",
+        "line": null,
+        "type": "vector"
+      }
+    ]
+  },
+  {
     "id": "diag-ledger-event-invalid",
     "exactCodes": [
       "LEDGER_EVENT_INVALID"
@@ -11545,7 +11545,7 @@
         "required": true
       },
       {
-        "evidenceType": "The offer: funded outpoint, Feline outpoint and terms",
+        "evidenceType": "The offer: funded outpoint, inscription outpoint and terms",
         "required": true
       }
     ],
@@ -11571,7 +11571,7 @@
         "lifecycle": "Offer acceptance, before the seller signs",
         "inputs": [
           "The acceptance transaction with every input and output",
-          "The offer: funded outpoint, Feline outpoint and terms"
+          "The offer: funded outpoint, inscription outpoint and terms"
         ],
         "recovery": "Do not sign the acceptance. Rebuild it from the offer as published."
       }
@@ -12170,7 +12170,7 @@
       },
       {
         "family": "offers",
-        "predicate": "The acceptance must name the delivered Feline and the outpoint holding it.",
+        "predicate": "The acceptance must name the delivered inscription and the outpoint holding it.",
         "source": {
           "path": "verifier/offers.js",
           "line": 433,
@@ -12195,7 +12195,7 @@
         "required": true
       },
       {
-        "evidenceType": "The offer: funded outpoint, Feline outpoint and terms",
+        "evidenceType": "The offer: funded outpoint, inscription outpoint and terms",
         "required": true
       }
     ],
@@ -12218,15 +12218,15 @@
         "patch": [
           {
             "op": "remove",
-            "path": "/acceptance/feline"
+            "path": "/acceptance/item"
           }
         ],
         "derivation": "mutation",
-        "verifiedReason": "The acceptance must name the delivered Feline and the outpoint holding it.",
+        "verifiedReason": "The acceptance must name the delivered inscription and the outpoint holding it.",
         "lifecycle": "Offer acceptance, before the seller signs",
         "inputs": [
           "The acceptance transaction with every input and output",
-          "The offer: funded outpoint, Feline outpoint and terms"
+          "The offer: funded outpoint, inscription outpoint and terms"
         ],
         "recovery": "Do not sign the acceptance. Rebuild it from the offer as published."
       },
@@ -12702,7 +12702,7 @@
         "required": true
       },
       {
-        "evidenceType": "The offer: funded outpoint, Feline outpoint and terms",
+        "evidenceType": "The offer: funded outpoint, inscription outpoint and terms",
         "required": true
       }
     ],
@@ -12734,7 +12734,7 @@
         "lifecycle": "Offer acceptance, before the seller signs",
         "inputs": [
           "The acceptance transaction with every input and output",
-          "The offer: funded outpoint, Feline outpoint and terms"
+          "The offer: funded outpoint, inscription outpoint and terms"
         ],
         "recovery": "Do not sign the acceptance. Rebuild it from the offer as published."
       }
@@ -15218,7 +15218,7 @@
         "required": true
       },
       {
-        "evidenceType": "The offer: funded outpoint, Feline outpoint and terms",
+        "evidenceType": "The offer: funded outpoint, inscription outpoint and terms",
         "required": true
       }
     ],
@@ -15244,7 +15244,7 @@
         "lifecycle": "Offer acceptance, before the seller signs",
         "inputs": [
           "The acceptance transaction with every input and output",
-          "The offer: funded outpoint, Feline outpoint and terms"
+          "The offer: funded outpoint, inscription outpoint and terms"
         ],
         "recovery": "Do not sign the acceptance. Rebuild it from the offer as published."
       },
@@ -16076,7 +16076,7 @@
         "required": true
       },
       {
-        "evidenceType": "The offer: funded outpoint, Feline outpoint and terms",
+        "evidenceType": "The offer: funded outpoint, inscription outpoint and terms",
         "required": true
       }
     ],
@@ -16102,7 +16102,7 @@
         "lifecycle": "Offer acceptance, before the seller signs",
         "inputs": [
           "The acceptance transaction with every input and output",
-          "The offer: funded outpoint, Feline outpoint and terms"
+          "The offer: funded outpoint, inscription outpoint and terms"
         ],
         "recovery": "Do not sign the acceptance. Rebuild it from the offer as published."
       }
@@ -16155,7 +16155,7 @@
       "1.2"
     ],
     "summary": "Input <i> is described as <d.party === 'OFFER' ? 'the offer but spends another output' : 'a seller input but spends the funded offer output'>.",
-    "invariant": "Every input is described once and in order; the funded output is spent exactly once, as the last input, with its funded value and script; the Feline is on a seller input (OFFER_INPUT_POSITION, OFFER_INPUT_MISMATCH, FELINE_NOT_HELD).",
+    "invariant": "Every input is described once and in order; the funded output is spent exactly once, as the last input, with its funded value and script; the inscription is on a seller input (OFFER_INPUT_POSITION, OFFER_INPUT_MISMATCH, ITEM_NOT_HELD).",
     "causes": [
       {
         "family": "offers",
@@ -16184,7 +16184,7 @@
         "required": true
       },
       {
-        "evidenceType": "The offer: funded outpoint, Feline outpoint and terms",
+        "evidenceType": "The offer: funded outpoint, inscription outpoint and terms",
         "required": true
       }
     ],
@@ -16216,7 +16216,7 @@
         "lifecycle": "Offer acceptance, before the seller signs",
         "inputs": [
           "The acceptance transaction with every input and output",
-          "The offer: funded outpoint, Feline outpoint and terms"
+          "The offer: funded outpoint, inscription outpoint and terms"
         ],
         "recovery": "Do not sign the acceptance. Rebuild it from the offer as published."
       }
@@ -16274,12 +16274,12 @@
       "1.1",
       "1.2"
     ],
-    "summary": "The funded offer output must be the last input, so its sats never reach the Feline range.",
-    "invariant": "Every input is described once and in order; the funded output is spent exactly once, as the last input, with its funded value and script; the Feline is on a seller input (OFFER_INPUT_POSITION, OFFER_INPUT_MISMATCH, FELINE_NOT_HELD).",
+    "summary": "The funded offer output must be the last input, so its sats never reach the inscription range.",
+    "invariant": "Every input is described once and in order; the funded output is spent exactly once, as the last input, with its funded value and script; the inscription is on a seller input (OFFER_INPUT_POSITION, OFFER_INPUT_MISMATCH, ITEM_NOT_HELD).",
     "causes": [
       {
         "family": "offers",
-        "predicate": "The funded offer output must be the last input, so its sats never reach the Feline range.",
+        "predicate": "The funded offer output must be the last input, so its sats never reach the inscription range.",
         "source": {
           "path": "verifier/offers.js",
           "line": 503,
@@ -16294,7 +16294,7 @@
         "required": true
       },
       {
-        "evidenceType": "The offer: funded outpoint, Feline outpoint and terms",
+        "evidenceType": "The offer: funded outpoint, inscription outpoint and terms",
         "required": true
       }
     ],
@@ -16312,15 +16312,15 @@
       {
         "family": "offers",
         "variant": "acceptance",
-        "base": "offers/the-funded-output-ahead-of-the-feline-is-refused",
-        "baseName": "the funded output ahead of the Feline is refused",
+        "base": "offers/the-funded-output-ahead-of-the-inscription-is-refused",
+        "baseName": "the funded output ahead of the inscription is refused",
         "patch": [],
         "derivation": "vector",
-        "verifiedReason": "The funded offer output must be the last input, so its sats never reach the Feline range.",
+        "verifiedReason": "The funded offer output must be the last input, so its sats never reach the inscription range.",
         "lifecycle": "Offer acceptance, before the seller signs",
         "inputs": [
           "The acceptance transaction with every input and output",
-          "The offer: funded outpoint, Feline outpoint and terms"
+          "The offer: funded outpoint, inscription outpoint and terms"
         ],
         "recovery": "Do not sign the acceptance. Rebuild it from the offer as published."
       }
@@ -16347,7 +16347,7 @@
         "type": "spec"
       },
       {
-        "title": "conformance/offer-vectors.json: the funded output ahead of the Feline is refused",
+        "title": "conformance/offer-vectors.json: the funded output ahead of the inscription is refused",
         "path": "conformance/offer-vectors.json",
         "line": null,
         "type": "vector"
@@ -16506,7 +16506,7 @@
         "required": true
       },
       {
-        "evidenceType": "The offer: funded outpoint, Feline outpoint and terms",
+        "evidenceType": "The offer: funded outpoint, inscription outpoint and terms",
         "required": true
       }
     ],
@@ -16532,7 +16532,7 @@
         "lifecycle": "Offer acceptance, before the seller signs",
         "inputs": [
           "The acceptance transaction with every input and output",
-          "The offer: funded outpoint, Feline outpoint and terms"
+          "The offer: funded outpoint, inscription outpoint and terms"
         ],
         "recovery": "Do not sign the acceptance. Rebuild it from the offer as published."
       }
@@ -17858,7 +17858,7 @@
         "required": true
       },
       {
-        "evidenceType": "The offer: funded outpoint, Feline outpoint and terms",
+        "evidenceType": "The offer: funded outpoint, inscription outpoint and terms",
         "required": true
       }
     ],
@@ -17884,7 +17884,7 @@
         "lifecycle": "Offer acceptance, before the seller signs",
         "inputs": [
           "The acceptance transaction with every input and output",
-          "The offer: funded outpoint, Feline outpoint and terms"
+          "The offer: funded outpoint, inscription outpoint and terms"
         ],
         "recovery": "Do not sign the acceptance. Rebuild it from the offer as published."
       }
@@ -18229,7 +18229,7 @@
         "required": true
       },
       {
-        "evidenceType": "The offer: funded outpoint, Feline outpoint and terms",
+        "evidenceType": "The offer: funded outpoint, inscription outpoint and terms",
         "required": true
       }
     ],
@@ -18262,7 +18262,7 @@
         "lifecycle": "Offer acceptance, before the seller signs",
         "inputs": [
           "The acceptance transaction with every input and output",
-          "The offer: funded outpoint, Feline outpoint and terms"
+          "The offer: funded outpoint, inscription outpoint and terms"
         ],
         "recovery": "Do not sign the acceptance. Rebuild it from the offer as published."
       },
@@ -18559,7 +18559,7 @@
         "required": true
       },
       {
-        "evidenceType": "The offer: funded outpoint, Feline outpoint and terms",
+        "evidenceType": "The offer: funded outpoint, inscription outpoint and terms",
         "required": true
       }
     ],
@@ -18585,7 +18585,7 @@
         "lifecycle": "Offer acceptance, before the seller signs",
         "inputs": [
           "The acceptance transaction with every input and output",
-          "The offer: funded outpoint, Feline outpoint and terms"
+          "The offer: funded outpoint, inscription outpoint and terms"
         ],
         "recovery": "Do not sign the acceptance. Rebuild it from the offer as published."
       }
@@ -18663,7 +18663,7 @@
         "required": true
       },
       {
-        "evidenceType": "The offer: funded outpoint, Feline outpoint and terms",
+        "evidenceType": "The offer: funded outpoint, inscription outpoint and terms",
         "required": true
       }
     ],
@@ -18689,7 +18689,7 @@
         "lifecycle": "Offer acceptance, before the seller signs",
         "inputs": [
           "The acceptance transaction with every input and output",
-          "The offer: funded outpoint, Feline outpoint and terms"
+          "The offer: funded outpoint, inscription outpoint and terms"
         ],
         "recovery": "Do not sign the acceptance. Rebuild it from the offer as published."
       }
@@ -18771,7 +18771,7 @@
         "required": true
       },
       {
-        "evidenceType": "The offer: funded outpoint, Feline outpoint and terms",
+        "evidenceType": "The offer: funded outpoint, inscription outpoint and terms",
         "required": true
       }
     ],
@@ -18797,7 +18797,7 @@
         "lifecycle": "Offer acceptance, before the seller signs",
         "inputs": [
           "The acceptance transaction with every input and output",
-          "The offer: funded outpoint, Feline outpoint and terms"
+          "The offer: funded outpoint, inscription outpoint and terms"
         ],
         "recovery": "Do not sign the acceptance. Rebuild it from the offer as published."
       }
@@ -18885,7 +18885,7 @@
         "required": true
       },
       {
-        "evidenceType": "The offer: funded outpoint, Feline outpoint and terms",
+        "evidenceType": "The offer: funded outpoint, inscription outpoint and terms",
         "required": true
       }
     ],
@@ -18909,7 +18909,7 @@
           {
             "op": "replace",
             "path": "/acceptance/transactionHex",
-            "value": "0200000000010222222222222222222222222222222222222222222222222222222222222222220000000000fdffffff11111111111111111111111111111111111111111111111111111111111111110100000000fdffffff032202000000000000225120306e8b6560a6134d50291383a811da9ae96b67bf1d3fab8c0ce46f956675da86905f0100000000001600146273b36544919676a1b88a88383af91923403629dc05000000000000225120306e8b6560a6134d50291383a811da9ae96b67bf1d3fab8c0ce46f956675da86014047dd8f7f6b4ff7d7acd6af9c68c77ceee4eee7cd1cee7f66af8095cb489350f4a25677ab5446201a93ac5fe4ba60c93fea297fd308e0c7edb24a0d975375eb58014026bc742c1247b0975acd091a24fd22880c077a70bc4a672051294c328802f1fce9f92b9645cd5c22f9021e062265dbda855672dc3b8ca0fd6cb4efb6dfa641b2a0bb0d00"
+            "value": "0200000000010222222222222222222222222222222222222222222222222222222222222222220000000000fdffffff11111111111111111111111111111111111111111111111111111111111111110100000000fdffffff032202000000000000225120306e8b6560a6134d50291383a811da9ae96b67bf1d3fab8c0ce46f956675da86905f0100000000001600146273b36544919676a1b88a88383af91923403629dc05000000000000225120306e8b6560a6134d50291383a811da9ae96b67bf1d3fab8c0ce46f956675da8601407cc38874251aa06397126f858f020156deda362eb1a203ecc5f21c1cdf215363d6f9cc21de8892f152fcbbcef1c1afaef0c237b9497123acdb7cac64bd9ba5210140f81fa11f636b26fc4694cc518dcbadb217fc3ee9c37b0c5c5c5b9fce456bbf89c75df824b4e9a7b1ad671341437f2b47eb9f4962913f6f126f73fc3e8ee8bc72a0bb0d00"
           }
         ],
         "derivation": "authored",
@@ -18918,7 +18918,7 @@
         "lifecycle": "Offer acceptance, before the seller signs",
         "inputs": [
           "The acceptance transaction with every input and output",
-          "The offer: funded outpoint, Feline outpoint and terms"
+          "The offer: funded outpoint, inscription outpoint and terms"
         ],
         "recovery": "Do not sign the acceptance. Rebuild it from the offer as published."
       }
@@ -21028,7 +21028,7 @@
           {
             "op": "replace",
             "path": "/recovery/transactionHex",
-            "value": "0200000000010111111111111111111111111111111111111111111111111111111111111111110100000000feffffff016067010000000000225120306e8b6560a6134d50291383a811da9ae96b67bf1d3fab8c0ce46f956675da860240143000fc24c010b7a7c7e8dac1d1bbd3b8a3ac74f5efc392988e76127757200f70f63a0f3c86045fbc24734dad968f93b8db7b885835fe152ad9b5fb7ad7a9a6280304bc0db17520154d36d972f43ffd4d9761816a85cbc0df46154f1ae052e4a317bf2af420bacaac04bc0d00"
+            "value": "0200000000010111111111111111111111111111111111111111111111111111111111111111110100000000feffffff016067010000000000225120306e8b6560a6134d50291383a811da9ae96b67bf1d3fab8c0ce46f956675da860240c83d1937825cd803dfe74308239056a9e49335470f12ebe5c969e72b725882ae734b019b8ee77b1613d7382337bdc49802064a84d8f9fb66b70cc9fcc1c680f7280304bc0db17520154d36d972f43ffd4d9761816a85cbc0df46154f1ae052e4a317bf2af420bacaac04bc0d00"
           }
         ],
         "derivation": "authored",
@@ -22015,8 +22015,8 @@
         "family": "safeops",
         "covers": "asset-flow",
         "variant": "plan",
-        "base": "safeops/p-r02-a-zero-sat-runestone-with-a-proved-allocation-is-accepted",
-        "baseName": "P-R02: a zero-sat runestone with a proved allocation is accepted",
+        "base": "safeops/d7-a-rune-on-a-dust-output-moves-with-an-asset-free-funding-input",
+        "baseName": "D7: a rune on a dust output moves with an asset-free funding input",
         "patch": [
           {
             "op": "replace",
@@ -22026,7 +22026,7 @@
           {
             "op": "replace",
             "path": "/plan/digest",
-            "value": "37bcae7d6659c4c4345b7a0cb49436e9105e3735a6cfba92a58b08b7d495a52e"
+            "value": "3687ae52e2e4d7923629166544e8065cdc9bc9090bfb3d8f5421f1e44e633975"
           }
         ],
         "derivation": "authored",
@@ -22099,7 +22099,7 @@
         "type": "spec"
       },
       {
-        "title": "conformance/safeops-vectors.json: P-R02: a zero-sat runestone with a proved allocation is accepted",
+        "title": "conformance/safeops-vectors.json: D7: a rune on a dust output moves with an asset-free funding input",
         "path": "conformance/safeops-vectors.json",
         "line": null,
         "type": "vector"
@@ -22471,7 +22471,7 @@
         "required": true
       },
       {
-        "evidenceType": "The offer: funded outpoint, Feline outpoint and terms",
+        "evidenceType": "The offer: funded outpoint, inscription outpoint and terms",
         "required": true
       }
     ],
@@ -22498,7 +22498,7 @@
         "lifecycle": "Offer acceptance, before the seller signs",
         "inputs": [
           "The acceptance transaction with every input and output",
-          "The offer: funded outpoint, Feline outpoint and terms"
+          "The offer: funded outpoint, inscription outpoint and terms"
         ],
         "recovery": "Do not sign the acceptance. Rebuild it from the offer as published."
       },
@@ -22514,7 +22514,7 @@
         "lifecycle": "Offer acceptance, before the seller signs",
         "inputs": [
           "The acceptance transaction with every input and output",
-          "The offer: funded outpoint, Feline outpoint and terms"
+          "The offer: funded outpoint, inscription outpoint and terms"
         ],
         "recovery": "Do not sign the acceptance. Rebuild it from the offer as published."
       },
@@ -22548,7 +22548,7 @@
         "lifecycle": "Offer acceptance, before the seller signs",
         "inputs": [
           "The acceptance transaction with every input and output",
-          "The offer: funded outpoint, Feline outpoint and terms"
+          "The offer: funded outpoint, inscription outpoint and terms"
         ],
         "recovery": "Do not sign the acceptance. Rebuild it from the offer as published."
       },
@@ -22781,7 +22781,7 @@
       "1.2"
     ],
     "summary": "The delivered inscription is not the one this ITEM offer names.",
-    "invariant": "The Feline is the named inscription for ITEM, proves membership in the collection root, and for TRAIT proves membership in the committed trait set (SCOPE_MISMATCH, COLLECTION_MEMBERSHIP_NOT_PROVEN, TRAIT_NOT_PROVEN).",
+    "invariant": "The inscription is the named inscription for ITEM, proves membership in the collection root, and for TRAIT proves membership in the committed trait set (SCOPE_MISMATCH, COLLECTION_MEMBERSHIP_NOT_PROVEN, TRAIT_NOT_PROVEN).",
     "causes": [
       {
         "family": "offers",
@@ -22800,7 +22800,7 @@
         "required": true
       },
       {
-        "evidenceType": "The offer: funded outpoint, Feline outpoint and terms",
+        "evidenceType": "The offer: funded outpoint, inscription outpoint and terms",
         "required": true
       }
     ],
@@ -22818,15 +22818,15 @@
       {
         "family": "offers",
         "variant": "acceptance",
-        "base": "offers/an-item-offer-refuses-a-different-feline",
-        "baseName": "an ITEM offer refuses a different Feline",
+        "base": "offers/an-item-offer-refuses-a-different-inscription",
+        "baseName": "an ITEM offer refuses a different inscription",
         "patch": [],
         "derivation": "vector",
         "verifiedReason": "The delivered inscription is not the one this ITEM offer names.",
         "lifecycle": "Offer acceptance, before the seller signs",
         "inputs": [
           "The acceptance transaction with every input and output",
-          "The offer: funded outpoint, Feline outpoint and terms"
+          "The offer: funded outpoint, inscription outpoint and terms"
         ],
         "recovery": "Do not sign the acceptance. Rebuild it from the offer as published."
       }
@@ -22853,7 +22853,7 @@
         "type": "spec"
       },
       {
-        "title": "conformance/offer-vectors.json: an ITEM offer refuses a different Feline",
+        "title": "conformance/offer-vectors.json: an ITEM offer refuses a different inscription",
         "path": "conformance/offer-vectors.json",
         "line": null,
         "type": "vector"
@@ -23135,7 +23135,7 @@
         "required": true
       },
       {
-        "evidenceType": "The offer: funded outpoint, Feline outpoint and terms",
+        "evidenceType": "The offer: funded outpoint, inscription outpoint and terms",
         "required": true
       }
     ],
@@ -23166,7 +23166,7 @@
         "lifecycle": "Offer acceptance, before the seller signs",
         "inputs": [
           "The acceptance transaction with every input and output",
-          "The offer: funded outpoint, Feline outpoint and terms"
+          "The offer: funded outpoint, inscription outpoint and terms"
         ],
         "recovery": "Do not sign the acceptance. Rebuild it from the offer as published."
       }
@@ -23245,7 +23245,7 @@
         "required": true
       },
       {
-        "evidenceType": "The offer: funded outpoint, Feline outpoint and terms",
+        "evidenceType": "The offer: funded outpoint, inscription outpoint and terms",
         "required": true
       }
     ],
@@ -23269,7 +23269,7 @@
           {
             "op": "replace",
             "path": "/acceptance/transactionHex",
-            "value": "0200000000010222222222222222222222222222222222222222222222222222222222222222220000000000fdffffff11111111111111111111111111111111111111111111111111111111111111110100000000fdffffff012202000000000000225120306e8b6560a6134d50291383a811da9ae96b67bf1d3fab8c0ce46f956675da86014047dd8f7f6b4ff7d7acd6af9c68c77ceee4eee7cd1cee7f66af8095cb489350f4a25677ab5446201a93ac5fe4ba60c93fea297fd308e0c7edb24a0d975375eb58044026bc742c1247b0975acd091a24fd22880c077a70bc4a672051294c328802f1fce9f92b9645cd5c22f9021e062265dbda855672dc3b8ca0fd6cb4efb6dfa641b2408ee6d702a1aa72686a7ab5d209dfef19491b74fc634d3893bade168898d17f0c49d96eb3ec11a20a2c1cf825ce56376532291f1465d33bb6728f03b2663364b468204316ef62bee6269a6dd34fac518ea4b0c12fd5f284cdd8778c4303d5a7a0f9e775206c9e3441f69a73f023b28edab12f4629f0f24f3b09d73809bc93bfc77a83666eac207127a94acdf7c051359400fc2bc216cda6ce17dda83b9fcd784a68802c7af3acba528741c050929b74c1a04954b78b4b6035e97a5e078a5a0f28ec96d547bfee9ace803ac05a49ff7d5fc0002f0eb0c4c65b16bd48738695fdaf185f3433f01db9031fc150a0bb0d00"
+            "value": "0200000000010222222222222222222222222222222222222222222222222222222222222222220000000000fdffffff11111111111111111111111111111111111111111111111111111111111111110100000000fdffffff012202000000000000225120306e8b6560a6134d50291383a811da9ae96b67bf1d3fab8c0ce46f956675da8601407cc38874251aa06397126f858f020156deda362eb1a203ecc5f21c1cdf215363d6f9cc21de8892f152fcbbcef1c1afaef0c237b9497123acdb7cac64bd9ba5210440f81fa11f636b26fc4694cc518dcbadb217fc3ee9c37b0c5c5c5b9fce456bbf89c75df824b4e9a7b1ad671341437f2b47eb9f4962913f6f126f73fc3e8ee8bc7240f3171047061a56350c6f491c2d6714a7b5d695b2b5c0929ae7125055b6b45dfc7f58883762ed4168923a50b5c15008bd81be411d55d044281e5f2d4f81c4913868200e02bdc5ce1ce10997562d823627b08de41daeb8ea993fd56a6cb0d3e4d4582c75206c9e3441f69a73f023b28edab12f4629f0f24f3b09d73809bc93bfc77a83666eac207127a94acdf7c051359400fc2bc216cda6ce17dda83b9fcd784a68802c7af3acba528741c150929b74c1a04954b78b4b6035e97a5e078a5a0f28ec96d547bfee9ace803ac05a49ff7d5fc0002f0eb0c4c65b16bd48738695fdaf185f3433f01db9031fc150a0bb0d00"
           }
         ],
         "derivation": "authored",
@@ -23278,7 +23278,7 @@
         "lifecycle": "Offer acceptance, before the seller signs",
         "inputs": [
           "The acceptance transaction with every input and output",
-          "The offer: funded outpoint, Feline outpoint and terms"
+          "The offer: funded outpoint, inscription outpoint and terms"
         ],
         "recovery": "Do not sign the acceptance. Rebuild it from the offer as published."
       },
@@ -23389,7 +23389,7 @@
         "required": true
       },
       {
-        "evidenceType": "The offer: funded outpoint, Feline outpoint and terms",
+        "evidenceType": "The offer: funded outpoint, inscription outpoint and terms",
         "required": true
       }
     ],
@@ -23421,7 +23421,7 @@
         "lifecycle": "Offer acceptance, before the seller signs",
         "inputs": [
           "The acceptance transaction with every input and output",
-          "The offer: funded outpoint, Feline outpoint and terms"
+          "The offer: funded outpoint, inscription outpoint and terms"
         ],
         "recovery": "Do not sign the acceptance. Rebuild it from the offer as published."
       },
@@ -23532,7 +23532,7 @@
         "required": true
       },
       {
-        "evidenceType": "The offer: funded outpoint, Feline outpoint and terms",
+        "evidenceType": "The offer: funded outpoint, inscription outpoint and terms",
         "required": true
       }
     ],
@@ -23558,7 +23558,7 @@
         "lifecycle": "Offer acceptance, before the seller signs",
         "inputs": [
           "The acceptance transaction with every input and output",
-          "The offer: funded outpoint, Feline outpoint and terms"
+          "The offer: funded outpoint, inscription outpoint and terms"
         ],
         "recovery": "Do not sign the acceptance. Rebuild it from the offer as published."
       },
@@ -23943,7 +23943,7 @@
         "lifecycle": "Offer acceptance, before the seller signs",
         "inputs": [
           "The acceptance transaction with every input and output",
-          "The offer: funded outpoint, Feline outpoint and terms"
+          "The offer: funded outpoint, inscription outpoint and terms"
         ],
         "recovery": "Do not sign the acceptance. Rebuild it from the offer as published."
       }
@@ -24514,7 +24514,7 @@
         "lifecycle": "Offer acceptance, before the seller signs",
         "inputs": [
           "The acceptance transaction with every input and output",
-          "The offer: funded outpoint, Feline outpoint and terms"
+          "The offer: funded outpoint, inscription outpoint and terms"
         ],
         "recovery": "Do not sign the acceptance. Rebuild it from the offer as published."
       },
@@ -24760,7 +24760,7 @@
         "required": true
       },
       {
-        "evidenceType": "The offer: funded outpoint, Feline outpoint and terms",
+        "evidenceType": "The offer: funded outpoint, inscription outpoint and terms",
         "required": true
       }
     ],
@@ -24786,7 +24786,7 @@
         "lifecycle": "Offer acceptance, before the seller signs",
         "inputs": [
           "The acceptance transaction with every input and output",
-          "The offer: funded outpoint, Feline outpoint and terms"
+          "The offer: funded outpoint, inscription outpoint and terms"
         ],
         "recovery": "Do not sign the acceptance. Rebuild it from the offer as published."
       },
@@ -25078,7 +25078,7 @@
         "required": true
       },
       {
-        "evidenceType": "The offer: funded outpoint, Feline outpoint and terms",
+        "evidenceType": "The offer: funded outpoint, inscription outpoint and terms",
         "required": true
       }
     ],
@@ -25110,7 +25110,7 @@
         "lifecycle": "Offer acceptance, before the seller signs",
         "inputs": [
           "The acceptance transaction with every input and output",
-          "The offer: funded outpoint, Feline outpoint and terms"
+          "The offer: funded outpoint, inscription outpoint and terms"
         ],
         "recovery": "Do not sign the acceptance. Rebuild it from the offer as published."
       },
@@ -27839,12 +27839,12 @@
       "1.1",
       "1.2"
     ],
-    "summary": "The trait proof does not resolve to the criteria hash, so this Feline is not one the buyer accepted.",
-    "invariant": "The Feline is the named inscription for ITEM, proves membership in the collection root, and for TRAIT proves membership in the committed trait set (SCOPE_MISMATCH, COLLECTION_MEMBERSHIP_NOT_PROVEN, TRAIT_NOT_PROVEN).",
+    "summary": "The trait proof does not resolve to the criteria hash, so this inscription is not one the buyer accepted.",
+    "invariant": "The inscription is the named inscription for ITEM, proves membership in the collection root, and for TRAIT proves membership in the committed trait set (SCOPE_MISMATCH, COLLECTION_MEMBERSHIP_NOT_PROVEN, TRAIT_NOT_PROVEN).",
     "causes": [
       {
         "family": "offers",
-        "predicate": "The trait proof does not resolve to the criteria hash, so this Feline is not one the buyer accepted.",
+        "predicate": "The trait proof does not resolve to the criteria hash, so this inscription is not one the buyer accepted.",
         "source": {
           "path": "verifier/offers.js",
           "line": 389,
@@ -27859,7 +27859,7 @@
         "required": true
       },
       {
-        "evidenceType": "The offer: funded outpoint, Feline outpoint and terms",
+        "evidenceType": "The offer: funded outpoint, inscription outpoint and terms",
         "required": true
       }
     ],
@@ -27881,11 +27881,11 @@
         "baseName": "a TRAIT offer refuses a member without the trait",
         "patch": [],
         "derivation": "vector",
-        "verifiedReason": "The trait proof does not resolve to the criteria hash, so this Feline is not one the buyer accepted.",
+        "verifiedReason": "The trait proof does not resolve to the criteria hash, so this inscription is not one the buyer accepted.",
         "lifecycle": "Offer acceptance, before the seller signs",
         "inputs": [
           "The acceptance transaction with every input and output",
-          "The offer: funded outpoint, Feline outpoint and terms"
+          "The offer: funded outpoint, inscription outpoint and terms"
         ],
         "recovery": "Do not sign the acceptance. Rebuild it from the offer as published."
       }
@@ -28930,7 +28930,7 @@
         "required": true
       },
       {
-        "evidenceType": "The offer: funded outpoint, Feline outpoint and terms",
+        "evidenceType": "The offer: funded outpoint, inscription outpoint and terms",
         "required": true
       }
     ],
@@ -28956,7 +28956,7 @@
         "lifecycle": "Offer acceptance, before the seller signs",
         "inputs": [
           "The acceptance transaction with every input and output",
-          "The offer: funded outpoint, Feline outpoint and terms"
+          "The offer: funded outpoint, inscription outpoint and terms"
         ],
         "recovery": "Do not sign the acceptance. Rebuild it from the offer as published."
       },

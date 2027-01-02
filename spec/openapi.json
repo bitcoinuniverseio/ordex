@@ -1372,7 +1372,7 @@
         ],
         "operationId": "planOfferAcceptance",
         "summary": "State the exact acceptance arrangement for one live offer",
-        "description": "Given the seller outpoint, reads every value from the node and the ord index and lays out the seller inputs, the funded output last, the asset outputs that absorb exactly the seller sats (the Feline to the buyer, every other seller asset preserved in sat order), the seller payment, and buyer change. Refuses when the Feline is elsewhere, the root or trait set does not prove it, or expiry has been reached. No buyer input is ever planned.",
+        "description": "Given the seller outpoint, reads every value from the node and the ord index and lays out the seller inputs, the funded output last, the asset outputs that absorb exactly the seller sats (the inscription to the buyer, every other seller asset preserved in sat order), the seller payment, and buyer change. Refuses when the inscription is elsewhere, the root or trait set does not prove it, or expiry has been reached. No buyer input is ever planned.",
         "parameters": [
           {
             "$ref": "#/components/parameters/OfferId"
@@ -5730,7 +5730,7 @@
           "COLLECTION",
           "TRAIT"
         ],
-        "description": "What an offer binds to. ITEM names one exact inscription; COLLECTION names every Feline included in the committed root; TRAIT names one exact trait name and value inside that root."
+        "description": "What an offer binds to. ITEM names one exact inscription; COLLECTION names every inscription included in the committed root; TRAIT names one exact trait name and value inside that root."
       },
       "OfferState": {
         "type": "string",
@@ -5806,12 +5806,12 @@
           "criteriaHash": {
             "type": "string",
             "pattern": "^[0-9a-f]{64}$",
-            "description": "Commitment to the scope the buyer accepted. ITEM and COLLECTION: SHA-256 over the sorted-key JSON of the stated scope under domain ordex.offer-criteria/v1, recomputed by every verifier. TRAIT: the Merkle root over the members the buyer accepted as carrying the trait, which each acceptance proves its Feline against."
+            "description": "Commitment to the scope the buyer accepted. ITEM and COLLECTION: SHA-256 over the sorted-key JSON of the stated scope under domain ordex.offer-criteria/v1, recomputed by every verifier. TRAIT: the Merkle root over the members the buyer accepted as carrying the trait, which each acceptance proves its inscription against."
           },
           "buyerReceiveScriptHex": {
             "type": "string",
             "pattern": "^(?:[0-9a-f]{2})+$",
-            "description": "Lowercase hex of a spendable script (not OP_RETURN). The bought Feline, buyer change and a recovery all pay it."
+            "description": "Lowercase hex of a spendable script (not OP_RETURN). The bought inscription, buyer change and a recovery all pay it."
           },
           "priceSats": {
             "allOf": [
@@ -6031,17 +6031,17 @@
         "type": "object",
         "additionalProperties": false,
         "required": [
-          "sellerFelineOutpoint",
+          "sellerItemOutpoint",
           "sellerPaymentScriptHex"
         ],
         "properties": {
-          "sellerFelineOutpoint": {
+          "sellerItemOutpoint": {
             "allOf": [
               {
                 "$ref": "#/components/schemas/Outpoint"
               }
             ],
-            "description": "The output the accepting seller will spend to deliver the Feline."
+            "description": "The output the accepting seller will spend to deliver the inscription."
           },
           "sellerPaymentScriptHex": {
             "type": "string",
@@ -6051,7 +6051,7 @@
           "sellerReturnScriptHex": {
             "type": "string",
             "pattern": "^(?:[0-9a-f]{2})+$",
-            "description": "Optional: the script the seller receives its own other assets and the sats around the Feline at. Defaults to sellerPaymentScriptHex."
+            "description": "Optional: the script the seller receives its own other assets and the sats around the inscription at. Defaults to sellerPaymentScriptHex."
           }
         }
       },
@@ -6080,7 +6080,7 @@
           "sellerInputIndex": {
             "type": "integer",
             "minimum": 0,
-            "description": "The Feline input: always 0."
+            "description": "The inscription input: always 0."
           },
           "offerInputIndex": {
             "type": "integer",
@@ -6182,7 +6182,7 @@
             "type": "object",
             "required": [
               "seller",
-              "feline",
+              "item",
               "eligibility"
             ],
             "description": "The ordex.offer-acceptance/v2 fields the policy signers and preflight read, besides the transaction.",
@@ -6203,7 +6203,7 @@
                   }
                 }
               },
-              "feline": {
+              "item": {
                 "type": "object",
                 "required": [
                   "inscriptionId",
@@ -6362,7 +6362,7 @@
           },
           "assetReceiveAddress": {
             "type": "string",
-            "description": "Where every purchased Feline lands, one output per ask."
+            "description": "Where every purchased inscription lands, one output per ask."
           },
           "paymentAddress": {
             "type": "string",

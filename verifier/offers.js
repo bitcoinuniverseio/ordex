@@ -110,7 +110,7 @@ function traitLeaves(scope, traitMembers) {
  * The criteriaHash an offer's terms carry. For ITEM and COLLECTION it is
  * SHA-256 over the scope the terms already state, so a verifier recomputes
  * it. For TRAIT it is the Merkle root over the members the buyer accepted as
- * carrying the trait (traitMembers), and each acceptance proves its Feline
+ * carrying the trait (traitMembers), and each acceptance proves its inscription
  * against it. Returns lowercase hex, or null when no hash can be formed.
  */
 // OX-P05: the collection root does not commit to trait values, so a TRAIT offer
@@ -375,7 +375,7 @@ function checkEligibility(terms, inscriptionId, eligibility) {
     return refuse('SCOPE_MISMATCH', 'The delivered inscription is not the one this ITEM offer names.');
   }
   if (!eligibility || typeof eligibility !== 'object') {
-    return refuse('ELIGIBILITY_PROOF_MALFORMED', 'The acceptance must carry the membership proof of the delivered Feline.');
+    return refuse('ELIGIBILITY_PROOF_MALFORMED', 'The acceptance must carry the membership proof of the delivered inscription.');
   }
   const root = membershipProofRoot(terms.collectionId, inscriptionId, eligibility.membershipProof);
   if (root === null) return refuse('ELIGIBILITY_PROOF_MALFORMED', 'Every membership proof step needs a sibling digest and a position.');
@@ -386,7 +386,7 @@ function checkEligibility(terms, inscriptionId, eligibility) {
     const traitRoot = traitProofRoot(terms, inscriptionId, eligibility.traitProof);
     if (traitRoot === null) return refuse('ELIGIBILITY_PROOF_MALFORMED', 'A TRAIT acceptance must carry a well formed trait proof.');
     if (traitRoot !== terms.criteriaHash) {
-      return refuse('TRAIT_NOT_PROVEN', 'The trait proof does not resolve to the criteria hash, so this Feline is not one the buyer accepted.');
+      return refuse('TRAIT_NOT_PROVEN', 'The trait proof does not resolve to the criteria hash, so this inscription is not one the buyer accepted.');
     }
   }
   return { ok: true };
@@ -428,11 +428,11 @@ function checkAcceptance(acceptance, offer) {
     return refuse('PARTY_SCRIPTS_OVERLAP', 'A seller script equals the buyer receive script, so no output could be attributed.');
   }
 
-  const feline = acceptance.feline;
-  if (!feline || typeof feline.inscriptionId !== 'string' || !INSCRIPTION.test(feline.inscriptionId) || !validOutpoint(feline.outpoint)) {
-    return refuse('MALFORMED_ACCEPTANCE', 'The acceptance must name the delivered Feline and the outpoint holding it.');
+  const item = acceptance.item;
+  if (!item || typeof item.inscriptionId !== 'string' || !INSCRIPTION.test(item.inscriptionId) || !validOutpoint(item.outpoint)) {
+    return refuse('MALFORMED_ACCEPTANCE', 'The acceptance must name the delivered inscription and the outpoint holding it.');
   }
-  const eligible = checkEligibility(terms, feline.inscriptionId, acceptance.eligibility);
+  const eligible = checkEligibility(terms, item.inscriptionId, acceptance.eligibility);
   if (!eligible.ok) return eligible;
 
   const parsed = parseTransaction(acceptance.transactionHex);
@@ -453,7 +453,7 @@ function checkAcceptance(acceptance, offer) {
   const inputs = [];
   const seen = new Set();
   let offerIndex = -1;
-  let felineIndex = -1;
+  let itemIndex = -1;
   let sellerTotal = 0n;
   for (let i = 0; i < tx.inputs.length; i += 1) {
     const d = described[i];
@@ -492,7 +492,7 @@ function checkAcceptance(acceptance, offer) {
       offerIndex = i;
     } else {
       sellerTotal += value;
-      if (sameOutpoint(spent, feline.outpoint)) felineIndex = i;
+      if (sameOutpoint(spent, item.outpoint)) itemIndex = i;
     }
     const read = readInventory(d.inventory, i, value, d.outpoint);
     if (!read.assets) return read;
@@ -500,11 +500,11 @@ function checkAcceptance(acceptance, offer) {
   }
   if (offerIndex === -1) return refuse('OFFER_OUTPOINT_MISSING', 'No input spends the funded offer output.');
   if (offerIndex !== inputs.length - 1) {
-    return refuse('OFFER_INPUT_POSITION', 'The funded offer output must be the last input, so its sats never reach the Feline range.');
+    return refuse('OFFER_INPUT_POSITION', 'The funded offer output must be the last input, so its sats never reach the inscription range.');
   }
-  if (felineIndex === -1) return refuse('FELINE_OUTPOINT_MISSING', 'No seller input spends the outpoint holding the Feline.');
-  if (!inputs[felineIndex].assets.some((a) => a.assetType === 'ORDINAL' && a.assetId === feline.inscriptionId)) {
-    return refuse('FELINE_NOT_HELD', 'The authorities do not report the Feline on the outpoint the acceptance names.');
+  if (itemIndex === -1) return refuse('ITEM_OUTPOINT_MISSING', 'No seller input spends the outpoint holding the inscription.');
+  if (!inputs[itemIndex].assets.some((a) => a.assetType === 'ORDINAL' && a.assetId === item.inscriptionId)) {
+    return refuse('ITEM_NOT_HELD', 'The authorities do not report the inscription on the outpoint the acceptance names.');
   }
 
   // Outputs: asset outputs that absorb exactly the seller's inputs, then the
@@ -566,7 +566,7 @@ function checkAcceptance(acceptance, offer) {
     return refuse('FEE_OVER_MAXIMUM', 'The fee exceeds the maximum the terms committed to.');
   }
 
-  // Assets: the Feline to the buyer asset output, everything else home.
+  // Assets: the inscription to the buyer asset output, everything else home.
   const flow = deriveAssetFlow({ network: terms.network, height: height + 1, inputs, outputs: tx.outputs });
   if (!flow.ok) return flow;
   const ownerOf = (i) => (inputs[i].party === 'OFFER' ? 'buyer' : 'seller');
@@ -585,9 +585,9 @@ function checkAcceptance(acceptance, offer) {
       runeNet.set(k, (runeNet.get(k) ?? 0n) + BigInt(m.quantity));
       continue;
     }
-    if (m.assetType === 'ORDINAL' && m.assetId === feline.inscriptionId && m.fromInput === felineIndex) {
+    if (m.assetType === 'ORDINAL' && m.assetId === item.inscriptionId && m.fromInput === itemIndex) {
       if (m.toOutput !== buyerAssetIndex) {
-        return refuse('FELINE_NOT_DELIVERED', `The Feline would land in output ${m.toOutput}, not the buyer asset output ${buyerAssetIndex}.`);
+        return refuse('ITEM_NOT_DELIVERED', `The inscription would land in output ${m.toOutput}, not the buyer asset output ${buyerAssetIndex}.`);
       }
       delivered = true;
       continue;
@@ -597,7 +597,7 @@ function checkAcceptance(acceptance, offer) {
       return refuse('ASSET_MISDIRECTED', `${m.assetType} ${m.assetId} belongs to the ${from} and would land with the ${owners[m.toOutput]}.`);
     }
   }
-  if (!delivered) return refuse('FELINE_NOT_DELIVERED', 'The Feline is not moved to the buyer by this transaction.');
+  if (!delivered) return refuse('ITEM_NOT_DELIVERED', 'The inscription is not moved to the buyer by this transaction.');
   for (const [k, net] of runeNet) {
     if (net !== 0n) return refuse('ASSET_MISDIRECTED', `Rune ${k.split('|')[1]} would move to or from the ${k.split('|')[0]}.`);
   }
@@ -609,7 +609,7 @@ function checkAcceptance(acceptance, offer) {
     terms,
     inputs,
     offerIndex,
-    felineIndex,
+    itemIndex,
     buyerAssetIndex,
     sellerPaymentIndex,
     fee,
@@ -649,7 +649,7 @@ export function offerPolicySighash(acceptance, offer) {
  *
  * acceptance: { schema: 'ordex.offer-acceptance/v2', network,
  *   seller { paymentScriptHex, returnScriptHex? },
- *   feline { inscriptionId, outpoint },
+ *   item { inscriptionId, outpoint },
  *   eligibility { membershipProof, traitProof? },
  *   inputs [{ outpoint, party: 'SELLER' | 'OFFER', valueSats,
  *             scriptPubKeyHex, inventory }],
@@ -661,10 +661,10 @@ export function offerPolicySighash(acceptance, offer) {
  * policy signatures under the exact acceptance leaf and control block, and a
  * closing signature on every seller input. A missing signature is refused,
  * never assumed. Answers { ok: true, txid, offerTermsHash, offerInputIndex,
- * felineInputIndex, buyerAssetOutputIndex, sellerPaymentIndex, feeSats }.
+ * itemInputIndex, buyerAssetOutputIndex, sellerPaymentIndex, feeSats }.
  */
 // OX-P05: P-R14 passed when the buyer script merely appeared before the seller
-// index. Delivery is now derived from the Feline's satpoint, the leaf, tree and
+// index. Delivery is now derived from the inscription's satpoint, the leaf, tree and
 // signatures are proved from the bytes, and no buyer input is ever spent.
 export function verifyOfferAcceptance(acceptance, offer) {
   const check = checkAcceptance(acceptance, offer);
@@ -712,7 +712,7 @@ export function verifyOfferAcceptance(acceptance, offer) {
     txid: check.parsed.txid,
     offerTermsHash: check.tree.offerTermsHash,
     offerInputIndex: check.offerIndex,
-    felineInputIndex: check.felineIndex,
+    itemInputIndex: check.itemIndex,
     buyerAssetOutputIndex: check.buyerAssetIndex,
     sellerPaymentIndex: check.sellerPaymentIndex,
     feeSats: check.fee.toString(),
