@@ -37,11 +37,11 @@ the buyer asset output for ask `i` sits before the seller input of ask `i`,
 and the seller payment sits at exactly the seller input's index. The funding
 inputs that pay for the prices come from the buyer and may sit anywhere, and
 each padding merge absorbs its own two padding inputs plus the postage of the
-Feline ahead of it.
+inscription ahead of it.
 
 Read against the stream, ask by ask: the outputs ahead of a payment absorb
 every earlier block and exactly the sat range of that ask's seller input, so
-each Feline lands whole in its own buyer asset output, never inside any
+each inscription lands whole in its own buyer asset output, never inside any
 payment going back to a seller, and never inside another ask's asset output.
 Because each seller signed `SINGLE | ANYONECANPAY`, the proof is per ask and
 the batch adds no trust to any of them.

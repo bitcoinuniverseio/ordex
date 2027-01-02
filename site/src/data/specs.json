@@ -31,6 +31,21 @@
       },
       {
         "level": 2,
+        "title": "The protocol contract is checkable",
+        "anchor": "the-protocol-contract-is-checkable"
+      },
+      {
+        "level": 2,
+        "title": "Fees are proved, not trusted",
+        "anchor": "fees-are-proved-not-trusted"
+      },
+      {
+        "level": 2,
+        "title": "Lost replies are recovered, never repeated",
+        "anchor": "lost-replies-are-recovered-never-repeated"
+      },
+      {
+        "level": 2,
         "title": "`POST /orders/:id/quote`",
         "anchor": "-post-orders-id-quote-"
       },
@@ -40,7 +55,7 @@
         "anchor": "-post-orders-id-preflight-"
       }
     ],
-    "rawLength": 7083
+    "rawLength": 9390
   },
   {
     "file": "batch-purchase.md",
@@ -73,7 +88,7 @@
         "anchor": "no-partial-result"
       }
     ],
-    "rawLength": 4081
+    "rawLength": 4012
   },
   {
     "file": "cold-signing.md",
@@ -116,7 +131,7 @@
         "anchor": "blind-signing-is-prohibited"
       }
     ],
-    "rawLength": 4568
+    "rawLength": 4525
   },
   {
     "file": "collection-manifest.md",
@@ -159,7 +174,7 @@
         "anchor": "gates"
       }
     ],
-    "rawLength": 4635
+    "rawLength": 4591
   },
   {
     "file": "counterparty-utxo-asset.md",
@@ -212,7 +227,7 @@
         "anchor": "readiness-gates"
       }
     ],
-    "rawLength": 4327
+    "rawLength": 4284
   },
   {
     "file": "events.md",
@@ -250,7 +265,7 @@
         "anchor": "historical-apis"
       }
     ],
-    "rawLength": 4617
+    "rawLength": 4570
   },
   {
     "file": "interoperability.md",
@@ -288,7 +303,7 @@
         "anchor": "what-a-source-may-never-do"
       }
     ],
-    "rawLength": 4495
+    "rawLength": 4403
   },
   {
     "file": "lifecycle.md",
@@ -321,7 +336,7 @@
         "anchor": "the-activity-log"
       }
     ],
-    "rawLength": 3102
+    "rawLength": 3044
   },
   {
     "file": "offers.md",
@@ -384,7 +399,7 @@
         "anchor": "what-ordex-never-does"
       }
     ],
-    "rawLength": 12840
+    "rawLength": 12696
   },
   {
     "file": "purchase.md",
@@ -432,7 +447,7 @@
         "anchor": "a-public-ask-can-be-raced"
       }
     ],
-    "rawLength": 6188
+    "rawLength": 6055
   },
   {
     "file": "runes.md",
@@ -475,7 +490,7 @@
         "anchor": "conformance"
       }
     ],
-    "rawLength": 4899
+    "rawLength": 4795
   },
   {
     "file": "safeops.md",
@@ -533,7 +548,7 @@
         "anchor": "monitoring"
       }
     ],
-    "rawLength": 6462
+    "rawLength": 6400
   },
   {
     "file": "swaps.md",
@@ -581,6 +596,6 @@
         "anchor": "adversarial-coverage"
       }
     ],
-    "rawLength": 5683
+    "rawLength": 5638
   }
 ]

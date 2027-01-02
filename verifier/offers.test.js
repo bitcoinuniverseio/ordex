@@ -93,7 +93,7 @@ test('parseSats accepts only exact non-negative decimal strings', () => {
 test('a malformed acceptance or recovery is refused, never thrown on', () => {
   const offer = recoveryCases[0].offer;
   assert.equal(verifyOfferAcceptance(null, null).ok, false);
-  assert.equal(verifyOfferAcceptance({}, { offerOutpoint: {}, felineOutpoint: {} }).code, 'MALFORMED_ACCEPTANCE');
+  assert.equal(verifyOfferAcceptance({}, { offerOutpoint: {}, itemOutpoint: {} }).code, 'MALFORMED_ACCEPTANCE');
   assert.equal(verifyOfferRecovery(null, offer).ok, false);
   assert.equal(verifyOfferRecovery({ inputs: [], outputs: [], nLockTime: 0 }, offer).code, 'OFFER_OUTPOINT_MISSING');
 });

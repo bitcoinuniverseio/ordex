@@ -2414,128 +2414,6 @@
     ]
   },
   {
-    "id": "diag-feline-outpoint-duplicated",
-    "exactCodes": [
-      "FELINE_OUTPOINT_DUPLICATED"
-    ],
-    "family": "offers",
-    "lifecyclePhases": [
-      "composition",
-      "preflight",
-      "verification"
-    ],
-    "supportedProtocolVersions": [
-      "1.1",
-      "1.2"
-    ],
-    "summary": "The Feline outpoint appears at more than one index.",
-    "invariant": "Rule FELINE_OUTPOINT_DUPLICATED: All parameters must satisfy offers invariant requirements before signing.",
-    "likelyCauses": [
-      {
-        "cause": "The Feline outpoint appears at more than one index.",
-        "probability": "High"
-      },
-      {
-        "cause": "Client state out of sync with current UTXO set",
-        "probability": "Medium"
-      }
-    ],
-    "evidenceRequirements": [
-      {
-        "evidenceType": "PSBT binary or transaction hex",
-        "required": true
-      },
-      {
-        "evidenceType": "Offered outpoint prevout value and script",
-        "required": true
-      }
-    ],
-    "resolutionSteps": [
-      {
-        "step": 1,
-        "action": "Inspect the transaction parameters and ensure compliance with FELINE_OUTPOINT_DUPLICATED. Verify outpoints, scriptPubKeys, and value conservation."
-      },
-      {
-        "step": 2,
-        "action": "Inspect field values in Artifact Lens"
-      },
-      {
-        "step": 3,
-        "action": "Execute reference verifier in Protocol Lab"
-      }
-    ],
-    "reproducerFactoryId": "reproducer-feline-outpoint-duplicated",
-    "destinationProduct": "lab",
-    "sourceRefs": [
-      {
-        "title": "offers Verifier",
-        "path": "verifier/offers.js",
-        "type": "verifier"
-      }
-    ]
-  },
-  {
-    "id": "diag-feline-outpoint-missing",
-    "exactCodes": [
-      "FELINE_OUTPOINT_MISSING"
-    ],
-    "family": "offers",
-    "lifecyclePhases": [
-      "composition",
-      "preflight",
-      "verification"
-    ],
-    "supportedProtocolVersions": [
-      "1.1",
-      "1.2"
-    ],
-    "summary": "No input spends the seller Feline output.",
-    "invariant": "Rule FELINE_OUTPOINT_MISSING: All parameters must satisfy offers invariant requirements before signing.",
-    "likelyCauses": [
-      {
-        "cause": "No input spends the seller Feline output.",
-        "probability": "High"
-      },
-      {
-        "cause": "Client state out of sync with current UTXO set",
-        "probability": "Medium"
-      }
-    ],
-    "evidenceRequirements": [
-      {
-        "evidenceType": "PSBT binary or transaction hex",
-        "required": true
-      },
-      {
-        "evidenceType": "Offered outpoint prevout value and script",
-        "required": true
-      }
-    ],
-    "resolutionSteps": [
-      {
-        "step": 1,
-        "action": "Inspect the transaction parameters and ensure compliance with FELINE_OUTPOINT_MISSING. Verify outpoints, scriptPubKeys, and value conservation."
-      },
-      {
-        "step": 2,
-        "action": "Inspect field values in Artifact Lens"
-      },
-      {
-        "step": 3,
-        "action": "Execute reference verifier in Protocol Lab"
-      }
-    ],
-    "reproducerFactoryId": "reproducer-feline-outpoint-missing",
-    "destinationProduct": "lab",
-    "sourceRefs": [
-      {
-        "title": "offers Verifier",
-        "path": "verifier/offers.js",
-        "type": "verifier"
-      }
-    ]
-  },
-  {
     "id": "diag-gives-invalid",
     "exactCodes": [
       "GIVES_INVALID"
@@ -3561,6 +3439,128 @@
       {
         "title": "safeops Verifier",
         "path": "verifier/safeops.js",
+        "type": "verifier"
+      }
+    ]
+  },
+  {
+    "id": "diag-item-outpoint-duplicated",
+    "exactCodes": [
+      "ITEM_OUTPOINT_DUPLICATED"
+    ],
+    "family": "offers",
+    "lifecyclePhases": [
+      "composition",
+      "preflight",
+      "verification"
+    ],
+    "supportedProtocolVersions": [
+      "1.1",
+      "1.2"
+    ],
+    "summary": "The inscription outpoint appears at more than one index.",
+    "invariant": "Rule ITEM_OUTPOINT_DUPLICATED: All parameters must satisfy offers invariant requirements before signing.",
+    "likelyCauses": [
+      {
+        "cause": "The inscription outpoint appears at more than one index.",
+        "probability": "High"
+      },
+      {
+        "cause": "Client state out of sync with current UTXO set",
+        "probability": "Medium"
+      }
+    ],
+    "evidenceRequirements": [
+      {
+        "evidenceType": "PSBT binary or transaction hex",
+        "required": true
+      },
+      {
+        "evidenceType": "Offered outpoint prevout value and script",
+        "required": true
+      }
+    ],
+    "resolutionSteps": [
+      {
+        "step": 1,
+        "action": "Inspect the transaction parameters and ensure compliance with ITEM_OUTPOINT_DUPLICATED. Verify outpoints, scriptPubKeys, and value conservation."
+      },
+      {
+        "step": 2,
+        "action": "Inspect field values in Artifact Lens"
+      },
+      {
+        "step": 3,
+        "action": "Execute reference verifier in Protocol Lab"
+      }
+    ],
+    "reproducerFactoryId": "reproducer-item-outpoint-duplicated",
+    "destinationProduct": "lab",
+    "sourceRefs": [
+      {
+        "title": "offers Verifier",
+        "path": "verifier/offers.js",
+        "type": "verifier"
+      }
+    ]
+  },
+  {
+    "id": "diag-item-outpoint-missing",
+    "exactCodes": [
+      "ITEM_OUTPOINT_MISSING"
+    ],
+    "family": "offers",
+    "lifecyclePhases": [
+      "composition",
+      "preflight",
+      "verification"
+    ],
+    "supportedProtocolVersions": [
+      "1.1",
+      "1.2"
+    ],
+    "summary": "No input spends the seller inscription output.",
+    "invariant": "Rule ITEM_OUTPOINT_MISSING: All parameters must satisfy offers invariant requirements before signing.",
+    "likelyCauses": [
+      {
+        "cause": "No input spends the seller inscription output.",
+        "probability": "High"
+      },
+      {
+        "cause": "Client state out of sync with current UTXO set",
+        "probability": "Medium"
+      }
+    ],
+    "evidenceRequirements": [
+      {
+        "evidenceType": "PSBT binary or transaction hex",
+        "required": true
+      },
+      {
+        "evidenceType": "Offered outpoint prevout value and script",
+        "required": true
+      }
+    ],
+    "resolutionSteps": [
+      {
+        "step": 1,
+        "action": "Inspect the transaction parameters and ensure compliance with ITEM_OUTPOINT_MISSING. Verify outpoints, scriptPubKeys, and value conservation."
+      },
+      {
+        "step": 2,
+        "action": "Inspect field values in Artifact Lens"
+      },
+      {
+        "step": 3,
+        "action": "Execute reference verifier in Protocol Lab"
+      }
+    ],
+    "reproducerFactoryId": "reproducer-item-outpoint-missing",
+    "destinationProduct": "lab",
+    "sourceRefs": [
+      {
+        "title": "offers Verifier",
+        "path": "verifier/offers.js",
         "type": "verifier"
       }
     ]

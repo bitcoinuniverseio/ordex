@@ -193,8 +193,8 @@ export type OfferAcceptanceRefusalCode =
   | 'MALFORMED_OFFER'
   | 'OFFER_OUTPOINT_MISSING'
   | 'OFFER_OUTPOINT_DUPLICATED'
-  | 'FELINE_OUTPOINT_MISSING'
-  | 'FELINE_OUTPOINT_DUPLICATED'
+  | 'ITEM_OUTPOINT_MISSING'
+  | 'ITEM_OUTPOINT_DUPLICATED'
   | 'SELLER_OUTPUT_MISSING'
   | 'SELLER_SCRIPT_MISMATCH'
   | 'SELLER_VALUE_MISMATCH'
@@ -218,7 +218,7 @@ export interface OfferAcceptanceTransaction {
 
 export interface OfferAcceptanceContext {
   offerOutpoint: { txid: string; vout: number };
-  felineOutpoint: { txid: string; vout: number };
+  itemOutpoint: { txid: string; vout: number };
   offerTermsHash: string;
   sellerPaymentScriptHex: string;
   priceSats: string;
@@ -259,7 +259,7 @@ export function verifyOfferAcceptance(
   if (
     !offer ||
     !offer.offerOutpoint ||
-    !offer.felineOutpoint ||
+    !offer.itemOutpoint ||
     typeof offer.offerTermsHash !== 'string' ||
     !HEX64.test(offer.offerTermsHash)
   ) {
@@ -286,23 +286,23 @@ export function verifyOfferAcceptance(
   }
 
   const offerSpends: number[] = [];
-  const felineSpends: number[] = [];
+  const itemSpends: number[] = [];
   for (let i = 0; i < acceptance.inputs.length; i += 1) {
     const input = acceptance.inputs[i];
     if (!input) continue;
     if (input.txid === offer.offerOutpoint.txid && input.vout === offer.offerOutpoint.vout) offerSpends.push(i);
-    if (input.txid === offer.felineOutpoint.txid && input.vout === offer.felineOutpoint.vout) felineSpends.push(i);
+    if (input.txid === offer.itemOutpoint.txid && input.vout === offer.itemOutpoint.vout) itemSpends.push(i);
   }
   if (offerSpends.length === 0) return acceptanceRefuse('OFFER_OUTPOINT_MISSING', 'No input spends the funded offer output.');
   if (offerSpends.length > 1) {
     return acceptanceRefuse('OFFER_OUTPOINT_DUPLICATED', 'The funded output appears at more than one index.');
   }
-  if (felineSpends.length === 0) return acceptanceRefuse('FELINE_OUTPOINT_MISSING', 'No input spends the seller Feline output.');
-  if (felineSpends.length > 1) {
-    return acceptanceRefuse('FELINE_OUTPOINT_DUPLICATED', 'The Feline outpoint appears at more than one index.');
+  if (itemSpends.length === 0) return acceptanceRefuse('ITEM_OUTPOINT_MISSING', 'No input spends the seller inscription output.');
+  if (itemSpends.length > 1) {
+    return acceptanceRefuse('ITEM_OUTPOINT_DUPLICATED', 'The inscription outpoint appears at more than one index.');
   }
 
-  const n = felineSpends[0] as number;
+  const n = itemSpends[0] as number;
   const price = parseSats(offer.priceSats);
   if (price === null) return acceptanceRefuse('MALFORMED_OFFER', 'priceSats must be an exact decimal string.');
   const maxFee = parseSats(offer.maxNetworkFeeSats);
@@ -328,9 +328,9 @@ export function verifyOfferAcceptance(
     }
     inputsAhead += value;
   }
-  const felineValue = parseSats(acceptance.inputs[n]?.valueSats);
-  if (felineValue === null) {
-    return acceptanceRefuse('INPUT_VALUE_UNKNOWN', 'The Feline output value could not be read, so the invariant cannot be proved.');
+  const itemValue = parseSats(acceptance.inputs[n]?.valueSats);
+  if (itemValue === null) {
+    return acceptanceRefuse('INPUT_VALUE_UNKNOWN', 'The inscription output value could not be read, so the invariant cannot be proved.');
   }
   let outputsAhead = 0n;
   for (let i = 0; i < n; i += 1) {
@@ -338,10 +338,10 @@ export function verifyOfferAcceptance(
     if (value === null) return acceptanceRefuse('MALFORMED_ACCEPTANCE', `Output ${i} does not carry an exact decimal value.`);
     outputsAhead += value;
   }
-  if (outputsAhead < inputsAhead + felineValue) {
+  if (outputsAhead < inputsAhead + itemValue) {
     return acceptanceRefuse(
       'SAT_FLOW_SHORTFALL',
-      'The outputs ahead of the seller payment do not absorb the whole range the Feline occupies.',
+      'The outputs ahead of the seller payment do not absorb the whole range the inscription occupies.',
     );
   }
 

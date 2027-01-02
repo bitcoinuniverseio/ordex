@@ -1343,7 +1343,7 @@
         ],
         "operationId": "planOfferAcceptance",
         "summary": "State the exact acceptance arrangement for one live offer",
-        "description": "Given the seller outpoint, reads every value from the node and the ord index, lays out padding, buyer asset, every preserve in sat order, the seller payment at the seller input index, and change, and refuses when the Feline is elsewhere, the root no longer holds, or expiry has passed.",
+        "description": "Given the seller outpoint, reads every value from the node and the ord index, lays out padding, buyer asset, every preserve in sat order, the seller payment at the seller input index, and change, and refuses when the inscription is elsewhere, the root no longer holds, or expiry has passed.",
         "parameters": [
           {
             "$ref": "#/components/parameters/OfferId"
@@ -4770,7 +4770,7 @@
           "COLLECTION",
           "TRAIT"
         ],
-        "description": "What an offer binds to. ITEM names one exact inscription; COLLECTION names every Feline included in the committed root; TRAIT names one exact trait name and value inside that root."
+        "description": "What an offer binds to. ITEM names one exact inscription; COLLECTION names every inscription included in the committed root; TRAIT names one exact trait name and value inside that root."
       },
       "OfferState": {
         "type": "string",
@@ -4851,7 +4851,7 @@
           "buyerReceiveScriptHex": {
             "type": "string",
             "pattern": "^[0-9a-f]*$",
-            "description": "Lowercase hex script the bought Feline must land in."
+            "description": "Lowercase hex script the bought inscription must land in."
           },
           "priceSats": {
             "allOf": [
@@ -5059,17 +5059,17 @@
         "type": "object",
         "additionalProperties": false,
         "required": [
-          "sellerFelineOutpoint",
+          "sellerItemOutpoint",
           "sellerPaymentScriptHex"
         ],
         "properties": {
-          "sellerFelineOutpoint": {
+          "sellerItemOutpoint": {
             "allOf": [
               {
                 "$ref": "#/components/schemas/Outpoint"
               }
             ],
-            "description": "The output the accepting seller will spend to deliver the Feline."
+            "description": "The output the accepting seller will spend to deliver the inscription."
           },
           "sellerPaymentScriptHex": {
             "type": "string",
@@ -5102,7 +5102,7 @@
           "sellerInputIndex": {
             "type": "integer",
             "minimum": 0,
-            "description": "Where the Feline input sits, and with it the seller payment."
+            "description": "Where the inscription input sits, and with it the seller payment."
           },
           "offerInputIndex": {
             "type": "integer",
@@ -5145,7 +5145,7 @@
                   "enum": [
                     "PADDING",
                     "OFFER",
-                    "SELLER_FELINE"
+                    "SELLER_ITEM"
                   ]
                 }
               }
@@ -5323,7 +5323,7 @@
           },
           "assetReceiveAddress": {
             "type": "string",
-            "description": "Where every purchased Feline lands, one output per ask."
+            "description": "Where every purchased inscription lands, one output per ask."
           },
           "paymentAddress": {
             "type": "string",

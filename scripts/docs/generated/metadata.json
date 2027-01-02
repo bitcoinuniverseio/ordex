@@ -520,7 +520,11 @@
       "tags": [
         "selling"
       ],
-      "parameters": [],
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/IdempotencyKey"
+        }
+      ],
       "requestBody": {
         "required": true,
         "content": {
@@ -544,6 +548,9 @@
         },
         "400": {
           "$ref": "#/components/responses/BadRequest"
+        },
+        "409": {
+          "description": "The operation id was already used for a different request, or the replacement conflicts with the book."
         },
         "429": {
           "$ref": "#/components/responses/RateLimited"
@@ -599,6 +606,9 @@
       "parameters": [
         {
           "$ref": "#/components/parameters/OrderId"
+        },
+        {
+          "$ref": "#/components/parameters/IdempotencyKey"
         }
       ],
       "requestBody": {
@@ -627,6 +637,9 @@
         },
         "404": {
           "$ref": "#/components/responses/NotFound"
+        },
+        "409": {
+          "description": "The operation id was already used for a different request, or the replacement conflicts with the book."
         },
         "429": {
           "$ref": "#/components/responses/RateLimited"
@@ -875,6 +888,9 @@
       "parameters": [
         {
           "$ref": "#/components/parameters/OrderId"
+        },
+        {
+          "$ref": "#/components/parameters/IdempotencyKey"
         }
       ],
       "requestBody": {
@@ -903,6 +919,9 @@
         },
         "404": {
           "$ref": "#/components/responses/NotFound"
+        },
+        "409": {
+          "description": "The operation id was already used for a different request, or the replacement conflicts with the book."
         },
         "429": {
           "$ref": "#/components/responses/RateLimited"
@@ -1260,7 +1279,7 @@
       "path": "/api/ordex/offers/{id}/acceptance-plan",
       "operationId": "planOfferAcceptance",
       "summary": "State the exact acceptance arrangement for one live offer",
-      "description": "Given the seller outpoint, reads every value from the node and the ord index, lays out padding, buyer asset, every preserve in sat order, the seller payment at the seller input index, and change, and refuses when the Feline is elsewhere, the root no longer holds, or expiry has passed.",
+      "description": "Given the seller outpoint, reads every value from the node and the ord index, lays out padding, buyer asset, every preserve in sat order, the seller payment at the seller input index, and change, and refuses when the inscription is elsewhere, the root no longer holds, or expiry has passed.",
       "tags": [
         "offers"
       ],
@@ -3109,6 +3128,43 @@
           "$ref": "#/components/responses/Error"
         }
       }
+    },
+    {
+      "method": "GET",
+      "path": "/api/ordex/operations/{operationId}",
+      "operationId": "getOperation",
+      "summary": "The receipt a mutation committed under an idempotency key",
+      "description": "Lets a caller that lost a reply learn what the gateway committed under the operation id it sent, instead of repeating the mutation. Unknown ids answer 404 so a lost request is distinguishable from a lost reply.",
+      "tags": [
+        "status"
+      ],
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/OperationId"
+        }
+      ],
+      "requestBody": null,
+      "responses": {
+        "200": {
+          "description": "The committed or rejected receipt.",
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OperationReceipt"
+              }
+            }
+          }
+        },
+        "404": {
+          "$ref": "#/components/responses/NotFound"
+        },
+        "429": {
+          "$ref": "#/components/responses/RateLimited"
+        },
+        "default": {
+          "$ref": "#/components/responses/Error"
+        }
+      }
     }
   ],
   "asyncapiChannels": [
@@ -3522,7 +3578,7 @@
           "title": "a valid ITEM offer verifies and carries its hash",
           "expected": {
             "ok": true,
-            "offerTermsHash": "0f3a4504589332bc4026dbf61fb6dac64458b3e16140d55206dd53b8efcb9562"
+            "offerTermsHash": "cd8a764afed499905c183d4609778f0f26b9e77e91eee5a63e8603143eb410a2"
           }
         },
         {
@@ -3530,7 +3586,7 @@
           "title": "a changed price changes the hash",
           "expected": {
             "ok": true,
-            "offerTermsHash": "3aa9298d5474cbcbc53bbf925b74374d0701441fef9f5e12fb229681af45d105"
+            "offerTermsHash": "c86f790d3a1d5562c5530fda21ff773d82c9107ffb5b558e10456a6df9551579"
           }
         },
         {
@@ -3654,8 +3710,8 @@
           }
         },
         {
-          "id": "a Feline sat range that reaches the payment is refused",
-          "title": "a Feline sat range that reaches the payment is refused",
+          "id": "an inscription sat range that reaches the payment is refused",
+          "title": "an inscription sat range that reaches the payment is refused",
           "expected": {
             "ok": false,
             "code": "SAT_FLOW_SHORTFALL"
@@ -3678,11 +3734,11 @@
           }
         },
         {
-          "id": "acceptance without the Feline input is refused",
-          "title": "acceptance without the Feline input is refused",
+          "id": "acceptance without the inscription input is refused",
+          "title": "acceptance without the inscription input is refused",
           "expected": {
             "ok": false,
-            "code": "FELINE_OUTPOINT_MISSING"
+            "code": "ITEM_OUTPOINT_MISSING"
           }
         },
         {
@@ -3854,7 +3910,7 @@
     },
     "purchase": {
       "file": "purchase-vectors.json",
-      "count": 11,
+      "count": 17,
       "description": "Conformance vectors for completing an Ordex public ask. Each case names a transaction shape, the order terms, and the exact verdict a compatible verifier must reach. The rules verified here are stated in spec/purchase.md.",
       "version": 1,
       "vectors": [
@@ -3941,6 +3997,54 @@
         {
           "id": "fractional-value-refused",
           "title": "fractional-value-refused",
+          "expected": {
+            "ok": false,
+            "code": "INPUT_VALUE_UNKNOWN"
+          }
+        },
+        {
+          "id": "arrangement-core-native-single-dummy",
+          "title": "arrangement-core-native-single-dummy",
+          "expected": {
+            "ok": true,
+            "sharedIndex": 1
+          }
+        },
+        {
+          "id": "core-native-receiver-one-sat-short",
+          "title": "core-native-receiver-one-sat-short",
+          "expected": {
+            "ok": false,
+            "code": "SAT_FLOW_SHORTFALL"
+          }
+        },
+        {
+          "id": "nonzero-asset-offset-inside-offered-output",
+          "title": "nonzero-asset-offset-inside-offered-output",
+          "expected": {
+            "ok": true,
+            "sharedIndex": 2
+          }
+        },
+        {
+          "id": "insufficient-padding-ahead-of-offered-input",
+          "title": "insufficient-padding-ahead-of-offered-input",
+          "expected": {
+            "ok": false,
+            "code": "SAT_FLOW_SHORTFALL"
+          }
+        },
+        {
+          "id": "seller-payout-raised-above-the-ask",
+          "title": "seller-payout-raised-above-the-ask",
+          "expected": {
+            "ok": false,
+            "code": "SELLER_VALUE_MISMATCH"
+          }
+        },
+        {
+          "id": "malformed-input-entry-ahead-of-offered",
+          "title": "malformed-input-entry-ahead-of-offered",
           "expected": {
             "ok": false,
             "code": "INPUT_VALUE_UNKNOWN"
@@ -4861,24 +4965,6 @@
       ]
     },
     {
-      "code": "FELINE_OUTPOINT_DUPLICATED",
-      "verifiers": [
-        "offers.js"
-      ],
-      "reasons": [
-        "The Feline outpoint appears at more than one index."
-      ]
-    },
-    {
-      "code": "FELINE_OUTPOINT_MISSING",
-      "verifiers": [
-        "offers.js"
-      ],
-      "reasons": [
-        "No input spends the seller Feline output."
-      ]
-    },
-    {
       "code": "GIVES_INVALID",
       "verifiers": [
         "swaps.js"
@@ -5010,7 +5096,7 @@
       "reasons": [
         "Input ${i} has no readable value, so the sat range cannot be traced.",
         "The value of input ${i} could not be read, so the invariant cannot be proved.",
-        "The Feline output value could not be read, so the invariant cannot be proved.",
+        "The inscription output value could not be read, so the invariant cannot be proved.",
         "An input value could not be read, so the fee cannot be proved.",
         "The value of input ${i} could not be read, so the sat flow invariant cannot be evaluated.",
         "The value of the offered output could not be read, so the sat flow invariant cannot be evaluated."
@@ -5041,6 +5127,24 @@
       ],
       "reasons": [
         "Input ${i} was never examined against the protocol authorities."
+      ]
+    },
+    {
+      "code": "ITEM_OUTPOINT_DUPLICATED",
+      "verifiers": [
+        "offers.js"
+      ],
+      "reasons": [
+        "The inscription outpoint appears at more than one index."
+      ]
+    },
+    {
+      "code": "ITEM_OUTPOINT_MISSING",
+      "verifiers": [
+        "offers.js"
+      ],
+      "reasons": [
+        "No input spends the seller inscription output."
       ]
     },
     {
@@ -5668,7 +5772,7 @@
       ],
       "reasons": [
         "No output absorbs the start of the attached outpoint range; the attachment would be lost.",
-        "The outputs ahead of the seller payment do not absorb the whole range the Feline occupies.",
+        "The outputs ahead of the seller payment do not absorb the whole range the inscription occupies.",
         "The outputs ahead of the seller payment do not absorb the whole range the offered output occupies,"
       ]
     },
@@ -6183,6 +6287,18 @@
         {
           "level": 2,
           "title": "Writes"
+        },
+        {
+          "level": 2,
+          "title": "The protocol contract is checkable"
+        },
+        {
+          "level": 2,
+          "title": "Fees are proved, not trusted"
+        },
+        {
+          "level": 2,
+          "title": "Lost replies are recovered, never repeated"
         },
         {
           "level": 2,
