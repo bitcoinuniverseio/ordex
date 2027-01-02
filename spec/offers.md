@@ -1,7 +1,7 @@
 # Offers v1
 
 A listing lets a seller name a price and wait. An offer inverts that: a buyer
-commits funds first, and a seller who holds an eligible Feline can accept.
+commits funds first, and a seller who holds an eligible inscription can accept.
 This document is the exact contract for the three offer kinds Ordex v1.1
 carries, the funded output that holds a buyer's commitment, the acceptance
 transaction that settles it, and the recovery path that returns the funds when
@@ -22,7 +22,7 @@ they may sign and what every verifier can recheck for itself.
 
 ## The three offer kinds
 
-| Kind | Scope | An eligible Feline is one that |
+| Kind | Scope | An eligible inscription is one that |
 | --- | --- | --- |
 | `ITEM` | one exact inscription | has exactly the named inscription ID. |
 | `COLLECTION` | a whole collection | is included in the manifest the named collection root commits to. |
@@ -50,7 +50,7 @@ The terms are an object with schema `ordex.offer-terms/v1`:
 | `traitName` | string | `TRAIT` only | The exact trait name. |
 | `traitValue` | string | `TRAIT` only | The exact trait value. |
 | `criteriaHash` | string | always | SHA-256 over the exact serialized scope criteria the buyer accepted, so a verifier can recheck scope membership without trusting a description of it. |
-| `buyerReceiveScript` | string | always | Lowercase hex script the bought Feline must land in. |
+| `buyerReceiveScript` | string | always | Lowercase hex script the bought inscription must land in. |
 | `priceSats` | string | always | Exact price paid to the seller, atomic sats as a decimal string. |
 | `maxNetworkFeeSats` | string | always | The largest fee an acceptance may pay, decimal string. |
 | `expiryHeight` | integer | always | Block height after which acceptance is refused and recovery is allowed. |
@@ -115,13 +115,13 @@ proves, from its own authorities:
 - the offer output is currently unspent;
 - the offer output's committed terms hash equals the hash of the exact offer
   terms presented for acceptance;
-- the offered Feline is currently owned by the accepting seller, and its
+- the offered inscription is currently owned by the accepting seller, and its
   current outpoint is the input the acceptance names;
-- the Feline belongs to the confirmed collection root in the terms;
-- for an `ITEM` offer, the Feline is exactly the named inscription; for a
+- the inscription belongs to the confirmed collection root in the terms;
+- for an `ITEM` offer, the inscription is exactly the named inscription; for a
   `TRAIT` offer, the root, the exact trait name, and the exact trait value all
   match, with an inclusion proof;
-- the acceptance pays the buyer's receive script the exact Feline, and pays
+- the acceptance pays the buyer's receive script the exact inscription, and pays
   the seller exactly `priceSats`;
 - no output takes any other asset from the seller's input, and no output
   exists that the terms do not describe except buyer change;
@@ -142,9 +142,9 @@ an invalid one a node rejects:
 ```
 inputs                                outputs
 0..k-1  buyer padding inputs          0        merged padding, buyer payment script
-k       seller's Feline input         1        buyer asset script, = Feline postage
+k       seller's inscription input    1        buyer asset script, = inscription postage
 k+1     the offer output              2..k-1   seller preserves, one per other
-                                               asset in the Feline output's sat
+                                               asset in the inscription output's sat
                                                range, in sat order
                                       k        seller payment script, = priceSats
                                       last     buyer change, when above dust
@@ -157,14 +157,14 @@ an ask and an offer acceptance are one arrangement a wallet already
 understands. The offer output is spent by the acceptance leaf with the two
 policy signatures, at the input right after the seller's, so its sats flow
 into the seller payment, the change, and the fee, and never backwards over
-the Feline's range. The buyer signs nothing at acceptance time; the buyer
+the inscription's range. The buyer signs nothing at acceptance time; the buyer
 signed when funding the offer.
 
 Read against the stream:
 
 - Outputs `0..k-1` absorb exactly `sum(inputs 0..k)`: the padding merge, the
-  Feline postage, and every preserve's postage add up to the padding inputs
-  plus the whole Feline output value. The equality places the Feline's sat
+  inscription postage, and every preserve's postage add up to the padding inputs
+  plus the whole inscription output value. The equality places the inscription's sat
   range wholly inside output 1 and each preserved asset wholly inside its own
   output, in sat order.
 - The payment at index `k` is the first destination the offer output's sats
@@ -177,20 +177,20 @@ The rules an acceptance must satisfy, each recheckable by anyone:
 1. The offer outpoint is spent exactly once, by the acceptance leaf witness
    carrying both policy signatures against the tree that commits the terms
    hash.
-2. The seller's Feline input appears exactly once, and the seller payment
+2. The seller's inscription input appears exactly once, and the seller payment
    output sits at the same index with exactly the script and value the
    seller's signature commits to.
-3. Outputs ahead of the seller payment absorb the whole sat range the Feline
-   input occupies, so the Feline lands whole in the buyer asset output and
+3. Outputs ahead of the seller payment absorb the whole sat range the inscription
+   input occupies, so the inscription lands whole in the buyer asset output and
    never inside the payment going back to the seller. This is the same
    invariant a purchase checks, with the seller input in the offered role.
 4. The seller payment is exactly `priceSats` to the script the terms committed
    to. Not one sat more, not one sat less.
 5. The fee actually paid, `sum(inputs) - sum(outputs)`, is at or below
    `maxNetworkFeeSats`.
-6. Every other inscription or tracked asset in the seller's Feline output is
+6. Every other inscription or tracked asset in the seller's inscription output is
    preserved, in sat order, in outputs the seller owns. The buyer receives the
-   Feline and nothing else, and the seller loses the Feline and nothing else.
+   inscription and nothing else, and the seller loses the inscription and nothing else.
 7. The current height is below `expiryHeight`.
 
 The node is the final authority on signature validity and consensus rules.

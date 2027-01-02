@@ -505,30 +505,6 @@
     "remediation": "Inspect the transaction parameters and ensure compliance with FEE_SPLIT_INVALID. Verify outpoints, scriptPubKeys, and value conservation."
   },
   {
-    "code": "FELINE_OUTPOINT_DUPLICATED",
-    "verifiers": [
-      "offers"
-    ],
-    "reasons": [
-      "The Feline outpoint appears at more than one index."
-    ],
-    "category": "spent",
-    "explanation": "The Feline outpoint appears at more than one index.",
-    "remediation": "Inspect the transaction parameters and ensure compliance with FELINE_OUTPOINT_DUPLICATED. Verify outpoints, scriptPubKeys, and value conservation."
-  },
-  {
-    "code": "FELINE_OUTPOINT_MISSING",
-    "verifiers": [
-      "offers"
-    ],
-    "reasons": [
-      "No input spends the seller Feline output."
-    ],
-    "category": "structural",
-    "explanation": "No input spends the seller Feline output.",
-    "remediation": "Inspect the transaction parameters and ensure compliance with FELINE_OUTPOINT_MISSING. Verify outpoints, scriptPubKeys, and value conservation."
-  },
-  {
     "code": "GIVES_INVALID",
     "verifiers": [
       "swaps"
@@ -699,7 +675,7 @@
     "reasons": [
       "Input ${i} has no readable value, so the sat range cannot be traced.",
       "The value of input ${i} could not be read, so the invariant cannot be proved.",
-      "The Feline output value could not be read, so the invariant cannot be proved.",
+      "The inscription output value could not be read, so the invariant cannot be proved.",
       "An input value could not be read, so the fee cannot be proved.",
       "The value of input ${i} could not be read, so the sat flow invariant cannot be evaluated.",
       "The value of the offered output could not be read, so the sat flow invariant cannot be evaluated."
@@ -743,6 +719,30 @@
     "category": "structural",
     "explanation": "Input ${i} was never examined against the protocol authorities.",
     "remediation": "Inspect the transaction parameters and ensure compliance with INVENTORY_UNEXAMINED. Verify outpoints, scriptPubKeys, and value conservation."
+  },
+  {
+    "code": "ITEM_OUTPOINT_DUPLICATED",
+    "verifiers": [
+      "offers"
+    ],
+    "reasons": [
+      "The inscription outpoint appears at more than one index."
+    ],
+    "category": "spent",
+    "explanation": "The inscription outpoint appears at more than one index.",
+    "remediation": "Inspect the transaction parameters and ensure compliance with ITEM_OUTPOINT_DUPLICATED. Verify outpoints, scriptPubKeys, and value conservation."
+  },
+  {
+    "code": "ITEM_OUTPOINT_MISSING",
+    "verifiers": [
+      "offers"
+    ],
+    "reasons": [
+      "No input spends the seller inscription output."
+    ],
+    "category": "structural",
+    "explanation": "No input spends the seller inscription output.",
+    "remediation": "Inspect the transaction parameters and ensure compliance with ITEM_OUTPOINT_MISSING. Verify outpoints, scriptPubKeys, and value conservation."
   },
   {
     "code": "MAKER_OUTPOINT_MISSING",
@@ -1558,7 +1558,7 @@
     ],
     "reasons": [
       "No output absorbs the start of the attached outpoint range; the attachment would be lost.",
-      "The outputs ahead of the seller payment do not absorb the whole range the Feline occupies.",
+      "The outputs ahead of the seller payment do not absorb the whole range the inscription occupies.",
       "The outputs ahead of the seller payment do not absorb the whole range the offered output occupies,"
     ],
     "category": "structural",

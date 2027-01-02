@@ -1,7 +1,7 @@
 # Ordex Protocol Full Model-Readable Documentation
 Grounded in OpenAPI 3.1, AsyncAPI 3.0, and checked-in reference verifiers.
 
-## The Ordex gateway API - The Ordex gateway API (heading:The Ordex gateway API)
+## The Ordex gateway API - The Ordex gateway API (heading:The Ordex gateway API)
 - Source: spec/api.md
 - URL: /reference/specifications/api
 
@@ -20,7 +20,7 @@ batch purchase arrived at `1.1` without changing any `1.0` operation.
 
 ---
 
-## The Ordex gateway API - Reads (heading:Reads)
+## The Ordex gateway API - Reads (heading:Reads)
 - Source: spec/api.md
 - URL: /reference/specifications/api
 
@@ -43,7 +43,7 @@ order is live.
 
 ---
 
-## The Ordex gateway API - Paging is keyset, never offset (heading:Paging is keyset, never offset)
+## The Ordex gateway API - Paging is keyset, never offset (heading:Paging is keyset, never offset)
 - Source: spec/api.md
 - URL: /reference/specifications/api
 
@@ -70,7 +70,7 @@ one in both price directions.
 
 ---
 
-## The Ordex gateway API - Filters (heading:Filters)
+## The Ordex gateway API - Filters (heading:Filters)
 - Source: spec/api.md
 - URL: /reference/specifications/api
 
@@ -84,7 +84,7 @@ book.
 
 ---
 
-## The Ordex gateway API - Writes (heading:Writes)
+## The Ordex gateway API - Writes (heading:Writes)
 - Source: spec/api.md
 - URL: /reference/specifications/api
 
@@ -101,11 +101,11 @@ book.
 | `POST /orders/:id/preflight` | Verifies a signed purchase and asks the node whether it would accept it. |
 | `POST /orders/batch-purchase` | Composes several live asks into one transaction when every seller half can coexist. See [batch-purchase.md](batch-purchase.md). |
 | `POST /orders/batch-preflight` | Verifies a signed batch and asks the node about the exact composed bytes. |
-| `POST /offers` | Takes funded-out
+| `POST /offers` | Takes funded-output evidence 
 
 ---
 
-## The Ordex gateway API - The protocol contract is checkable (heading:The protocol contract is checkable)
+## The Ordex gateway API - The protocol contract is checkable (heading:The protocol contract is checkable)
 - Source: spec/api.md
 - URL: /reference/specifications/api
 
@@ -125,7 +125,7 @@ re-verified before it is trusted.
 
 ---
 
-## The Ordex gateway API - Fees are proved, not trusted (heading:Fees are proved, not trusted)
+## The Ordex gateway API - Fees are proved, not trusted (heading:Fees are proved, not trusted)
 - Source: spec/api.md
 - URL: /reference/specifications/api
 
@@ -140,7 +140,7 @@ zero is stated, never omitted, and never guessed.
 
 ---
 
-## The Ordex gateway API - Lost replies are recovered, never repeated (heading:Lost replies are recovered, never repeated)
+## The Ordex gateway API - Lost replies are recovered, never repeated (heading:Lost replies are recovered, never repeated)
 - Source: spec/api.md
 - URL: /reference/specifications/api
 
@@ -161,7 +161,7 @@ no public route ever requires them.
 
 ---
 
-## The Ordex gateway API - `POST /orders/:id/quote` (heading:`POST /orders/:id/quote`)
+## The Ordex gateway API - `POST /orders/:id/quote` (heading:`POST /orders/:id/quote`)
 - Source: spec/api.md
 - URL: /reference/specifications/api
 
@@ -192,7 +192,7 @@ one.
 
 ---
 
-## The Ordex gateway API - `POST /orders/:id/preflight` (heading:`POST /orders/:id/preflight`)
+## The Ordex gateway API - `POST /orders/:id/preflight` (heading:`POST /orders/:id/preflight`)
 - Source: spec/api.md
 - URL: /reference/specifications/api
 
@@ -211,7 +211,7 @@ after they have seen the node's verdict.
 
 ---
 
-## Buying several asks in one transaction - Buying several asks in one transaction (heading:Buying several asks in one transaction)
+## Buying several asks in one transaction - Buying several asks in one transaction (heading:Buying several asks in one transaction)
 - Source: spec/batch-purchase.md
 - URL: /reference/specifications/batch-purchase
 
@@ -227,7 +227,7 @@ asset apply to every ask in the batch.
 
 ---
 
-## Buying several asks in one transaction - The arrangement (heading:The arrangement)
+## Buying several asks in one transaction - The arrangement (heading:The arrangement)
 - Source: spec/batch-purchase.md
 - URL: /reference/specifications/batch-purchase
 
@@ -252,11 +252,12 @@ last buyer funding inputs              last     buyer change, when above dust
 
 where each ask is laid out as the block [two padding inputs, seller input]
 with the matching outputs [padding merge, buyer asset output] placed so that
-the buyer asset output for ask `i` sits before the seller i
+the buyer asset output for ask `i` sits before the seller input of ask `i`,
+and 
 
 ---
 
-## Buying several asks in one transaction - What Ordex refuses before composing (heading:What Ordex refuses before composing)
+## Buying several asks in one transaction - What Ordex refuses before composing (heading:What Ordex refuses before composing)
 - Source: spec/batch-purchase.md
 - URL: /reference/specifications/batch-purchase
 
@@ -271,7 +272,7 @@ the buyer asset output for ask `i` sits before the seller i
 
 ---
 
-## Buying several asks in one transaction - What Ordex refuses before handing the result over (heading:What Ordex refuses before handing the result over)
+## Buying several asks in one transaction - What Ordex refuses before handing the result over (heading:What Ordex refuses before handing the result over)
 - Source: spec/batch-purchase.md
 - URL: /reference/specifications/batch-purchase
 
@@ -287,7 +288,7 @@ occupies. A batch is also refused when:
 
 ---
 
-## Buying several asks in one transaction - No partial result (heading:No partial result)
+## Buying several asks in one transaction - No partial result (heading:No partial result)
 - Source: spec/batch-purchase.md
 - URL: /reference/specifications/batch-purchase
 
@@ -300,7 +301,7 @@ one at a time through the ordinary routes.
 
 ---
 
-## Cold signing and watch-only mode v1 - Cold signing and watch-only mode v1 (heading:Cold signing and watch-only mode v1)
+## Cold signing and watch-only mode v1 - Cold signing and watch-only mode v1 (heading:Cold signing and watch-only mode v1)
 - Source: spec/cold-signing.md
 - URL: /reference/specifications/cold-signing
 
@@ -310,7 +311,7 @@ Cold signing is a signing mode, not a product silo: every transaction surface in
 
 ---
 
-## Cold signing and watch-only mode v1 - The SignerAdapter contract (heading:The SignerAdapter contract)
+## Cold signing and watch-only mode v1 - The SignerAdapter contract (heading:The SignerAdapter contract)
 - Source: spec/cold-signing.md
 - URL: /reference/specifications/cold-signing
 
@@ -320,7 +321,7 @@ PSBT v0 and v2 are supported where wallets require them. Conversion preserves th
 
 ---
 
-## Cold signing and watch-only mode v1 - The expected transaction manifest (heading:The expected transaction manifest)
+## Cold signing and watch-only mode v1 - The expected transaction manifest (heading:The expected transaction manifest)
 - Source: spec/cold-signing.md
 - URL: /reference/specifications/cold-signing
 
@@ -328,7 +329,7 @@ Before any signing request, the flow builds a manifest: the network, one line st
 
 ---
 
-## Cold signing and watch-only mode v1 - The nine refusals (heading:The nine refusals)
+## Cold signing and watch-only mode v1 - The nine refusals (heading:The nine refusals)
 - Source: spec/cold-signing.md
 - URL: /reference/specifications/cold-signing
 
@@ -344,11 +345,11 @@ After a signed PSBT comes back, from any signer, the normalized result is compar
 8. A signature covers an input the user does not control (`SIGNATURE_ON_FOREIGN_INPUT`).
 9. An unknown critical field appeared (`UNKNOWN_CRITICAL_FIELDS`).
 
-Any difference between what was presented and what came back is a refusal, never an adaptation. The signing stepper surfaces the exact field and the human explanation, and preserves the stable code in the technical d
+Any difference between what was presented and what came back is a refusal, never an adaptation. The signing stepper surfaces the exact field and the human explanation, and preserves the stable code in the technical details.
 
 ---
 
-## Cold signing and watch-only mode v1 - The stepper (heading:The stepper)
+## Cold signing and watch-only mode v1 - The stepper (heading:The stepper)
 - Source: spec/cold-signing.md
 - URL: /reference/specifications/cold-signing
 
@@ -356,7 +357,7 @@ Build, verify, export or connect signer, sign offline, import, verify the signed
 
 ---
 
-## Cold signing and watch-only mode v1 - Watch-only profiles (heading:Watch-only profiles)
+## Cold signing and watch-only mode v1 - Watch-only profiles (heading:Watch-only profiles)
 - Source: spec/cold-signing.md
 - URL: /reference/specifications/cold-signing
 
@@ -364,7 +365,7 @@ A watch-only profile is a standard output descriptor or xpub, stored locally by 
 
 ---
 
-## Cold signing and watch-only mode v1 - Blind signing is prohibited (heading:Blind signing is prohibited)
+## Cold signing and watch-only mode v1 - Blind signing is prohibited (heading:Blind signing is prohibited)
 - Source: spec/cold-signing.md
 - URL: /reference/specifications/cold-signing
 
@@ -372,7 +373,7 @@ A signer is never asked to sign a transaction whose manifest was not shown and v
 
 ---
 
-## Collection provenance registry v1 - Collection provenance registry v1 (heading:Collection provenance registry v1)
+## Collection provenance registry v1 - Collection provenance registry v1 (heading:Collection provenance registry v1)
 - Source: spec/collection-manifest.md
 - URL: /reference/specifications/collection-manifest
 
@@ -382,7 +383,7 @@ The registry establishes cryptographic facts about who created a collection and 
 
 ---
 
-## Collection provenance registry v1 - The manifest (heading:The manifest)
+## Collection provenance registry v1 - The manifest (heading:The manifest)
 - Source: spec/collection-manifest.md
 - URL: /reference/specifications/collection-manifest
 
@@ -396,10 +397,11 @@ Rules the verifier enforces:
 2. The membership root recomputes from the member list exactly (`MEMBERSHIP_ROOT_MISMATCH`).
 3. A FIXED supply declares exactly the member count (`SUPPLY_MISMATCH`).
 4. Version 2 and later name the manifest they supersede; version 1 cannot (`PREVIOUS_DIGEST_REQUIRED`, `PREVIOUS_DIGEST_FORBIDDEN`).
+5. The si
 
 ---
 
-## Collection provenance registry v1 - Membership proofs (heading:Membership proofs)
+## Collection provenance registry v1 - Membership proofs (heading:Membership proofs)
 - Source: spec/collection-manifest.md
 - URL: /reference/specifications/collection-manifest
 
@@ -409,7 +411,7 @@ Leaves are `SHA-256(sorted-key JSON of { domain: "ordex.collection-member/v1", c
 
 ---
 
-## Collection provenance registry v1 - Publication, versioning, revocation (heading:Publication, versioning, revocation)
+## Collection provenance registry v1 - Publication, versioning, revocation (heading:Publication, versioning, revocation)
 - Source: spec/collection-manifest.md
 - URL: /reference/specifications/collection-manifest
 
@@ -419,7 +421,7 @@ Optional anchoring writes the manifest digest into an inscription or transaction
 
 ---
 
-## Collection provenance registry v1 - Verification states (heading:Verification states)
+## Collection provenance registry v1 - Verification states (heading:Verification states)
 - Source: spec/collection-manifest.md
 - URL: /reference/specifications/collection-manifest
 
@@ -427,7 +429,7 @@ DRAFT, CREATOR_SIGNED, ANCHOR_PENDING, ANCHORED, SUPERSEDED, REVOKED, SIGNATURE_
 
 ---
 
-## Collection provenance registry v1 - Compatibility (heading:Compatibility)
+## Collection provenance registry v1 - Compatibility (heading:Compatibility)
 - Source: spec/collection-manifest.md
 - URL: /reference/specifications/collection-manifest
 
@@ -435,7 +437,7 @@ Existing 1.1 collection roots (the offers Merkle root) remain readable. A determ
 
 ---
 
-## Collection provenance registry v1 - Gates (heading:Gates)
+## Collection provenance registry v1 - Gates (heading:Gates)
 - Source: spec/collection-manifest.md
 - URL: /reference/specifications/collection-manifest
 
@@ -443,7 +445,7 @@ Every displayed proof badge must be reproducible by the SDK and the reference ve
 
 ---
 
-## Counterparty heritage assets v1 - Counterparty heritage assets v1 (heading:Counterparty heritage assets v1)
+## Counterparty heritage assets v1 - Counterparty heritage assets v1 (heading:Counterparty heritage assets v1)
 - Source: spec/counterparty-utxo-asset.md
 - URL: /reference/specifications/counterparty-utxo-asset
 
@@ -453,7 +455,7 @@ The heritage market brings legacy and current Counterparty assets, including nam
 
 ---
 
-## Counterparty heritage assets v1 - Identity (heading:Identity)
+## Counterparty heritage assets v1 - Identity (heading:Identity)
 - Source: spec/counterparty-utxo-asset.md
 - URL: /reference/specifications/counterparty-utxo-asset
 
@@ -461,7 +463,7 @@ Asset identity is the authoritative numeric Counterparty asset id plus current l
 
 ---
 
-## Counterparty heritage assets v1 - The authority (heading:The authority)
+## Counterparty heritage assets v1 - The authority (heading:The authority)
 - Source: spec/counterparty-utxo-asset.md
 - URL: /reference/specifications/counterparty-utxo-asset
 
@@ -469,7 +471,7 @@ One self-hosted Counterparty Core deployment is the only production authority. A
 
 ---
 
-## Counterparty heritage assets v1 - The attachment record (heading:The attachment record)
+## Counterparty heritage assets v1 - The attachment record (heading:The attachment record)
 - Source: spec/counterparty-utxo-asset.md
 - URL: /reference/specifications/counterparty-utxo-asset
 
@@ -477,7 +479,7 @@ A record states that an exact quantity of one asset is attached to one outpoint 
 
 ---
 
-## Counterparty heritage assets v1 - Attachment follows the spend (heading:Attachment follows the spend)
+## Counterparty heritage assets v1 - Attachment follows the spend (heading:Attachment follows the spend)
 - Source: spec/counterparty-utxo-asset.md
 - URL: /reference/specifications/counterparty-utxo-asset
 
@@ -491,7 +493,7 @@ When a UTXO carrying an attachment is spent, the asset follows the input range. 
 
 ---
 
-## Counterparty heritage assets v1 - Attach and detach (heading:Attach and detach)
+## Counterparty heritage assets v1 - Attach and detach (heading:Attach and detach)
 - Source: spec/counterparty-utxo-asset.md
 - URL: /reference/specifications/counterparty-utxo-asset
 
@@ -499,7 +501,7 @@ Attachment and detachment are composed for the user, never for the service: the 
 
 ---
 
-## Counterparty heritage assets v1 - Protection everywhere (heading:Protection everywhere)
+## Counterparty heritage assets v1 - Protection everywhere (heading:Protection everywhere)
 - Source: spec/counterparty-utxo-asset.md
 - URL: /reference/specifications/counterparty-utxo-asset
 
@@ -507,7 +509,7 @@ Counterparty-attached outputs are never cardinal. SafeOps inventories, wallet se
 
 ---
 
-## Counterparty heritage assets v1 - Trading path (heading:Trading path)
+## Counterparty heritage assets v1 - Trading path (heading:Trading path)
 - Source: spec/counterparty-utxo-asset.md
 - URL: /reference/specifications/counterparty-utxo-asset
 
@@ -515,7 +517,7 @@ Listings are Ordex asks over the attached outpoint: the seller's signed input co
 
 ---
 
-## Counterparty heritage assets v1 - Readiness gates (heading:Readiness gates)
+## Counterparty heritage assets v1 - Readiness gates (heading:Readiness gates)
 - Source: spec/counterparty-utxo-asset.md
 - URL: /reference/specifications/counterparty-utxo-asset
 
@@ -523,7 +525,7 @@ The heritage surface answers `GET /api/ordex/heritage/readiness` with server rea
 
 ---
 
-## Realtime events and signed webhooks v1 - Realtime events and signed webhooks v1 (heading:Realtime events and signed webhooks v1)
+## Realtime events and signed webhooks v1 - Realtime events and signed webhooks v1 (heading:Realtime events and signed webhooks v1)
 - Source: spec/events.md
 - URL: /reference/specifications/events
 
@@ -533,7 +535,7 @@ Every public state change in an Ordex gateway becomes one immutable event envelo
 
 ---
 
-## Realtime events and signed webhooks v1 - The envelope (heading:The envelope)
+## Realtime events and signed webhooks v1 - The envelope (heading:The envelope)
 - Source: spec/events.md
 - URL: /reference/specifications/events
 
@@ -550,7 +552,7 @@ Replay order is the sort key `network:sequence:id`. It is deterministic, and con
 
 ---
 
-## Realtime events and signed webhooks v1 - Event families (heading:Event families)
+## Realtime events and signed webhooks v1 - Event families (heading:Event families)
 - Source: spec/events.md
 - URL: /reference/specifications/events
 
@@ -560,7 +562,7 @@ No private wallet data, no xpub, no address the policy does not allow, and no pr
 
 ---
 
-## Realtime events and signed webhooks v1 - Streaming (heading:Streaming)
+## Realtime events and signed webhooks v1 - Streaming (heading:Streaming)
 - Source: spec/events.md
 - URL: /reference/specifications/events
 
@@ -575,7 +577,7 @@ Publication latency target: p95 under two seconds from the authoritative databas
 
 ---
 
-## Realtime events and signed webhooks v1 - Signed webhooks (heading:Signed webhooks)
+## Realtime events and signed webhooks v1 - Signed webhooks (heading:Signed webhooks)
 - Source: spec/events.md
 - URL: /reference/specifications/events
 
@@ -587,7 +589,7 @@ Delivery is at least once with exponential backoff, bounded retries, dead-letter
 
 ---
 
-## Realtime events and signed webhooks v1 - Historical APIs (heading:Historical APIs)
+## Realtime events and signed webhooks v1 - Historical APIs (heading:Historical APIs)
 - Source: spec/events.md
 - URL: /reference/specifications/events
 
@@ -595,7 +597,7 @@ Event history, current orders, order history, public swaps, manifests, Counterpa
 
 ---
 
-## Portable orders: import, export, and OpenOrdex - Portable orders: import, export, and OpenOrdex (heading:Portable orders: import, export, and OpenOrdex)
+## Portable orders: import, export, and OpenOrdex - Portable orders: import, export, and OpenOrdex (heading:Portable orders: import, export, and OpenOrdex)
 - Source: spec/interoperability.md
 - URL: /reference/specifications/interoperability
 
@@ -607,7 +609,7 @@ a compatible OpenOrdex event must look like.
 
 ---
 
-## Portable orders: import, export, and OpenOrdex - Identity is the artifact, not the venue (heading:Identity is the artifact, not the venue)
+## Portable orders: import, export, and OpenOrdex - Identity is the artifact, not the venue (heading:Identity is the artifact, not the venue)
 - Source: spec/interoperability.md
 - URL: /reference/specifications/interoperability
 
@@ -627,7 +629,7 @@ Two consequences follow:
 
 ---
 
-## Portable orders: import, export, and OpenOrdex - Import: `POST /api/ordex/orders/import` (heading:Import: `POST /api/ordex/orders/import`)
+## Portable orders: import, export, and OpenOrdex - Import: `POST /api/ordex/orders/import` (heading:Import: `POST /api/ordex/orders/import`)
 - Source: spec/interoperability.md
 - URL: /reference/specifications/interoperability
 
@@ -644,7 +646,7 @@ itself as evidence from a venue nothing actually read.
 
 ---
 
-## Portable orders: import, export, and OpenOrdex - OpenOrdex events: `POST /api/ordex/orders/openordex-event` (heading:OpenOrdex events: `POST /api/ordex/orders/openordex-event`)
+## Portable orders: import, export, and OpenOrdex - OpenOrdex events: `POST /api/ordex/orders/openordex-event` (heading:OpenOrdex events: `POST /api/ordex/orders/openordex-event`)
 - Source: spec/interoperability.md
 - URL: /reference/specifications/interoperability
 
@@ -678,7 +680,7 @@ actually true.
 
 ---
 
-## Portable orders: import, export, and OpenOrdex - Export: the envelope and the artifact (heading:Export: the envelope and the artifact)
+## Portable orders: import, export, and OpenOrdex - Export: the envelope and the artifact (heading:Export: the envelope and the artifact)
 - Source: spec/interoperability.md
 - URL: /reference/specifications/interoperability
 
@@ -701,7 +703,7 @@ browse response can never leak every public ask to a scraper.
 
 ---
 
-## Portable orders: import, export, and OpenOrdex - What a source may never do (heading:What a source may never do)
+## Portable orders: import, export, and OpenOrdex - What a source may never do (heading:What a source may never do)
 - Source: spec/interoperability.md
 - URL: /reference/specifications/interoperability
 
@@ -712,7 +714,7 @@ listing; only the chain can say whether the listing is still real.
 
 ---
 
-## Order lifecycle - Order lifecycle (heading:Order lifecycle)
+## Order lifecycle - Order lifecycle (heading:Order lifecycle)
 - Source: spec/lifecycle.md
 - URL: /reference/specifications/lifecycle
 
@@ -723,7 +725,7 @@ transitions the validators and the reconciler make.
 
 ---
 
-## Order lifecycle - States (heading:States)
+## Order lifecycle - States (heading:States)
 - Source: spec/lifecycle.md
 - URL: /reference/specifications/lifecycle
 
@@ -740,11 +742,11 @@ transitions the validators and the reconciler make.
 | `REPLACED` | The owner of the offered output published a fresh ask for the same output and this one left the book for it. A replaced order is terminal in the same sense a withdrawn one is: the funds only ever move when the output is spent. |
 
 `MEMPOOL_CONFLICTED` and `SPENT` are deliberately separate. A mempool conflict
-can still be rep
+can still be replaced or drop
 
 ---
 
-## Order lifecycle - Actionability (heading:Actionability)
+## Order lifecycle - Actionability (heading:Actionability)
 - Source: spec/lifecycle.md
 - URL: /reference/specifications/lifecycle
 
@@ -763,7 +765,7 @@ distinction is visible rather than implied.
 
 ---
 
-## Order lifecycle - Withdrawal is discovery, not cancellation (heading:Withdrawal is discovery, not cancellation)
+## Order lifecycle - Withdrawal is discovery, not cancellation (heading:Withdrawal is discovery, not cancellation)
 - Source: spec/lifecycle.md
 - URL: /reference/specifications/lifecycle
 
@@ -774,7 +776,7 @@ describing withdrawal as cancellation.
 
 ---
 
-## Order lifecycle - The activity log (heading:The activity log)
+## Order lifecycle - The activity log (heading:The activity log)
 - Source: spec/lifecycle.md
 - URL: /reference/specifications/lifecycle
 
@@ -785,12 +787,12 @@ happened rather than a listing's current state restated after the fact.
 
 ---
 
-## Offers v1 - Offers v1 (heading:Offers v1)
+## Offers v1 - Offers v1 (heading:Offers v1)
 - Source: spec/offers.md
 - URL: /reference/specifications/offers
 
 A listing lets a seller name a price and wait. An offer inverts that: a buyer
-commits funds first, and a seller who holds an eligible Feline can accept.
+commits funds first, and a seller who holds an eligible inscription can accept.
 This document is the exact contract for the three offer kinds Ordex v1.1
 carries, the funded output that holds a buyer's commitment, the acceptance
 transaction that settles it, and the recovery path that returns the funds when
@@ -811,11 +813,11 @@ they may sign and what every verifier can recheck for itself.
 
 ---
 
-## Offers v1 - The three offer kinds (heading:The three offer kinds)
+## Offers v1 - The three offer kinds (heading:The three offer kinds)
 - Source: spec/offers.md
 - URL: /reference/specifications/offers
 
-| Kind | Scope | An eligible Feline is one that |
+| Kind | Scope | An eligible inscription is one that |
 | --- | --- | --- |
 | `ITEM` | one exact inscription | has exactly the named inscription ID. |
 | `COLLECTION` | a whole collection | is included in the manifest the named collection root commits to. |
@@ -829,7 +831,7 @@ with, and a buyer who wants the new root posts new offers.
 
 ---
 
-## Offers v1 - Offer terms (heading:Offer terms)
+## Offers v1 - Offer terms (heading:Offer terms)
 - Source: spec/offers.md
 - URL: /reference/specifications/offers
 
@@ -847,12 +849,12 @@ The terms are an object with schema `ordex.offer-terms/v1`:
 | `traitName` | string | `TRAIT` only | The exact trait name. |
 | `traitValue` | string | `TRAIT` only | The exact trait value. |
 | `criteriaHash` | string | always | SHA-256 over the exact serialized scope criteria the buyer accepted, so a verifier can recheck scope membership without trusting a description of it. |
-| `buyerReceiveScript` | string | always | Lowercase hex script the bought Feline must land in. |
-| `priceSats` | string | always | Exact price 
+| `buyerReceiveScript` | string | always | Lowercase hex script the bought inscription must land in. |
+| `priceSats` | string | always | Exact price paid to th
 
 ---
 
-## Offers v1 - The funded offer output (heading:The funded offer output)
+## Offers v1 - The funded offer output (heading:The funded offer output)
 - Source: spec/offers.md
 - URL: /reference/specifications/offers
 
@@ -890,11 +892,11 @@ makes the commitment real for the seller during the window they can accept.
 
 ### The policy signers
 
-
+The two policy keys belong to two 
 
 ---
 
-## Offers v1 - Acceptance (heading:Acceptance)
+## Offers v1 - Acceptance (heading:Acceptance)
 - Source: spec/offers.md
 - URL: /reference/specifications/offers
 
@@ -906,9 +908,9 @@ an invalid one a node rejects:
 ```
 inputs                                outputs
 0..k-1  buyer padding inputs          0        merged padding, buyer payment script
-k       seller's Feline input         1        buyer asset script, = Feline postage
+k       seller's inscription input    1        buyer asset script, = inscription postage
 k+1     the offer output              2..k-1   seller preserves, one per other
-                                               asset in the Feline output's sat
+                                               asset in the inscription output's sat
                                                range, in sat order
                                       k        seller payment script, = priceSats
                                       last     buyer change, when above dust
@@ -918,11 +920,11 @@ The seller's input sits at index `k` and signs
 `SIGHASH_SINGLE | SIGHASH_ANYONECANPAY` against the seller payment output,
 which sits at the same index `k`. That is the same half a public ask uses, so
 an ask and an offer acceptance are one arrangement a wallet already
-understands. The offer output is spent by the a
+understands. The offer output is spent by the acceptance 
 
 ---
 
-## Offers v1 - Recovery (heading:Recovery)
+## Offers v1 - Recovery (heading:Recovery)
 - Source: spec/offers.md
 - URL: /reference/specifications/offers
 
@@ -939,7 +941,7 @@ orderbook records which order the acceptance settled.
 
 ---
 
-## Offers v1 - Offer lifecycle (heading:Offer lifecycle)
+## Offers v1 - Offer lifecycle (heading:Offer lifecycle)
 - Source: spec/offers.md
 - URL: /reference/specifications/offers
 
@@ -956,11 +958,11 @@ orderbook records which order the acceptance settled.
 | `REJECTED` | The posted evidence was unusable: malformed terms, wrong network, or a root that does not exist. |
 
 An offer that ages past its freshness bound is presented as stale and cannot
-be accepted thr
+be accepted through Ordex un
 
 ---
 
-## Offers v1 - What Ordex never does (heading:What Ordex never does)
+## Offers v1 - What Ordex never does (heading:What Ordex never does)
 - Source: spec/offers.md
 - URL: /reference/specifications/offers
 
@@ -972,7 +974,7 @@ deliberate act by the party who owns the money that moves.
 
 ---
 
-## Completing a public ask - Completing a public ask (heading:Completing a public ask)
+## Completing a public ask - Completing a public ask (heading:Completing a public ask)
 - Source: spec/purchase.md
 - URL: /reference/specifications/purchase
 
@@ -983,7 +985,7 @@ seller and gives them their asset back.
 
 ---
 
-## Completing a public ask - The seller half (heading:The seller half)
+## Completing a public ask - The seller half (heading:The seller half)
 - Source: spec/purchase.md
 - URL: /reference/specifications/purchase
 
@@ -1000,7 +1002,7 @@ so a buyer may add their own outputs freely.
 
 ---
 
-## Completing a public ask - Rule one: the indexes must match (heading:Rule one: the indexes must match)
+## Completing a public ask - Rule one: the indexes must match (heading:Rule one: the indexes must match)
 - Source: spec/purchase.md
 - URL: /reference/specifications/purchase
 
@@ -1016,7 +1018,7 @@ than one index is refused: one signature would then answer for two positions.
 
 ---
 
-## Completing a public ask - Rule two: that index cannot be zero (heading:Rule two: that index cannot be zero)
+## Completing a public ask - Rule two: that index cannot be zero (heading:Rule two: that index cannot be zero)
 - Source: spec/purchase.md
 - URL: /reference/specifications/purchase
 
@@ -1045,11 +1047,11 @@ is the last sat of the offered output's range. When the left side is the
 larger, every sat of the offered output has already been paid out before the
 seller's payment begins.
 
-This hol
+This holds whatever the inscripti
 
 ---
 
-## Completing a public ask - The arrangement Ordex builds (heading:The arrangement Ordex builds)
+## Completing a public ask - The arrangement Ordex builds (heading:The arrangement Ordex builds)
 - Source: spec/purchase.md
 - URL: /reference/specifications/purchase
 
@@ -1079,7 +1081,7 @@ below dust is one nothing can ever spend.
 
 ---
 
-## Completing a public ask - What Ordex refuses (heading:What Ordex refuses)
+## Completing a public ask - What Ordex refuses (heading:What Ordex refuses)
 - Source: spec/purchase.md
 - URL: /reference/specifications/purchase
 
@@ -1104,11 +1106,12 @@ Before composing, Ordex refuses when:
 - a named padding or funding output is spent, or unknown to the node;
 - a named output carries an inscription or a rune balance, because an output
   holding an asset is not spare change;
-- the ord index has not examined a named output, because "not exam
+- the ord index has not examined a named output, because "not examined" is not
+  "carri
 
 ---
 
-## Completing a public ask - What Ordex never does (heading:What Ordex never does)
+## Completing a public ask - What Ordex never does (heading:What Ordex never does)
 - Source: spec/purchase.md
 - URL: /reference/specifications/purchase
 
@@ -1120,7 +1123,7 @@ it. Ordex never asks for a seed phrase or a private key.
 
 ---
 
-## Completing a public ask - A public ask can be raced (heading:A public ask can be raced)
+## Completing a public ask - A public ask can be raced (heading:A public ask can be raced)
 - Source: spec/purchase.md
 - URL: /reference/specifications/purchase
 
@@ -1131,7 +1134,7 @@ at the point of decision rather than describing an ask as reserved.
 
 ---
 
-## Not burning the runes a purchase spends - Not burning the runes a purchase spends (heading:Not burning the runes a purchase spends)
+## Not burning the runes a purchase spends - Not burning the runes a purchase spends (heading:Not burning the runes a purchase spends)
 - Source: spec/runes.md
 - URL: /reference/specifications/runes
 
@@ -1142,7 +1145,7 @@ destroys every rune it spent.
 
 ---
 
-## Not burning the runes a purchase spends - Where a rune balance lives (heading:Where a rune balance lives)
+## Not burning the runes a purchase spends - Where a rune balance lives (heading:Where a rune balance lives)
 - Source: spec/runes.md
 - URL: /reference/specifications/runes
 
@@ -1156,7 +1159,7 @@ safe.
 
 ---
 
-## Not burning the runes a purchase spends - The cenotaph (heading:The cenotaph)
+## Not burning the runes a purchase spends - The cenotaph (heading:The cenotaph)
 - Source: spec/runes.md
 - URL: /reference/specifications/runes
 
@@ -1176,7 +1179,7 @@ it before asking anyone to sign.
 
 ---
 
-## Not burning the runes a purchase spends - Reading the runestone (heading:Reading the runestone)
+## Not burning the runes a purchase spends - Reading the runestone (heading:Reading the runestone)
 - Source: spec/runes.md
 - URL: /reference/specifications/runes
 
@@ -1194,7 +1197,7 @@ is not.
 
 ---
 
-## Not burning the runes a purchase spends - What makes it a cenotaph (heading:What makes it a cenotaph)
+## Not burning the runes a purchase spends - What makes it a cenotaph (heading:What makes it a cenotaph)
 - Source: spec/runes.md
 - URL: /reference/specifications/runes
 
@@ -1217,11 +1220,11 @@ Two details are easy to miss and both destroy balances:
 
 - An edict may address the output **count** itself, one past the last index.
   That means split across every non-`OP_RETURN` output, and it is valid.
-- A pointer, tag 22, that addresses no
+- A pointer, tag 22, that addresses no real output is nev
 
 ---
 
-## Not burning the runes a purchase spends - The rule a client must apply (heading:The rule a client must apply)
+## Not burning the runes a purchase spends - The rule a client must apply (heading:The rule a client must apply)
 - Source: spec/runes.md
 - URL: /reference/specifications/runes
 
@@ -1247,7 +1250,7 @@ already a cenotaph, which keeps a rare safety case off the normal path.
 
 ---
 
-## Not burning the runes a purchase spends - Conformance (heading:Conformance)
+## Not burning the runes a purchase spends - Conformance (heading:Conformance)
 - Source: spec/runes.md
 - URL: /reference/specifications/runes
 
@@ -1262,7 +1265,7 @@ varint encodings.
 
 ---
 
-## SafeOps v1 - SafeOps v1 (heading:SafeOps v1)
+## SafeOps v1 - SafeOps v1 (heading:SafeOps v1)
 - Source: spec/safeops.md
 - URL: /reference/specifications/safeops
 
@@ -1272,7 +1275,7 @@ SafeOps turns planning into one executable, protocol aware operations desk: card
 
 ---
 
-## SafeOps v1 - Who does what (heading:Who does what)
+## SafeOps v1 - Who does what (heading:Who does what)
 - Source: spec/safeops.md
 - URL: /reference/specifications/safeops
 
@@ -1280,7 +1283,7 @@ The gateway composes plans and verifies signed results. The user signs every inp
 
 ---
 
-## SafeOps v1 - Inventory resolution (heading:Inventory resolution)
+## SafeOps v1 - Inventory resolution (heading:Inventory resolution)
 - Source: spec/safeops.md
 - URL: /reference/specifications/safeops
 
@@ -1294,7 +1297,7 @@ Before a plan exists, every candidate outpoint is resolved against the authoriti
 
 ---
 
-## SafeOps v1 - The plan (heading:The plan)
+## SafeOps v1 - The plan (heading:The plan)
 - Source: spec/safeops.md
 - URL: /reference/specifications/safeops
 
@@ -1304,7 +1307,7 @@ The digest is SHA-256 over the sorted-key JSON of everything except the findings
 
 ---
 
-## SafeOps v1 - Asset safety rules (heading:Asset safety rules)
+## SafeOps v1 - Asset safety rules (heading:Asset safety rules)
 - Source: spec/safeops.md
 - URL: /reference/specifications/safeops
 
@@ -1316,7 +1319,7 @@ The digest is SHA-256 over the sorted-key JSON of everything except the findings
 
 ---
 
-## SafeOps v1 - Partitioning at scale (heading:Partitioning at scale)
+## SafeOps v1 - Partitioning at scale (heading:Partitioning at scale)
 - Source: spec/safeops.md
 - URL: /reference/specifications/safeops
 
@@ -1324,7 +1327,7 @@ One logical operation may carry up to 500 asset transfers or 1,000 cardinal reci
 
 ---
 
-## SafeOps v1 - The execution shield (heading:The execution shield)
+## SafeOps v1 - The execution shield (heading:The execution shield)
 - Source: spec/safeops.md
 - URL: /reference/specifications/safeops
 
@@ -1332,7 +1335,7 @@ Immediately before every signature and again before broadcast, the desk refreshe
 
 ---
 
-## SafeOps v1 - Signed results (heading:Signed results)
+## SafeOps v1 - Signed results (heading:Signed results)
 - Source: spec/safeops.md
 - URL: /reference/specifications/safeops
 
@@ -1347,7 +1350,7 @@ Every signed PSBT is reverified after the wallet returns. Verification disagreem
 
 ---
 
-## SafeOps v1 - RBF and CPFP (heading:RBF and CPFP)
+## SafeOps v1 - RBF and CPFP (heading:RBF and CPFP)
 - Source: spec/safeops.md
 - URL: /reference/specifications/safeops
 
@@ -1357,7 +1360,7 @@ CPFP is offered only when the user controls a spendable output whose spending mo
 
 ---
 
-## SafeOps v1 - Monitoring (heading:Monitoring)
+## SafeOps v1 - Monitoring (heading:Monitoring)
 - Source: spec/safeops.md
 - URL: /reference/specifications/safeops
 
@@ -1365,7 +1368,7 @@ After the explicit broadcast, the operation is monitored for mempool admission, 
 
 ---
 
-## Atomic swap links and the OTC desk v1 - Atomic swap links and the OTC desk v1 (heading:Atomic swap links and the OTC desk v1)
+## Atomic swap links and the OTC desk v1 - Atomic swap links and the OTC desk v1 (heading:Atomic swap links and the OTC desk v1)
 - Source: spec/swaps.md
 - URL: /reference/specifications/swaps
 
@@ -1375,7 +1378,7 @@ A swap is a non-custodial, asset-for-asset exchange settled in exactly one Bitco
 
 ---
 
-## Atomic swap links and the OTC desk v1 - The two stage model (heading:The two stage model)
+## Atomic swap links and the OTC desk v1 - The two stage model (heading:The two stage model)
 - Source: spec/swaps.md
 - URL: /reference/specifications/swaps
 
@@ -1386,7 +1389,7 @@ The maker never pre-signs a transaction before the taker's inputs exist. Non-int
 
 ---
 
-## Atomic swap links and the OTC desk v1 - The intent (heading:The intent)
+## Atomic swap links and the OTC desk v1 - The intent (heading:The intent)
 - Source: spec/swaps.md
 - URL: /reference/specifications/swaps
 
@@ -1396,7 +1399,7 @@ Public intents may be indexed and streamed. Private intents are never listed, ne
 
 ---
 
-## Atomic swap links and the OTC desk v1 - Private encrypted links (heading:Private encrypted links)
+## Atomic swap links and the OTC desk v1 - Private encrypted links (heading:Private encrypted links)
 - Source: spec/swaps.md
 - URL: /reference/specifications/swaps
 
@@ -1404,7 +1407,7 @@ A private link is created client side: a random 256-bit key encrypts the intent 
 
 ---
 
-## Atomic swap links and the OTC desk v1 - The acceptance plan (heading:The acceptance plan)
+## Atomic swap links and the OTC desk v1 - The acceptance plan (heading:The acceptance plan)
 - Source: spec/swaps.md
 - URL: /reference/specifications/swaps
 
@@ -1415,11 +1418,11 @@ The builder revalidates every maker outpoint, resolves the taker's selection, or
 3. Every maker-committed outpoint is spent exactly once, by the maker side (`MAKER_OUTPOINT_MISSING`, `MAKER_OUTPOINT_REASSIGNED`, `INPUT_DUPLICATED`), and no uncommitted maker input appears (`UNEXPECTED_MAKER_INPUT`).
 4. Every required criterion is paid to the maker receive script at no less than its minimum (`CONSIDERATION_SHORTFALL`).
 5. Fee conservation holds, the maker and taker contributions sum to it, and the maker share stays inside the intent budget (`FEE_CHANGED`, `FEE_SPLIT_INVALID`, `FEE_BUDGET_EXCEEDED`).
-6. Every given asset and every taker asset is delivered through an explicit transition to the output that rece
+6. Every given asset and every taker asset is delivered through an explicit transition to the output that receives th
 
 ---
 
-## Atomic swap links and the OTC desk v1 - Lifecycle (heading:Lifecycle)
+## Atomic swap links and the OTC desk v1 - Lifecycle (heading:Lifecycle)
 - Source: spec/swaps.md
 - URL: /reference/specifications/swaps
 
@@ -1427,7 +1430,7 @@ DRAFT, LIVE, PRIVATE, MATCHING, AWAITING_MAKER_SIGNATURE, AWAITING_TAKER_SIGNATU
 
 ---
 
-## Atomic swap links and the OTC desk v1 - Settlement cohort (heading:Settlement cohort)
+## Atomic swap links and the OTC desk v1 - Settlement cohort (heading:Settlement cohort)
 - Source: spec/swaps.md
 - URL: /reference/specifications/swaps
 
@@ -1435,7 +1438,7 @@ Production settlement ships for BTC to Ordinal, Ordinal to BTC, Ordinal to Ordin
 
 ---
 
-## Atomic swap links and the OTC desk v1 - Adversarial coverage (heading:Adversarial coverage)
+## Atomic swap links and the OTC desk v1 - Adversarial coverage (heading:Adversarial coverage)
 - Source: spec/swaps.md
 - URL: /reference/specifications/swaps
 
@@ -1655,7 +1658,7 @@ POST /api/ordex/offers/{id}/withdraw (withdrawOffer): Remove an offer from disco
 - Source: spec/openapi.json
 - URL: /reference/api/#planOfferAcceptance
 
-POST /api/ordex/offers/{id}/acceptance-plan (planOfferAcceptance): State the exact acceptance arrangement for one live offer. Given the seller outpoint, reads every value from the node and the ord index, lays out padding, buyer asset, every preserve in sat order, the seller payment at the seller input index, and change, and refuses when the Feline is elsewhere, the root no longer holds, or expiry has passed.. Evidence level: Deterministic example. Tag: offers.
+POST /api/ordex/offers/{id}/acceptance-plan (planOfferAcceptance): State the exact acceptance arrangement for one live offer. Given the seller outpoint, reads every value from the node and the ord index, lays out padding, buyer asset, every preserve in sat order, the seller payment at the seller input index, and change, and refuses when the inscription is elsewhere, the root no longer holds, or expiry has passed.. Evidence level: Deterministic example. Tag: offers.
 
 ---
 
@@ -2395,22 +2398,6 @@ The maker and taker contributions must equal the declared fee. Category: structu
 
 ---
 
-## Refusal: FELINE_OUTPOINT_DUPLICATED (refusal:FELINE_OUTPOINT_DUPLICATED)
-- Source: verifier/offers.js
-- URL: /reference/refusal-codes/#FELINE_OUTPOINT_DUPLICATED
-
-The Feline outpoint appears at more than one index. Category: spent. Remediation: Inspect the transaction parameters and ensure compliance with FELINE_OUTPOINT_DUPLICATED. Verify outpoints, scriptPubKeys, and value conservation.
-
----
-
-## Refusal: FELINE_OUTPOINT_MISSING (refusal:FELINE_OUTPOINT_MISSING)
-- Source: verifier/offers.js
-- URL: /reference/refusal-codes/#FELINE_OUTPOINT_MISSING
-
-No input spends the seller Feline output. Category: structural. Remediation: Inspect the transaction parameters and ensure compliance with FELINE_OUTPOINT_MISSING. Verify outpoints, scriptPubKeys, and value conservation.
-
----
-
 ## Refusal: GIVES_INVALID (refusal:GIVES_INVALID)
 - Source: verifier/swaps.js
 - URL: /reference/refusal-codes/#GIVES_INVALID
@@ -2544,6 +2531,22 @@ The acceptance plan was not built from this intent. Category: structural. Remedi
 - URL: /reference/refusal-codes/#INVENTORY_UNEXAMINED
 
 Input ${i} was never examined against the protocol authorities. Category: structural. Remediation: Inspect the transaction parameters and ensure compliance with INVENTORY_UNEXAMINED. Verify outpoints, scriptPubKeys, and value conservation.
+
+---
+
+## Refusal: ITEM_OUTPOINT_DUPLICATED (refusal:ITEM_OUTPOINT_DUPLICATED)
+- Source: verifier/offers.js
+- URL: /reference/refusal-codes/#ITEM_OUTPOINT_DUPLICATED
+
+The inscription outpoint appears at more than one index. Category: spent. Remediation: Inspect the transaction parameters and ensure compliance with ITEM_OUTPOINT_DUPLICATED. Verify outpoints, scriptPubKeys, and value conservation.
+
+---
+
+## Refusal: ITEM_OUTPOINT_MISSING (refusal:ITEM_OUTPOINT_MISSING)
+- Source: verifier/offers.js
+- URL: /reference/refusal-codes/#ITEM_OUTPOINT_MISSING
+
+No input spends the seller inscription output. Category: structural. Remediation: Inspect the transaction parameters and ensure compliance with ITEM_OUTPOINT_MISSING. Verify outpoints, scriptPubKeys, and value conservation.
 
 ---
 

@@ -495,7 +495,7 @@ export interface paths {
         put?: never;
         /**
          * State the exact acceptance arrangement for one live offer
-         * @description Given the seller outpoint, reads every value from the node and the ord index, lays out padding, buyer asset, every preserve in sat order, the seller payment at the seller input index, and change, and refuses when the Feline is elsewhere, the root no longer holds, or expiry has passed.
+         * @description Given the seller outpoint, reads every value from the node and the ord index, lays out padding, buyer asset, every preserve in sat order, the seller payment at the seller input index, and change, and refuses when the inscription is elsewhere, the root no longer holds, or expiry has passed.
          */
         post: operations["planOfferAcceptance"];
         delete?: never;
@@ -1838,7 +1838,7 @@ export interface components {
             };
         };
         /**
-         * @description What an offer binds to. ITEM names one exact inscription; COLLECTION names every Feline included in the committed root; TRAIT names one exact trait name and value inside that root.
+         * @description What an offer binds to. ITEM names one exact inscription; COLLECTION names every inscription included in the committed root; TRAIT names one exact trait name and value inside that root.
          * @enum {string}
          */
         OfferKind: "ITEM" | "COLLECTION" | "TRAIT";
@@ -1869,7 +1869,7 @@ export interface components {
             traitValue?: string;
             /** @description SHA-256 over the exact serialized scope criteria the buyer accepted, so a verifier can recheck scope membership without trusting a description of it. */
             criteriaHash: string;
-            /** @description Lowercase hex script the bought Feline must land in. */
+            /** @description Lowercase hex script the bought inscription must land in. */
             buyerReceiveScriptHex: string;
             /** @description Exact price paid to the accepting seller. */
             priceSats: components["schemas"]["AtomicSats"];
@@ -1942,15 +1942,15 @@ export interface components {
             funding: components["schemas"]["OfferFunding"];
         };
         OfferAcceptancePlanRequest: {
-            /** @description The output the accepting seller will spend to deliver the Feline. */
-            sellerFelineOutpoint: components["schemas"]["Outpoint"];
+            /** @description The output the accepting seller will spend to deliver the inscription. */
+            sellerItemOutpoint: components["schemas"]["Outpoint"];
             /** @description The script the seller payment output must carry, committed by the seller signature. */
             sellerPaymentScriptHex: string;
         };
         OfferAcceptancePlan: {
             /** @description The offer this plan settles. */
             offerId: string;
-            /** @description Where the Feline input sits, and with it the seller payment. */
+            /** @description Where the inscription input sits, and with it the seller payment. */
             sellerInputIndex: number;
             /** @description Where the funded offer output sits. */
             offerInputIndex: number;
@@ -1962,7 +1962,7 @@ export interface components {
                 vout: number;
                 valueSats: components["schemas"]["AtomicSats"];
                 /** @enum {string} */
-                role: "PADDING" | "OFFER" | "SELLER_FELINE";
+                role: "PADDING" | "OFFER" | "SELLER_ITEM";
             }[];
             /** @description Every output in transaction order: padding merge, buyer asset, seller preserves in sat order, seller payment at the seller input index, buyer change last. */
             outputs: {
@@ -2015,7 +2015,7 @@ export interface components {
         BatchPurchaseRequest: {
             /** @description The live asks to settle in one transaction, in the order the buyer reviewed them. */
             orderIds: string[];
-            /** @description Where every purchased Feline lands, one output per ask. */
+            /** @description Where every purchased inscription lands, one output per ask. */
             assetReceiveAddress: string;
             /** @description Where padding merges and change return to the buyer. */
             paymentAddress: string;

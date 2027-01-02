@@ -90,6 +90,42 @@
       "nostr": {
         "ingestion": {},
         "note": "example-string"
+      },
+      "protocolVersion": "example-string",
+      "version": "example-string",
+      "network": "mainnet",
+      "capabilities": {
+        "browse": true,
+        "createListing": true,
+        "withdraw": true,
+        "replace": true,
+        "purchase": true,
+        "batchPurchase": true,
+        "fundedOffers": true,
+        "offerAcceptance": true,
+        "operationReceipts": true
+      },
+      "prerequisites": {},
+      "feePolicy": {
+        "destinations": [
+          {
+            "role": "MARKETPLACE_FEE",
+            "scriptHex": "example-string"
+          }
+        ],
+        "basis": "ADDED_TO_BUYER_COST",
+        "note": "example-string"
+      },
+      "implementation": {
+        "name": "example-string",
+        "revision": {}
+      },
+      "operationReceipts": {
+        "header": {},
+        "route": {},
+        "operations": [
+          "PUBLISH_ASK"
+        ]
       }
     },
     "responses": {
@@ -1141,7 +1177,18 @@
     "tag": "selling",
     "isWrite": true,
     "authorityLevel": "Deterministic example",
-    "parameters": [],
+    "parameters": [
+      {
+        "name": "idempotency-key",
+        "in": "header",
+        "required": false,
+        "description": "The caller's operation id for this mutation. The gateway commits the order change and a receipt under this id in one transaction; the same id with the same request replays the receipt, the same id with a different request is a 409, and the receipt is readable at `GET /operations/{operationId}`.",
+        "schema": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+        }
+      }
+    ],
     "requestBodySchema": {
       "$ref": "#/components/schemas/PublishAskRequest"
     },
@@ -1256,6 +1303,9 @@
       "400": {
         "$ref": "#/components/responses/BadRequest"
       },
+      "409": {
+        "description": "The operation id was already used for a different request, or the replacement conflicts with the book."
+      },
       "429": {
         "$ref": "#/components/responses/RateLimited"
       },
@@ -1331,6 +1381,16 @@
         "description": "The order id.",
         "schema": {
           "type": "string"
+        }
+      },
+      {
+        "name": "idempotency-key",
+        "in": "header",
+        "required": false,
+        "description": "The caller's operation id for this mutation. The gateway commits the order change and a receipt under this id in one transaction; the same id with the same request replays the receipt, the same id with a different request is a 409, and the receipt is readable at `GET /operations/{operationId}`.",
+        "schema": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._:-]{1,128}$"
         }
       }
     ],
@@ -1452,6 +1512,9 @@
       },
       "404": {
         "$ref": "#/components/responses/NotFound"
+      },
+      "409": {
+        "description": "The operation id was already used for a different request, or the replacement conflicts with the book."
       },
       "429": {
         "$ref": "#/components/responses/RateLimited"
@@ -1885,7 +1948,21 @@
         "blockHash": "example-string"
       },
       "observedAt": "2026-09-02T16:00:00Z",
-      "expiresAt": "2026-09-02T16:00:00Z"
+      "expiresAt": "2026-09-02T16:00:00Z",
+      "feePolicy": {
+        "version": "example-string",
+        "marketplaceFeeBps": "example-string",
+        "creatorRoyaltyBps": "example-string"
+      },
+      "feeOutputs": [
+        {
+          "role": "MARKETPLACE_FEE",
+          "outputIndex": 10000,
+          "scriptHex": "example-string",
+          "valueSats": "example-string",
+          "policyVersion": "example-string"
+        }
+      ]
     },
     "responses": {
       "201": {
@@ -1993,6 +2070,16 @@
         "description": "The order id.",
         "schema": {
           "type": "string"
+        }
+      },
+      {
+        "name": "idempotency-key",
+        "in": "header",
+        "required": false,
+        "description": "The caller's operation id for this mutation. The gateway commits the order change and a receipt under this id in one transaction; the same id with the same request replays the receipt, the same id with a different request is a 409, and the receipt is readable at `GET /operations/{operationId}`.",
+        "schema": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._:-]{1,128}$"
         }
       }
     ],
@@ -2123,6 +2210,9 @@
       "404": {
         "$ref": "#/components/responses/NotFound"
       },
+      "409": {
+        "description": "The operation id was already used for a different request, or the replacement conflicts with the book."
+      },
       "429": {
         "$ref": "#/components/responses/RateLimited"
       },
@@ -2173,14 +2263,57 @@
           "sellerInputIndex": 10000,
           "sellerPaymentOutputIndex": 10000,
           "buyerAssetOutputIndex": 10000,
-          "priceSats": {}
+          "priceSats": {},
+          "paddingMergeOutputIndex": 10000,
+          "assetValueSats": {},
+          "sellerPaymentScriptHex": "example-string",
+          "assetOutpoint": {
+            "txid": "a0b1c2d3e4f5061728394a5b6c7d8e9f0123456789abcdef0123456789abcdef",
+            "vout": 10000
+          }
         }
       ],
       "totals": {
         "totalBuyerCostSats": {},
-        "networkFeeSats": "example-string"
+        "networkFeeSats": "example-string",
+        "totalPriceSats": "example-string",
+        "paddingSats": "example-string",
+        "changeSats": "example-string"
       },
-      "expiresAt": "2026-09-02T16:00:00Z"
+      "expiresAt": "2026-09-02T16:00:00Z",
+      "batchId": "example-string",
+      "network": "mainnet",
+      "feePolicy": {
+        "version": "example-string",
+        "marketplaceFeeBps": "example-string",
+        "creatorRoyaltyBps": "example-string"
+      },
+      "feeOutputs": [
+        {
+          "role": "MARKETPLACE_FEE",
+          "outputIndex": 10000,
+          "scriptHex": "example-string",
+          "valueSats": "example-string",
+          "policyVersion": "example-string"
+        }
+      ],
+      "inputOutpoints": [
+        {
+          "txid": "a0b1c2d3e4f5061728394a5b6c7d8e9f0123456789abcdef0123456789abcdef",
+          "vout": 10000
+        }
+      ],
+      "outputScriptsHex": [
+        "example-string"
+      ],
+      "outputValuesSats": [
+        "example-string"
+      ],
+      "checkpoint": {
+        "heightAtomic": "example-string",
+        "blockHash": "example-string"
+      },
+      "observedAt": "2026-09-02T16:00:00Z"
     },
     "responses": {
       "201": {
@@ -2231,7 +2364,10 @@
     "requestExample": {
       "batchId": "example-string",
       "signedPsbt": "example-string",
-      "finalTxHex": "example-string"
+      "finalTxHex": "example-string",
+      "orderIds": [
+        "example-string"
+      ]
     },
     "responseExample": {
       "allowed": true,
@@ -2247,7 +2383,8 @@
         }
       ],
       "nodeAcceptance": {},
-      "checkedAt": "2026-09-02T16:00:00Z"
+      "checkedAt": "2026-09-02T16:00:00Z",
+      "batchId": {}
     },
     "responses": {
       "201": {
@@ -2825,7 +2962,7 @@
     "method": "POST",
     "path": "/api/ordex/offers/{id}/acceptance-plan",
     "summary": "State the exact acceptance arrangement for one live offer",
-    "description": "Given the seller outpoint, reads every value from the node and the ord index, lays out padding, buyer asset, every preserve in sat order, the seller payment at the seller input index, and change, and refuses when the Feline is elsewhere, the root no longer holds, or expiry has passed.",
+    "description": "Given the seller outpoint, reads every value from the node and the ord index, lays out padding, buyer asset, every preserve in sat order, the seller payment at the seller input index, and change, and refuses when the inscription is elsewhere, the root no longer holds, or expiry has passed.",
     "tag": "offers",
     "isWrite": true,
     "authorityLevel": "Deterministic example",
@@ -2844,7 +2981,7 @@
       "$ref": "#/components/schemas/OfferAcceptancePlanRequest"
     },
     "requestExample": {
-      "sellerFelineOutpoint": {},
+      "sellerItemOutpoint": {},
       "sellerPaymentScriptHex": "example-string"
     },
     "responseExample": {
@@ -6473,5 +6610,66 @@
       }
     },
     "jsonPointer": "/paths~1api~1ordex~1signing~1verify/post"
+  },
+  {
+    "operationId": "getOperation",
+    "method": "GET",
+    "path": "/api/ordex/operations/{operationId}",
+    "summary": "The receipt a mutation committed under an idempotency key",
+    "description": "Lets a caller that lost a reply learn what the gateway committed under the operation id it sent, instead of repeating the mutation. Unknown ids answer 404 so a lost request is distinguishable from a lost reply.",
+    "tag": "status",
+    "isWrite": false,
+    "authorityLevel": "Deterministic example",
+    "parameters": [
+      {
+        "name": "operationId",
+        "in": "path",
+        "required": true,
+        "description": "",
+        "schema": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+        }
+      }
+    ],
+    "requestBodySchema": null,
+    "requestExample": null,
+    "responseExample": {
+      "operationId": "example-string",
+      "operation": "PUBLISH_ASK",
+      "network": "mainnet",
+      "requestFingerprint": "a0b1c2d3e4f5061728394a5b6c7d8e9f0123456789abcdef0123456789abcdef",
+      "status": "COMMITTED",
+      "resourceId": {},
+      "receipt": {},
+      "rejection": {
+        "status": 10000,
+        "code": "example-string",
+        "message": "example-string"
+      },
+      "createdAt": "2026-09-02T16:00:00Z"
+    },
+    "responses": {
+      "200": {
+        "description": "The committed or rejected receipt.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/OperationReceipt"
+            }
+          }
+        }
+      },
+      "404": {
+        "$ref": "#/components/responses/NotFound"
+      },
+      "429": {
+        "$ref": "#/components/responses/RateLimited"
+      },
+      "default": {
+        "$ref": "#/components/responses/Error"
+      }
+    },
+    "jsonPointer": "/paths~1api~1ordex~1operations~1{operationId}/get"
   }
 ]

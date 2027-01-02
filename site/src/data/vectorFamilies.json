@@ -1642,7 +1642,7 @@
             "protocolVersion": "1.1",
             "network": "signet",
             "offerKind": "ITEM",
-            "collectionId": "forked-felines",
+            "collectionId": "sample-collection",
             "collectionRoot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
             "itemInscriptionId": "c0ffee0000000000000000000000000000000000000000000000000000000000i0",
             "criteriaHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
@@ -1654,12 +1654,12 @@
           },
           "expected": {
             "ok": true,
-            "offerTermsHash": "0f3a4504589332bc4026dbf61fb6dac64458b3e16140d55206dd53b8efcb9562"
+            "offerTermsHash": "cd8a764afed499905c183d4609778f0f26b9e77e91eee5a63e8603143eb410a2"
           }
         },
         "expected": {
           "ok": true,
-          "offerTermsHash": "0f3a4504589332bc4026dbf61fb6dac64458b3e16140d55206dd53b8efcb9562"
+          "offerTermsHash": "cd8a764afed499905c183d4609778f0f26b9e77e91eee5a63e8603143eb410a2"
         },
         "order": null,
         "transaction": null
@@ -1677,7 +1677,7 @@
             "protocolVersion": "1.1",
             "network": "signet",
             "offerKind": "ITEM",
-            "collectionId": "forked-felines",
+            "collectionId": "sample-collection",
             "collectionRoot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
             "itemInscriptionId": "c0ffee0000000000000000000000000000000000000000000000000000000000i0",
             "criteriaHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
@@ -1689,12 +1689,12 @@
           },
           "expected": {
             "ok": true,
-            "offerTermsHash": "3aa9298d5474cbcbc53bbf925b74374d0701441fef9f5e12fb229681af45d105"
+            "offerTermsHash": "c86f790d3a1d5562c5530fda21ff773d82c9107ffb5b558e10456a6df9551579"
           }
         },
         "expected": {
           "ok": true,
-          "offerTermsHash": "3aa9298d5474cbcbc53bbf925b74374d0701441fef9f5e12fb229681af45d105"
+          "offerTermsHash": "c86f790d3a1d5562c5530fda21ff773d82c9107ffb5b558e10456a6df9551579"
         },
         "order": null,
         "transaction": null
@@ -1712,7 +1712,7 @@
             "protocolVersion": "1.1",
             "network": "signet",
             "offerKind": "ITEM",
-            "collectionId": "forked-felines",
+            "collectionId": "sample-collection",
             "collectionRoot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
             "itemInscriptionId": "c0ffee0000000000000000000000000000000000000000000000000000000000i0",
             "criteriaHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
@@ -1748,7 +1748,7 @@
             "protocolVersion": "1.1",
             "network": "signet",
             "offerKind": "ITEM",
-            "collectionId": "forked-felines",
+            "collectionId": "sample-collection",
             "collectionRoot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
             "itemInscriptionId": "c0ffee0000000000000000000000000000000000000000000000000000000000i0",
             "criteriaHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
@@ -1783,7 +1783,7 @@
             "protocolVersion": "1.0",
             "network": "signet",
             "offerKind": "ITEM",
-            "collectionId": "forked-felines",
+            "collectionId": "sample-collection",
             "collectionRoot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
             "itemInscriptionId": "c0ffee0000000000000000000000000000000000000000000000000000000000i0",
             "criteriaHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
@@ -1818,7 +1818,7 @@
             "protocolVersion": "1.1",
             "network": "signet",
             "offerKind": "ITEM",
-            "collectionId": "forked-felines",
+            "collectionId": "sample-collection",
             "collectionRoot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
             "criteriaHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
             "buyerReceiveScriptHex": "5120cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -1852,7 +1852,7 @@
             "protocolVersion": "1.1",
             "network": "signet",
             "offerKind": "TRAIT",
-            "collectionId": "forked-felines",
+            "collectionId": "sample-collection",
             "collectionRoot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
             "criteriaHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
             "buyerReceiveScriptHex": "5120cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
@@ -1887,7 +1887,7 @@
             "protocolVersion": "1.1",
             "network": "signet",
             "offerKind": "COLLECTION",
-            "collectionId": "forked-felines",
+            "collectionId": "sample-collection",
             "collectionRoot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
             "itemInscriptionId": "c0ffee0000000000000000000000000000000000000000000000000000000000i0",
             "criteriaHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
@@ -1923,7 +1923,7 @@
             "protocolVersion": "1.1",
             "network": "signet",
             "offerKind": "ITEM",
-            "collectionId": "forked-felines",
+            "collectionId": "sample-collection",
             "collectionRoot": "ZZ",
             "itemInscriptionId": "c0ffee0000000000000000000000000000000000000000000000000000000000i0",
             "criteriaHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
@@ -1958,7 +1958,7 @@
             "protocolVersion": "1.1",
             "network": "signet",
             "offerKind": "ITEM",
-            "collectionId": "forked-felines",
+            "collectionId": "sample-collection",
             "collectionRoot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
             "itemInscriptionId": "c0ffee0000000000000000000000000000000000000000000000000000000000i0",
             "criteriaHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
@@ -1993,7 +1993,7 @@
             "protocolVersion": "1.1",
             "network": "signet",
             "offerKind": "ITEM",
-            "collectionId": "forked-felines",
+            "collectionId": "sample-collection",
             "collectionRoot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
             "itemInscriptionId": "c0ffee0000000000000000000000000000000000000000000000000000000000i0",
             "criteriaHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
@@ -2028,7 +2028,7 @@
             "protocolVersion": "1.1",
             "network": "signet",
             "offerKind": "ITEM",
-            "collectionId": "forked-felines",
+            "collectionId": "sample-collection",
             "collectionRoot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
             "itemInscriptionId": "c0ffee0000000000000000000000000000000000000000000000000000000000i0",
             "criteriaHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
@@ -2100,18 +2100,18 @@
               }
             ],
             "policySignatureCount": 2,
-            "acceptanceLeafScriptHex": "200f3a4504589332bc4026dbf61fb6dac64458b3e16140d55206dd53b8efcb95627520ababababababababababababababababababababababababababababababababac20efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefac5287"
+            "acceptanceLeafScriptHex": "20cd8a764afed499905c183d4609778f0f26b9e77e91eee5a63e8603143eb410a27520ababababababababababababababababababababababababababababababababac20efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefac5287"
           },
           "offer": {
             "offerOutpoint": {
               "txid": "1111111111111111111111111111111111111111111111111111111111111111",
               "vout": 1
             },
-            "felineOutpoint": {
+            "itemOutpoint": {
               "txid": "2222222222222222222222222222222222222222222222222222222222222222",
               "vout": 0
             },
-            "offerTermsHash": "0f3a4504589332bc4026dbf61fb6dac64458b3e16140d55206dd53b8efcb9562",
+            "offerTermsHash": "cd8a764afed499905c183d4609778f0f26b9e77e91eee5a63e8603143eb410a2",
             "sellerPaymentScriptHex": "51203333333333333333333333333333333333333333333333333333333333333333",
             "priceSats": "90000",
             "maxNetworkFeeSats": "1000",
@@ -2181,18 +2181,18 @@
               }
             ],
             "policySignatureCount": 1,
-            "acceptanceLeafScriptHex": "200f3a4504589332bc4026dbf61fb6dac64458b3e16140d55206dd53b8efcb95627520ababababababababababababababababababababababababababababababababac20efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefac5287"
+            "acceptanceLeafScriptHex": "20cd8a764afed499905c183d4609778f0f26b9e77e91eee5a63e8603143eb410a27520ababababababababababababababababababababababababababababababababac20efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefac5287"
           },
           "offer": {
             "offerOutpoint": {
               "txid": "1111111111111111111111111111111111111111111111111111111111111111",
               "vout": 1
             },
-            "felineOutpoint": {
+            "itemOutpoint": {
               "txid": "2222222222222222222222222222222222222222222222222222222222222222",
               "vout": 0
             },
-            "offerTermsHash": "0f3a4504589332bc4026dbf61fb6dac64458b3e16140d55206dd53b8efcb9562",
+            "offerTermsHash": "cd8a764afed499905c183d4609778f0f26b9e77e91eee5a63e8603143eb410a2",
             "sellerPaymentScriptHex": "51203333333333333333333333333333333333333333333333333333333333333333",
             "priceSats": "90000",
             "maxNetworkFeeSats": "1000",
@@ -2269,11 +2269,11 @@
               "txid": "1111111111111111111111111111111111111111111111111111111111111111",
               "vout": 1
             },
-            "felineOutpoint": {
+            "itemOutpoint": {
               "txid": "2222222222222222222222222222222222222222222222222222222222222222",
               "vout": 0
             },
-            "offerTermsHash": "0f3a4504589332bc4026dbf61fb6dac64458b3e16140d55206dd53b8efcb9562",
+            "offerTermsHash": "cd8a764afed499905c183d4609778f0f26b9e77e91eee5a63e8603143eb410a2",
             "sellerPaymentScriptHex": "51203333333333333333333333333333333333333333333333333333333333333333",
             "priceSats": "90000",
             "maxNetworkFeeSats": "1000",
@@ -2343,18 +2343,18 @@
               }
             ],
             "policySignatureCount": 2,
-            "acceptanceLeafScriptHex": "200f3a4504589332bc4026dbf61fb6dac64458b3e16140d55206dd53b8efcb95627520ababababababababababababababababababababababababababababababababac20efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefac5287"
+            "acceptanceLeafScriptHex": "20cd8a764afed499905c183d4609778f0f26b9e77e91eee5a63e8603143eb410a27520ababababababababababababababababababababababababababababababababac20efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefac5287"
           },
           "offer": {
             "offerOutpoint": {
               "txid": "1111111111111111111111111111111111111111111111111111111111111111",
               "vout": 1
             },
-            "felineOutpoint": {
+            "itemOutpoint": {
               "txid": "2222222222222222222222222222222222222222222222222222222222222222",
               "vout": 0
             },
-            "offerTermsHash": "0f3a4504589332bc4026dbf61fb6dac64458b3e16140d55206dd53b8efcb9562",
+            "offerTermsHash": "cd8a764afed499905c183d4609778f0f26b9e77e91eee5a63e8603143eb410a2",
             "sellerPaymentScriptHex": "51203333333333333333333333333333333333333333333333333333333333333333",
             "priceSats": "90000",
             "maxNetworkFeeSats": "1000",
@@ -2424,18 +2424,18 @@
               }
             ],
             "policySignatureCount": 2,
-            "acceptanceLeafScriptHex": "200f3a4504589332bc4026dbf61fb6dac64458b3e16140d55206dd53b8efcb95627520ababababababababababababababababababababababababababababababababac20efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefac5287"
+            "acceptanceLeafScriptHex": "20cd8a764afed499905c183d4609778f0f26b9e77e91eee5a63e8603143eb410a27520ababababababababababababababababababababababababababababababababac20efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefac5287"
           },
           "offer": {
             "offerOutpoint": {
               "txid": "1111111111111111111111111111111111111111111111111111111111111111",
               "vout": 1
             },
-            "felineOutpoint": {
+            "itemOutpoint": {
               "txid": "2222222222222222222222222222222222222222222222222222222222222222",
               "vout": 0
             },
-            "offerTermsHash": "0f3a4504589332bc4026dbf61fb6dac64458b3e16140d55206dd53b8efcb9562",
+            "offerTermsHash": "cd8a764afed499905c183d4609778f0f26b9e77e91eee5a63e8603143eb410a2",
             "sellerPaymentScriptHex": "51203333333333333333333333333333333333333333333333333333333333333333",
             "priceSats": "90000",
             "maxNetworkFeeSats": "1000",
@@ -2457,11 +2457,11 @@
       },
       {
         "family": "offer",
-        "id": "a Feline sat range that reaches the payment is refused",
-        "title": "a Feline sat range that reaches the payment is refused",
+        "id": "an inscription sat range that reaches the payment is refused",
+        "title": "an inscription sat range that reaches the payment is refused",
         "description": "",
         "input": {
-          "name": "a Feline sat range that reaches the payment is refused",
+          "name": "an inscription sat range that reaches the payment is refused",
           "kind": "acceptance",
           "acceptance": {
             "inputs": [
@@ -2505,18 +2505,18 @@
               }
             ],
             "policySignatureCount": 2,
-            "acceptanceLeafScriptHex": "200f3a4504589332bc4026dbf61fb6dac64458b3e16140d55206dd53b8efcb95627520ababababababababababababababababababababababababababababababababac20efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefac5287"
+            "acceptanceLeafScriptHex": "20cd8a764afed499905c183d4609778f0f26b9e77e91eee5a63e8603143eb410a27520ababababababababababababababababababababababababababababababababac20efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefac5287"
           },
           "offer": {
             "offerOutpoint": {
               "txid": "1111111111111111111111111111111111111111111111111111111111111111",
               "vout": 1
             },
-            "felineOutpoint": {
+            "itemOutpoint": {
               "txid": "2222222222222222222222222222222222222222222222222222222222222222",
               "vout": 0
             },
-            "offerTermsHash": "0f3a4504589332bc4026dbf61fb6dac64458b3e16140d55206dd53b8efcb9562",
+            "offerTermsHash": "cd8a764afed499905c183d4609778f0f26b9e77e91eee5a63e8603143eb410a2",
             "sellerPaymentScriptHex": "51203333333333333333333333333333333333333333333333333333333333333333",
             "priceSats": "90000",
             "maxNetworkFeeSats": "1000",
@@ -2586,18 +2586,18 @@
               }
             ],
             "policySignatureCount": 2,
-            "acceptanceLeafScriptHex": "200f3a4504589332bc4026dbf61fb6dac64458b3e16140d55206dd53b8efcb95627520ababababababababababababababababababababababababababababababababac20efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefac5287"
+            "acceptanceLeafScriptHex": "20cd8a764afed499905c183d4609778f0f26b9e77e91eee5a63e8603143eb410a27520ababababababababababababababababababababababababababababababababac20efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefac5287"
           },
           "offer": {
             "offerOutpoint": {
               "txid": "1111111111111111111111111111111111111111111111111111111111111111",
               "vout": 1
             },
-            "felineOutpoint": {
+            "itemOutpoint": {
               "txid": "2222222222222222222222222222222222222222222222222222222222222222",
               "vout": 0
             },
-            "offerTermsHash": "0f3a4504589332bc4026dbf61fb6dac64458b3e16140d55206dd53b8efcb9562",
+            "offerTermsHash": "cd8a764afed499905c183d4609778f0f26b9e77e91eee5a63e8603143eb410a2",
             "sellerPaymentScriptHex": "51203333333333333333333333333333333333333333333333333333333333333333",
             "priceSats": "90000",
             "maxNetworkFeeSats": "1000",
@@ -2667,18 +2667,18 @@
               }
             ],
             "policySignatureCount": 2,
-            "acceptanceLeafScriptHex": "200f3a4504589332bc4026dbf61fb6dac64458b3e16140d55206dd53b8efcb95627520ababababababababababababababababababababababababababababababababac20efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefac5287"
+            "acceptanceLeafScriptHex": "20cd8a764afed499905c183d4609778f0f26b9e77e91eee5a63e8603143eb410a27520ababababababababababababababababababababababababababababababababac20efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefac5287"
           },
           "offer": {
             "offerOutpoint": {
               "txid": "1111111111111111111111111111111111111111111111111111111111111111",
               "vout": 1
             },
-            "felineOutpoint": {
+            "itemOutpoint": {
               "txid": "2222222222222222222222222222222222222222222222222222222222222222",
               "vout": 0
             },
-            "offerTermsHash": "0f3a4504589332bc4026dbf61fb6dac64458b3e16140d55206dd53b8efcb9562",
+            "offerTermsHash": "cd8a764afed499905c183d4609778f0f26b9e77e91eee5a63e8603143eb410a2",
             "sellerPaymentScriptHex": "51203333333333333333333333333333333333333333333333333333333333333333",
             "priceSats": "90000",
             "maxNetworkFeeSats": "1000",
@@ -2700,11 +2700,11 @@
       },
       {
         "family": "offer",
-        "id": "acceptance without the Feline input is refused",
-        "title": "acceptance without the Feline input is refused",
+        "id": "acceptance without the inscription input is refused",
+        "title": "acceptance without the inscription input is refused",
         "description": "",
         "input": {
-          "name": "acceptance without the Feline input is refused",
+          "name": "acceptance without the inscription input is refused",
           "kind": "acceptance",
           "acceptance": {
             "inputs": [
@@ -2743,18 +2743,18 @@
               }
             ],
             "policySignatureCount": 2,
-            "acceptanceLeafScriptHex": "200f3a4504589332bc4026dbf61fb6dac64458b3e16140d55206dd53b8efcb95627520ababababababababababababababababababababababababababababababababac20efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefac5287"
+            "acceptanceLeafScriptHex": "20cd8a764afed499905c183d4609778f0f26b9e77e91eee5a63e8603143eb410a27520ababababababababababababababababababababababababababababababababac20efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefac5287"
           },
           "offer": {
             "offerOutpoint": {
               "txid": "1111111111111111111111111111111111111111111111111111111111111111",
               "vout": 1
             },
-            "felineOutpoint": {
+            "itemOutpoint": {
               "txid": "2222222222222222222222222222222222222222222222222222222222222222",
               "vout": 0
             },
-            "offerTermsHash": "0f3a4504589332bc4026dbf61fb6dac64458b3e16140d55206dd53b8efcb9562",
+            "offerTermsHash": "cd8a764afed499905c183d4609778f0f26b9e77e91eee5a63e8603143eb410a2",
             "sellerPaymentScriptHex": "51203333333333333333333333333333333333333333333333333333333333333333",
             "priceSats": "90000",
             "maxNetworkFeeSats": "1000",
@@ -2764,12 +2764,12 @@
           },
           "expected": {
             "ok": false,
-            "code": "FELINE_OUTPOINT_MISSING"
+            "code": "ITEM_OUTPOINT_MISSING"
           }
         },
         "expected": {
           "ok": false,
-          "code": "FELINE_OUTPOINT_MISSING"
+          "code": "ITEM_OUTPOINT_MISSING"
         },
         "order": null,
         "transaction": null
@@ -3998,7 +3998,7 @@
     "file": "purchase-vectors.json",
     "version": 1,
     "description": "Conformance vectors for completing an Ordex public ask. Each case names a transaction shape, the order terms, and the exact verdict a compatible verifier must reach. The rules verified here are stated in spec/purchase.md.",
-    "count": 11,
+    "count": 17,
     "cases": [
       {
         "family": "purchase",
@@ -4810,6 +4810,554 @@
             {
               "scriptHex": "0014aaaa0000aaaa0000aaaa0000aaaa0000aaaa0000",
               "valueSats": "1147"
+            },
+            {
+              "scriptHex": "0014d85c2b71d0060b09c9886aeb815e50991dda124d",
+              "valueSats": "250000"
+            }
+          ]
+        }
+      },
+      {
+        "family": "purchase",
+        "id": "arrangement-core-native-single-dummy",
+        "title": "arrangement-core-native-single-dummy",
+        "description": "Core's native Ordinals purchase layout: one buyer dummy input ahead of the seller's asset, the receiver output absorbing dummy plus asset, then the seller payout, service fee and change. The shared index is 1, not 2 - the rule is the seller's own index, never a fixed position.",
+        "input": {
+          "inputs": [
+            {
+              "txid": "e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1",
+              "vout": 0,
+              "valueSats": "1000"
+            },
+            {
+              "txid": "aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11",
+              "vout": 0,
+              "valueSats": "1000"
+            },
+            {
+              "txid": "f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1",
+              "vout": 1,
+              "valueSats": "15000"
+            }
+          ],
+          "outputs": [
+            {
+              "scriptHex": "0014cccc0000cccc0000cccc0000cccc0000cccc0000",
+              "valueSats": "2000"
+            },
+            {
+              "scriptHex": "0014d85c2b71d0060b09c9886aeb815e50991dda124d",
+              "valueSats": "11820"
+            },
+            {
+              "scriptHex": "0014dddd0000dddd0000dddd0000dddd0000dddd0000",
+              "valueSats": "360"
+            },
+            {
+              "scriptHex": "0014aaaa0000aaaa0000aaaa0000aaaa0000aaaa0000",
+              "valueSats": "2320"
+            }
+          ]
+        },
+        "expected": {
+          "ok": true,
+          "sharedIndex": 1
+        },
+        "order": {
+          "offeredOutpoint": {
+            "txid": "aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11",
+            "vout": 0
+          },
+          "sellerPaymentScriptHex": "0014d85c2b71d0060b09c9886aeb815e50991dda124d",
+          "sellerPaymentValueSats": "11820"
+        },
+        "transaction": {
+          "inputs": [
+            {
+              "txid": "e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1",
+              "vout": 0,
+              "valueSats": "1000"
+            },
+            {
+              "txid": "aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11",
+              "vout": 0,
+              "valueSats": "1000"
+            },
+            {
+              "txid": "f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1",
+              "vout": 1,
+              "valueSats": "15000"
+            }
+          ],
+          "outputs": [
+            {
+              "scriptHex": "0014cccc0000cccc0000cccc0000cccc0000cccc0000",
+              "valueSats": "2000"
+            },
+            {
+              "scriptHex": "0014d85c2b71d0060b09c9886aeb815e50991dda124d",
+              "valueSats": "11820"
+            },
+            {
+              "scriptHex": "0014dddd0000dddd0000dddd0000dddd0000dddd0000",
+              "valueSats": "360"
+            },
+            {
+              "scriptHex": "0014aaaa0000aaaa0000aaaa0000aaaa0000aaaa0000",
+              "valueSats": "2320"
+            }
+          ]
+        }
+      },
+      {
+        "family": "purchase",
+        "id": "core-native-receiver-one-sat-short",
+        "title": "core-native-receiver-one-sat-short",
+        "description": "The same Core layout with a receiver output one sat below the dummy plus asset total. The last sat of the offered range would land in the seller's payment, so the buyer would not receive the whole inscription's output.",
+        "input": {
+          "inputs": [
+            {
+              "txid": "e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1",
+              "vout": 0,
+              "valueSats": "1000"
+            },
+            {
+              "txid": "aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11",
+              "vout": 0,
+              "valueSats": "1000"
+            },
+            {
+              "txid": "f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1",
+              "vout": 1,
+              "valueSats": "15000"
+            }
+          ],
+          "outputs": [
+            {
+              "scriptHex": "0014cccc0000cccc0000cccc0000cccc0000cccc0000",
+              "valueSats": "1999"
+            },
+            {
+              "scriptHex": "0014d85c2b71d0060b09c9886aeb815e50991dda124d",
+              "valueSats": "11820"
+            },
+            {
+              "scriptHex": "0014dddd0000dddd0000dddd0000dddd0000dddd0000",
+              "valueSats": "360"
+            },
+            {
+              "scriptHex": "0014aaaa0000aaaa0000aaaa0000aaaa0000aaaa0000",
+              "valueSats": "2321"
+            }
+          ]
+        },
+        "expected": {
+          "ok": false,
+          "code": "SAT_FLOW_SHORTFALL"
+        },
+        "order": {
+          "offeredOutpoint": {
+            "txid": "aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11",
+            "vout": 0
+          },
+          "sellerPaymentScriptHex": "0014d85c2b71d0060b09c9886aeb815e50991dda124d",
+          "sellerPaymentValueSats": "11820"
+        },
+        "transaction": {
+          "inputs": [
+            {
+              "txid": "e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1",
+              "vout": 0,
+              "valueSats": "1000"
+            },
+            {
+              "txid": "aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11",
+              "vout": 0,
+              "valueSats": "1000"
+            },
+            {
+              "txid": "f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1",
+              "vout": 1,
+              "valueSats": "15000"
+            }
+          ],
+          "outputs": [
+            {
+              "scriptHex": "0014cccc0000cccc0000cccc0000cccc0000cccc0000",
+              "valueSats": "1999"
+            },
+            {
+              "scriptHex": "0014d85c2b71d0060b09c9886aeb815e50991dda124d",
+              "valueSats": "11820"
+            },
+            {
+              "scriptHex": "0014dddd0000dddd0000dddd0000dddd0000dddd0000",
+              "valueSats": "360"
+            },
+            {
+              "scriptHex": "0014aaaa0000aaaa0000aaaa0000aaaa0000aaaa0000",
+              "valueSats": "2321"
+            }
+          ]
+        }
+      },
+      {
+        "family": "purchase",
+        "id": "nonzero-asset-offset-inside-offered-output",
+        "title": "nonzero-asset-offset-inside-offered-output",
+        "description": "The inscription sits part way into the offered output rather than on its first sat. The rule does not need to know the offset: absorbing the whole offered range ahead of the payment carries the asset wherever inside that range it sits.",
+        "input": {
+          "inputs": [
+            {
+              "txid": "b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1",
+              "vout": 0,
+              "valueSats": "600"
+            },
+            {
+              "txid": "b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+              "vout": 1,
+              "valueSats": "600"
+            },
+            {
+              "txid": "aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11",
+              "vout": 0,
+              "valueSats": "10000"
+            },
+            {
+              "txid": "b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3",
+              "vout": 2,
+              "valueSats": "300000"
+            }
+          ],
+          "outputs": [
+            {
+              "scriptHex": "0014aaaa0000aaaa0000aaaa0000aaaa0000aaaa0000",
+              "valueSats": "1200"
+            },
+            {
+              "scriptHex": "0014cccc0000cccc0000cccc0000cccc0000cccc0000",
+              "valueSats": "10000"
+            },
+            {
+              "scriptHex": "0014d85c2b71d0060b09c9886aeb815e50991dda124d",
+              "valueSats": "250000"
+            },
+            {
+              "scriptHex": "0014aaaa0000aaaa0000aaaa0000aaaa0000aaaa0000",
+              "valueSats": "48000"
+            }
+          ]
+        },
+        "expected": {
+          "ok": true,
+          "sharedIndex": 2
+        },
+        "order": {
+          "offeredOutpoint": {
+            "txid": "aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11",
+            "vout": 0
+          },
+          "sellerPaymentScriptHex": "0014d85c2b71d0060b09c9886aeb815e50991dda124d",
+          "sellerPaymentValueSats": "250000"
+        },
+        "transaction": {
+          "inputs": [
+            {
+              "txid": "b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1",
+              "vout": 0,
+              "valueSats": "600"
+            },
+            {
+              "txid": "b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+              "vout": 1,
+              "valueSats": "600"
+            },
+            {
+              "txid": "aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11",
+              "vout": 0,
+              "valueSats": "10000"
+            },
+            {
+              "txid": "b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3",
+              "vout": 2,
+              "valueSats": "300000"
+            }
+          ],
+          "outputs": [
+            {
+              "scriptHex": "0014aaaa0000aaaa0000aaaa0000aaaa0000aaaa0000",
+              "valueSats": "1200"
+            },
+            {
+              "scriptHex": "0014cccc0000cccc0000cccc0000cccc0000cccc0000",
+              "valueSats": "10000"
+            },
+            {
+              "scriptHex": "0014d85c2b71d0060b09c9886aeb815e50991dda124d",
+              "valueSats": "250000"
+            },
+            {
+              "scriptHex": "0014aaaa0000aaaa0000aaaa0000aaaa0000aaaa0000",
+              "valueSats": "48000"
+            }
+          ]
+        }
+      },
+      {
+        "family": "purchase",
+        "id": "insufficient-padding-ahead-of-offered-input",
+        "title": "insufficient-padding-ahead-of-offered-input",
+        "description": "The Ordex two-padding layout with padding outputs too small to absorb the padding inputs plus the offered output. Part of the offered range would reach the seller payment.",
+        "input": {
+          "inputs": [
+            {
+              "txid": "b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1",
+              "vout": 0,
+              "valueSats": "600"
+            },
+            {
+              "txid": "b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+              "vout": 1,
+              "valueSats": "600"
+            },
+            {
+              "txid": "aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11",
+              "vout": 0,
+              "valueSats": "546"
+            },
+            {
+              "txid": "b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3",
+              "vout": 2,
+              "valueSats": "300000"
+            }
+          ],
+          "outputs": [
+            {
+              "scriptHex": "0014bbbb0000bbbb0000bbbb0000bbbb0000bbbb0000",
+              "valueSats": "600"
+            },
+            {
+              "scriptHex": "0014cccc0000cccc0000cccc0000cccc0000cccc0000",
+              "valueSats": "546"
+            },
+            {
+              "scriptHex": "0014d85c2b71d0060b09c9886aeb815e50991dda124d",
+              "valueSats": "250000"
+            },
+            {
+              "scriptHex": "0014aaaa0000aaaa0000aaaa0000aaaa0000aaaa0000",
+              "valueSats": "48600"
+            }
+          ]
+        },
+        "expected": {
+          "ok": false,
+          "code": "SAT_FLOW_SHORTFALL"
+        },
+        "order": {
+          "offeredOutpoint": {
+            "txid": "aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11",
+            "vout": 0
+          },
+          "sellerPaymentScriptHex": "0014d85c2b71d0060b09c9886aeb815e50991dda124d",
+          "sellerPaymentValueSats": "250000"
+        },
+        "transaction": {
+          "inputs": [
+            {
+              "txid": "b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1",
+              "vout": 0,
+              "valueSats": "600"
+            },
+            {
+              "txid": "b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+              "vout": 1,
+              "valueSats": "600"
+            },
+            {
+              "txid": "aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11",
+              "vout": 0,
+              "valueSats": "546"
+            },
+            {
+              "txid": "b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3",
+              "vout": 2,
+              "valueSats": "300000"
+            }
+          ],
+          "outputs": [
+            {
+              "scriptHex": "0014bbbb0000bbbb0000bbbb0000bbbb0000bbbb0000",
+              "valueSats": "600"
+            },
+            {
+              "scriptHex": "0014cccc0000cccc0000cccc0000cccc0000cccc0000",
+              "valueSats": "546"
+            },
+            {
+              "scriptHex": "0014d85c2b71d0060b09c9886aeb815e50991dda124d",
+              "valueSats": "250000"
+            },
+            {
+              "scriptHex": "0014aaaa0000aaaa0000aaaa0000aaaa0000aaaa0000",
+              "valueSats": "48600"
+            }
+          ]
+        }
+      },
+      {
+        "family": "purchase",
+        "id": "seller-payout-raised-above-the-ask",
+        "title": "seller-payout-raised-above-the-ask",
+        "description": "A payout altered upwards is refused exactly like one altered downwards: the seller's signature commits to the asking price, and any other value is a different transaction than the one they signed.",
+        "input": {
+          "inputs": [
+            {
+              "txid": "b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1",
+              "vout": 0,
+              "valueSats": "600"
+            },
+            {
+              "txid": "b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+              "vout": 1,
+              "valueSats": "600"
+            },
+            {
+              "txid": "aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11",
+              "vout": 0,
+              "valueSats": "546"
+            },
+            {
+              "txid": "b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3",
+              "vout": 2,
+              "valueSats": "300000"
+            }
+          ],
+          "outputs": [
+            {
+              "scriptHex": "0014bbbb0000bbbb0000bbbb0000bbbb0000bbbb0000",
+              "valueSats": "1200"
+            },
+            {
+              "scriptHex": "0014cccc0000cccc0000cccc0000cccc0000cccc0000",
+              "valueSats": "546"
+            },
+            {
+              "scriptHex": "0014d85c2b71d0060b09c9886aeb815e50991dda124d",
+              "valueSats": "250001"
+            },
+            {
+              "scriptHex": "0014aaaa0000aaaa0000aaaa0000aaaa0000aaaa0000",
+              "valueSats": "47999"
+            }
+          ]
+        },
+        "expected": {
+          "ok": false,
+          "code": "SELLER_VALUE_MISMATCH"
+        },
+        "order": {
+          "offeredOutpoint": {
+            "txid": "aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11",
+            "vout": 0
+          },
+          "sellerPaymentScriptHex": "0014d85c2b71d0060b09c9886aeb815e50991dda124d",
+          "sellerPaymentValueSats": "250000"
+        },
+        "transaction": {
+          "inputs": [
+            {
+              "txid": "b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1",
+              "vout": 0,
+              "valueSats": "600"
+            },
+            {
+              "txid": "b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+              "vout": 1,
+              "valueSats": "600"
+            },
+            {
+              "txid": "aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11",
+              "vout": 0,
+              "valueSats": "546"
+            },
+            {
+              "txid": "b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3b3",
+              "vout": 2,
+              "valueSats": "300000"
+            }
+          ],
+          "outputs": [
+            {
+              "scriptHex": "0014bbbb0000bbbb0000bbbb0000bbbb0000bbbb0000",
+              "valueSats": "1200"
+            },
+            {
+              "scriptHex": "0014cccc0000cccc0000cccc0000cccc0000cccc0000",
+              "valueSats": "546"
+            },
+            {
+              "scriptHex": "0014d85c2b71d0060b09c9886aeb815e50991dda124d",
+              "valueSats": "250001"
+            },
+            {
+              "scriptHex": "0014aaaa0000aaaa0000aaaa0000aaaa0000aaaa0000",
+              "valueSats": "47999"
+            }
+          ]
+        }
+      },
+      {
+        "family": "purchase",
+        "id": "malformed-input-entry-ahead-of-offered",
+        "title": "malformed-input-entry-ahead-of-offered",
+        "description": "An input entry ahead of the offered index is not an object at all. The verifier answers with a verdict rather than throwing, because a caller handing it an unparsed or hostile transaction must get a refusal it can act on.",
+        "input": {
+          "inputs": [
+            null,
+            {
+              "txid": "aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11",
+              "vout": 0,
+              "valueSats": "546"
+            }
+          ],
+          "outputs": [
+            {
+              "scriptHex": "0014bbbb0000bbbb0000bbbb0000bbbb0000bbbb0000",
+              "valueSats": "600"
+            },
+            {
+              "scriptHex": "0014d85c2b71d0060b09c9886aeb815e50991dda124d",
+              "valueSats": "250000"
+            }
+          ]
+        },
+        "expected": {
+          "ok": false,
+          "code": "INPUT_VALUE_UNKNOWN"
+        },
+        "order": {
+          "offeredOutpoint": {
+            "txid": "aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11",
+            "vout": 0
+          },
+          "sellerPaymentScriptHex": "0014d85c2b71d0060b09c9886aeb815e50991dda124d",
+          "sellerPaymentValueSats": "250000"
+        },
+        "transaction": {
+          "inputs": [
+            null,
+            {
+              "txid": "aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11aa11",
+              "vout": 0,
+              "valueSats": "546"
+            }
+          ],
+          "outputs": [
+            {
+              "scriptHex": "0014bbbb0000bbbb0000bbbb0000bbbb0000bbbb0000",
+              "valueSats": "600"
             },
             {
               "scriptHex": "0014d85c2b71d0060b09c9886aeb815e50991dda124d",
